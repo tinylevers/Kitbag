@@ -113,13 +113,12 @@ enum GuestVersionShim {
 }
 
 extension Bundle {
-  /// After the methods are exchanged, this name runs the original getter.
-  @objc fileprivate func kitbagInfoDictionary() -> [String: Any]? {
-    var info = kitbagInfoDictionary()
-    if self === Bundle.main, let guest = GuestVersionShim.shown, info != nil {
-      info?["CFBundleShortVersionString"] = guest.version
-      info?["CFBundleVersion"] = guest.build
-    }
-    return info
+  /// After the methods are exchanged, this name runs the original getter. Every bundle in the process goes through here, not
+  /// only the main one, and the system writes to the dictionary it gets: so the return type is `NSDictionary?` (the very
+  /// object the system made) and not a Swift dictionary, which would reach it as a read-only wrapper (see `GuestVersionRule`).
+  @objc fileprivate func kitbagInfoDictionary() -> NSDictionary? {
+    let info = kitbagInfoDictionary()
+    guard self === Bundle.main, let guest = GuestVersionShim.shown else { return info }
+    return GuestVersionRule.adjusted(info, version: guest.version, build: guest.build)
   }
 }

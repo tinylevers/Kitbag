@@ -92,6 +92,10 @@ adds what is specific to this project.
     notifications get its icon and name as they are added (`GuestNotificationBranding`), and `Bundle.main`'s version
     is the guest's own while that guest is open (`GuestVersionShim`, fed by `Guests/GuestVersions.json`, written by
     `tools/guest_versions.py` from `tools/sync_guests.sh`; `HomeView` says which guest is open). Details in `docs/guests.md`.
+    The `Bundle.infoDictionary` replacement runs for every bundle, so it must return an `NSDictionary?` and hand back the
+    system's own object unless a guest's version is to show (`Sources/KitbagCore/GuestVersionRule.swift`). A Swift
+    `[String: Any]` return type reaches the system as a read-only wrapper and crashed the app (0.5.0, 0.5.1) when the
+    keyboard came up, because UIKit's accessibility loader writes to that dictionary.
   - `App/Support/AppFiles.swift`: where data files live (Application Support/Kitbag) and how an unreadable one is set
     aside. A file written by hand is rewritten once on load so that every id stays the same.
   - `App/Guests/`: `GuestRuntimes.swift` (one runtime per guest, created at launch because background-task
