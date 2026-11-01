@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 struct TimetableView: View {
   @Environment(TimetableStore.self) private var store
   @Environment(\.palette) private var palette
+  @Environment(\.detailWidth) private var detailWidth
 
   private enum Sheet: Identifiable {
     case course(termID: UUID, courseID: UUID)
@@ -102,21 +103,49 @@ struct TimetableView: View {
 
   // MARK: Content
 
-  private func content(_ term: Timetable) -> some View {
-    ScrollView {
-      VStack(spacing: 18) {
-        notices
-        TermHeader(
-          term: term, select: { viewedID = $0 },
-          newTerm: { sheet = .term(newTerm(), isNew: true) },
-          editTerm: { sheet = .term(term, isNew: false) })
-        // A term entered only for its grades has no classes to draw.
-        if !term.isGradesOnly { pageCard(term) }
-        coursesSection(term)
+  @ViewBuilder private func content(_ term: Timetable) -> some View {
+    if detailWidth == .wide, !term.isGradesOnly {
+      wideContent(term)
+    } else {
+      ScrollView {
+        VStack(spacing: 18) {
+          notices
+          termHeader(term)
+          // A term entered only for its grades has no classes to draw.
+          if !term.isGradesOnly { pageCard(term) }
+          coursesSection(term)
+        }
+        .readableWidth(760)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 32)
       }
-      .padding(.horizontal, 16)
-      .padding(.bottom, 32)
     }
+  }
+
+  private func termHeader(_ term: Timetable) -> some View {
+    TermHeader(
+      term: term, select: { viewedID = $0 },
+      newTerm: { sheet = .term(newTerm(), isNew: true) },
+      editTerm: { sheet = .term(term, isNew: false) })
+  }
+
+  /// A wide pane: the week fills the left side, as one board that needs no scrolling, and the term and its courses are a
+  /// column at the right.
+  private func wideContent(_ term: Timetable) -> some View {
+    HStack(alignment: .top, spacing: 20) {
+      boardCard(term)
+      ScrollView {
+        VStack(spacing: 18) {
+          notices
+          termHeader(term)
+          coursesSection(term)
+        }
+        .padding(.bottom, 16)
+      }
+      .frame(width: 380)
+    }
+    .padding(.horizontal, 16)
+    .padding(.bottom, 16)
   }
 
   /// The week as an A4 page. Tap a class for its course; tap anywhere else on the page, or the button at the corner, to open
@@ -134,20 +163,22 @@ struct TimetableView: View {
       .onTapGesture { showingViewer = true }
     }
     .aspectRatio(1 / 1.4142, contentMode: .fit)
-    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-    .shadow(color: palette.shadow.opacity(2), radius: 14, y: 6)
-    .overlay(alignment: .bottomTrailing) {
-      Button {
-        showingViewer = true
-      } label: {
-        Image(systemName: "arrow.up.left.and.arrow.down.right")
-          .font(.footnote.weight(.semibold))
-          .padding(8)
-          .background(.regularMaterial, in: Circle())
+    .modifier(PageChrome(open: { showingViewer = true }))
+  }
+
+  /// The week drawn to fill whatever room the pane gives it, at any shape (the A4 page is the paper's shape; this is the
+  /// screen's).
+  private func boardCard(_ term: Timetable) -> some View {
+    GeometryReader { proxy in
+      TimetablePage(
+        timetable: term, heading: term.pageHeading, style: .screen, size: proxy.size
+      ) { slot in
+        sheet = .course(termID: term.id, courseID: slot.course.id)
       }
-      .padding(10)
-      .accessibilityLabel(Text("Open the page large", tableName: "Timetable"))
+      .contentShape(Rectangle())
+      .onTapGesture { showingViewer = true }
     }
+    .modifier(PageChrome(open: { showingViewer = true }))
   }
 
   private func coursesSection(_ term: Timetable) -> some View {
@@ -366,5 +397,27 @@ struct TimetablePageViewer: View {
 
   private func setZoom(_ value: CGFloat) {
     zoom = min(max(value, 1), 4)
+  }
+}
+
+/// The edge of the timetable page on the screen: rounded, with a shadow, and a button at the corner that opens it large.
+private struct PageChrome: ViewModifier {
+  @Environment(\.palette) private var palette
+  let open: () -> Void
+
+  func body(content: Content) -> some View {
+    content
+      .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .shadow(color: palette.shadow.opacity(2), radius: 14, y: 6)
+      .overlay(alignment: .bottomTrailing) {
+        Button(action: open) {
+          Image(systemName: "arrow.up.left.and.arrow.down.right")
+            .font(.footnote.weight(.semibold))
+            .padding(8)
+            .background(.regularMaterial, in: Circle())
+        }
+        .padding(10)
+        .accessibilityLabel(Text("Open the page large", tableName: "Timetable"))
+      }
   }
 }

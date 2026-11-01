@@ -28,3 +28,24 @@ private struct MeasuresDetailWidth: ViewModifier {
     .onGeometryChange(for: Double.self) { Double($0.size.width) } action: { width = $0 }
   }
 }
+
+private struct ReadableWidth: ViewModifier {
+  @Environment(\.detailWidth) private var detailWidth
+  let maxWidth: CGFloat
+
+  func body(content: Content) -> some View {
+    if detailWidth == .narrow {
+      content
+    } else {
+      content.frame(maxWidth: maxWidth).frame(maxWidth: .infinity)
+    }
+  }
+}
+
+extension View {
+  /// In a pane wider than the iPhone's, keeps the content to a comfortable measure and centres it, so that a form or a list is not
+  /// stretched across a whole iPad. In a narrow pane it changes nothing.
+  func readableWidth(_ maxWidth: CGFloat = 720) -> some View {
+    modifier(ReadableWidth(maxWidth: maxWidth))
+  }
+}
