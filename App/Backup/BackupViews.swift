@@ -81,7 +81,7 @@ struct DataSettings: View {
       Text("Data", tableName: "Settings")
     } footer: {
       Text(
-        "One file with the timetable, deadlines, notes with their photos and files, and the settings. Send it to yourself by AirDrop or keep it in Files; opening it on another iPhone offers to restore it. Calendar subscriptions are left out because their addresses are secret.",
+        "One file with the timetable, deadlines, notes with their photos and files, and the settings. Send it to yourself by AirDrop or keep it in Files; opening it on another \(DeviceName.current) offers to restore it. Calendar subscriptions are left out because their addresses are secret.",
         tableName: "Settings")
     }
   }

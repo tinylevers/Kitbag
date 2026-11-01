@@ -240,7 +240,7 @@ struct ReminderScheduler {
     guard await authorize() else { return false }
     let content = UNMutableNotificationContent()
     content.title = L10n.string("Notifications are working", table: "Settings")
-    content.body = L10n.string("Kitbag can remind you of deadlines on this iPhone.", table: "Settings")
+    content.body = L10n.string("Kitbag can remind you of deadlines on this \(DeviceName.current).", table: "Settings")
     content.sound = .default
     let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)
     do {
@@ -336,7 +336,7 @@ struct ReminderScheduler {
       content.title = L10n.string("Kitbag stops opening today at \(time)", table: "Settings")
     }
     content.body = String(
-      localized: "Connect your iPhone to your Mac and install Kitbag again to renew it.", table: "Settings")
+      localized: "Connect your \(DeviceName.current) to your Mac and install Kitbag again to renew it.", table: "Settings")
     content.sound = .default
     return content
   }

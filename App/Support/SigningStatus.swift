@@ -16,6 +16,8 @@ enum SigningStatus {
           name: "iOS Team Provisioning Profile: dev.kosuke.kitbag", teamName: "Example Person")
       }
     #endif
+    // A Mac has no seven-day signature to run out.
+    guard !ProcessInfo.processInfo.isiOSAppOnMac else { return nil }
     guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
       let data = try? Data(contentsOf: url)
     else { return nil }

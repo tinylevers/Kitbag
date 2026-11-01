@@ -271,24 +271,24 @@
         }
       }
     },
-    "Connect your iPhone to your Mac and install Kitbag again to renew it.": {
+    "Connect your %@ to your Mac and install Kitbag again to renew it.": {
       "comment": "Body of the signature warning notification.",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone を Mac につないで Kitbag をもう一度インストールすると，期限が延びます．"
+            "value": "%@ を Mac につないで Kitbag をもう一度インストールすると，期限が延びます．"
           }
         }
       }
     },
-    "Connect your iPhone to your Mac and install Kitbag again.": {
+    "Connect your %@ to your Mac and install Kitbag again.": {
       "comment": "Shown when the signature is about to run out.",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone を Mac につないで，Kitbag をもう一度インストールしてください．"
+            "value": "%@ を Mac につないで，Kitbag をもう一度インストールしてください．"
           }
         }
       }
@@ -558,13 +558,13 @@
         }
       }
     },
-    "Kitbag can remind you of deadlines on this iPhone.": {
+    "Kitbag can remind you of deadlines on this %@.": {
       "comment": "Body of the test notification.",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この iPhone で Kitbag が締め切りをお知らせできます．"
+            "value": "この %@ で Kitbag が締め切りをお知らせできます．"
           }
         }
       }
@@ -834,13 +834,13 @@
         }
       }
     },
-    "One file with the timetable, deadlines, notes with their photos and files, and the settings. Send it to yourself by AirDrop or keep it in Files; opening it on another iPhone offers to restore it. Calendar subscriptions are left out because their addresses are secret.": {
+    "One file with the timetable, deadlines, notes with their photos and files, and the settings. Send it to yourself by AirDrop or keep it in Files; opening it on another %@ offers to restore it. Calendar subscriptions are left out because their addresses are secret.": {
       "comment": "Footer under the backup buttons.",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "時間割，締め切り，写真やファイルを含むメモ，設定をひとつのファイルにまとめます．AirDrop で自分に送るか「ファイル」に保存してください．別の iPhone で開くと復元できます．カレンダーの購読は，アドレスが秘密のため含まれません．"
+            "value": "時間割，締め切り，写真やファイルを含むメモ，設定をひとつのファイルにまとめます．AirDrop で自分に送るか「ファイル」に保存してください．別の %@ で開くと復元できます．カレンダーの購読は，アドレスが秘密のため含まれません．"
           }
         }
       }
@@ -1071,12 +1071,12 @@
         }
       }
     },
-    "Scheduled on this iPhone": {
+    "Scheduled on this %@": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この iPhone に予約された通知"
+            "value": "この %@ に予約された通知"
           }
         }
       }

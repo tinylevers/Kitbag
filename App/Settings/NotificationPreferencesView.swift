@@ -59,7 +59,7 @@ struct NotificationPreferencesView: View {
           PendingRemindersView()
         } label: {
           Label {
-            Text("Scheduled on this iPhone", tableName: "Settings")
+            Text("Scheduled on this \(DeviceName.current)", tableName: "Settings")
           } icon: {
             Image(systemName: "bell.badge")
           }

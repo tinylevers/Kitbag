@@ -22,7 +22,7 @@ struct SigningFooter: View {
               Text("\(SigningStatus.left(from: context.date, to: expires)) left", tableName: "Settings")
             }
             if remaining.level == .urgent {
-              Text("Connect your iPhone to your Mac and install Kitbag again.", tableName: "Settings")
+              Text("Connect your \(DeviceName.current) to your Mac and install Kitbag again.", tableName: "Settings")
             }
           }
           .font(.caption2)
