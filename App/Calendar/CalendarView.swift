@@ -9,6 +9,7 @@ struct CalendarView: View {
   @Environment(SubscriptionStore.self) private var subscriptions
   @Environment(NotificationPreferencesStore.self) private var notificationPreferences
   @Environment(\.palette) private var palette
+  @Environment(\.detailWidth) private var detailWidth
 
   private enum Mode: Hashable {
     case month
@@ -100,17 +101,38 @@ struct CalendarView: View {
 
   // MARK: Month
 
-  private var monthContent: some View {
-    ScrollView {
-      VStack(spacing: 14) {
-        notices
-        MonthHeader(
-          month: month, previous: { move(by: -1) }, next: { move(by: 1) })
-        MonthGridView(month: month, selected: $selected, book: deadlines.book, externalCounts: externalCounts)
-        DayAgenda(day: selected) { editing = $0 }
+  @ViewBuilder private var monthContent: some View {
+    if detailWidth.hasTwoPanes {
+      // The month at the left and the day's classes and deadlines at the right, so that choosing a day does not move the page.
+      HStack(alignment: .top, spacing: 20) {
+        ScrollView {
+          VStack(spacing: 14) {
+            notices
+            MonthHeader(
+              month: month, previous: { move(by: -1) }, next: { move(by: 1) })
+            MonthGridView(month: month, selected: $selected, book: deadlines.book, externalCounts: externalCounts)
+          }
+          .padding(.bottom, 96)
+        }
+        ScrollView {
+          DayAgenda(day: selected) { editing = $0 }
+            .padding(.bottom, 96)
+        }
+        .frame(width: detailWidth == .wide ? 420 : 340)
       }
       .padding(.horizontal, 16)
-      .padding(.bottom, 96)
+    } else {
+      ScrollView {
+        VStack(spacing: 14) {
+          notices
+          MonthHeader(
+            month: month, previous: { move(by: -1) }, next: { move(by: 1) })
+          MonthGridView(month: month, selected: $selected, book: deadlines.book, externalCounts: externalCounts)
+          DayAgenda(day: selected) { editing = $0 }
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 96)
+      }
     }
   }
 
@@ -177,6 +199,7 @@ struct CalendarView: View {
     .listStyle(.insetGrouped)
     .scrollContentBackground(.hidden)
     .contentMargins(.bottom, 80, for: .scrollContent)
+    .readableWidth(760)
   }
 
   private func deleteButton(_ item: Deadline) -> some View {
