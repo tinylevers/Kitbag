@@ -9,16 +9,28 @@ struct TodayBento: View {
   let model: TodayModel
   let open: (ModuleRoute) -> Void
 
+  @Environment(\.detailWidth) private var detailWidth
+  @Environment(\.dynamicTypeSize) private var textSize
+
   var body: some View {
-    VStack(alignment: .leading, spacing: style.sectionSpacing) {
-      ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-        if row.count == 2 {
-          HStack(alignment: .top, spacing: style.sectionSpacing) {
-            ForEach(row) { tile($0) }
+    if detailWidth == .narrow || textSize >= .accessibility1 {
+      VStack(alignment: .leading, spacing: style.sectionSpacing) {
+        ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+          if row.count == 2 {
+            HStack(alignment: .top, spacing: style.sectionSpacing) {
+              ForEach(row) { tile($0) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+          } else if let only = row.first {
+            wide(only)
           }
-          .fixedSize(horizontal: false, vertical: true)
-        } else if let only = row.first {
-          wide(only)
+        }
+      }
+    } else {
+      // In a wider pane every part is a tile of its own, placed in columns; a pair of tiles in one row would be too small.
+      TodayParts(spacing: style.sectionSpacing) {
+        ForEach(layout.visibleSections.filter(model.hasContent)) { section in
+          if Self.isTile(section) { tile(section) } else { wide(section) }
         }
       }
     }

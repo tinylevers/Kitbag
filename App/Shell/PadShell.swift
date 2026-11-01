@@ -109,17 +109,23 @@ private struct PadDetail: View {
 /// Today in the detail: the same parts as on the iPhone's home screen, with the date pinned above them.
 private struct PadToday: View {
   @Environment(Shell.self) private var shell
+  /// Today is not stretched across a very wide window; its columns stay a comfortable size and the rest is margin.
+  private static let contentWidth: CGFloat = 1100
 
   var body: some View {
     NavigationStack {
       ScrollView {
         TodayView { shell.open($0) }
+          .frame(maxWidth: Self.contentWidth)
+          .frame(maxWidth: .infinity)
           .padding(.horizontal, 20)
           .padding(.top, 8)
           .padding(.bottom, 40)
       }
       .safeAreaInset(edge: .top, spacing: 0) {
         TodayHeader { shell.open($0) }
+          .frame(maxWidth: Self.contentWidth)
+          .frame(maxWidth: .infinity)
           .padding(.horizontal, 20)
           .padding(.vertical, 8)
       }

@@ -9,7 +9,7 @@ struct TodayCompact: View {
   let open: (ModuleRoute) -> Void
 
   var body: some View {
-    VStack(alignment: .leading, spacing: style.sectionSpacing) {
+    TodayParts(spacing: style.sectionSpacing) {
       ForEach(layout.visibleSections.filter(model.hasContent)) { section in
         switch section {
         case .weather:

@@ -7,11 +7,6 @@ extension EnvironmentValues {
   @Entry var detailWidth: LayoutWidth = .narrow
 }
 
-private struct DetailWidthKey: PreferenceKey {
-  static let defaultValue: CGFloat = 0
-  static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
-}
-
 extension View {
   /// Measures the room this view has and tells the views inside it (`detailWidth`), so that a tool can choose between one
   /// pane and two by the width it really has, not by the window's.
@@ -21,16 +16,15 @@ extension View {
 }
 
 private struct MeasuresDetailWidth: ViewModifier {
-  @State private var width: CGFloat = 0
+  @State private var width: Double = 0
 
   func body(content: Content) -> some View {
-    content
-      .environment(\.detailWidth, LayoutWidth(width: width))
-      .background {
-        GeometryReader { proxy in
-          Color.clear.preference(key: DetailWidthKey.self, value: proxy.size.width)
-        }
-      }
-      .onPreferenceChange(DetailWidthKey.self) { width = $0 }
+    // The tool is built once the width is known (a frame later), so that it does not start as a narrow one and then change
+    // into the wide one with a screen already pushed.
+    ZStack {
+      if width > 0 { content.environment(\.detailWidth, LayoutWidth(width: width)) }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .onGeometryChange(for: Double.self) { Double($0.size.width) } action: { width = $0 }
   }
 }

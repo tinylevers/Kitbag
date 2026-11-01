@@ -10,7 +10,7 @@ struct TodayEditorial: View {
   let open: (ModuleRoute) -> Void
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 0) {
+    TodayParts(spacing: 0, gutter: 32) {
       ForEach(layout.visibleSections.filter(model.hasContent)) { section in
         VStack(alignment: .leading, spacing: 12) {
           content(section)
