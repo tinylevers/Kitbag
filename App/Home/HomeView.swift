@@ -1,18 +1,12 @@
 import SwiftUI
 
-/// The home screen: the date pinned at the top, then today below it and the tools as app icons (or tiles, or a list, by
-/// the style). Tapping a tool opens it inside Kitbag. Only the part under the date scrolls: it slides beneath the date,
-/// which keeps its place.
+/// The home screen of a narrow window: the date pinned at the top, then today below it and the tools as app icons (or tiles,
+/// or a list, by the style). Tapping a tool opens it inside Kitbag. Only the part under the date scrolls: it slides beneath the
+/// date, which keeps its place. A wide window shows `PadShell` instead; what is open is kept in `Shell` (`RootView` covers
+/// the screen with a tool).
 struct HomeView: View {
-  @Environment(GuestRuntimes.self) private var guests
   @Environment(\.kitbagStyle) private var style
-  @Environment(DeadlineStore.self) private var deadlines
-  #if DEBUG
-    @Environment(NoteStore.self) private var notes
-  #endif
-  @State private var route: ModuleRoute?
-  /// A backup file that was opened in Kitbag (AirDrop, Files); the person is asked before it is restored.
-  @State private var backupToRestore: URL?
+  @Environment(Shell.self) private var shell
   /// Whether anything has scrolled under the date, which is when the date gets an edge to sit on.
   @State private var scrolledUnder = false
   @State private var restingOffset: CGFloat?
@@ -20,9 +14,9 @@ struct HomeView: View {
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: style.todayLayout == .editorial ? 24 : 30) {
-        TodayView { route = $0 }
-        ToolsView { route = ModuleRoute($0) }
-        SigningFooter { route = ModuleRoute(.settings) }
+        TodayView { shell.open($0) }
+        ToolsView { shell.open(ModuleRoute($0)) }
+        SigningFooter { shell.open(ModuleRoute(.settings)) }
       }
       .padding(.horizontal, 20)
       .padding(.top, 8)
@@ -39,7 +33,7 @@ struct HomeView: View {
       scrolledUnder = offset < (restingOffset ?? offset) - 2
     }
     .safeAreaInset(edge: .top, spacing: 0) {
-      TodayHeader { route = $0 }
+      TodayHeader { shell.open($0) }
         .padding(.horizontal, 20)
         .padding(.top, 6)
         .padding(.bottom, 8)
@@ -51,51 +45,6 @@ struct HomeView: View {
         }
     }
     .themedScreen()
-    .onOpenURL { url in
-      if url.isFileURL {
-        // A backup sent to Kitbag. Close any open tool first, so that the question can be shown.
-        route = nil
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { backupToRestore = url }
-        return
-      }
-      // kitbag://timetable, kitbag://calendar: the widgets open a tool this way.
-      guard url.scheme == "kitbag", let host = url.host, let module = ModuleID(rawValue: host) else { return }
-      route = ModuleRoute(module)
-    }
-    .restoreBackup($backupToRestore)
-    #if DEBUG
-      .task { openFromLaunchArguments() }
-    #endif
-    .onChange(of: route?.module) { _, module in
-      // A guest that shows its version should show its own, not Kitbag's (see GuestVersionShim).
-      GuestVersionShim.show(module?.guestName)
-    }
-    .fullScreenCover(item: $route, onDismiss: toolClosed) { route in
-      ModuleScreen(placement: route.module.homeButtonPlacement, close: { self.route = nil }) {
-        route.module.content(guests: guests, route: route)
-      }
-      .environment(\.openModule) { self.route = $0 }
-    }
-  }
-
-  #if DEBUG
-    /// For taking screenshots of each tool without tapping: launch with `-kitbagOpen timetable` (any tool's raw name), and
-    /// with `-kitbagOpenNote YES` as well for the first note's editor. Only in debug builds.
-    @MainActor private func openFromLaunchArguments() {
-      guard let name = UserDefaults.standard.string(forKey: "kitbagOpen"), let module = ModuleID(rawValue: name) else {
-        return
-      }
-      var noteID: UUID?
-      if module == .notes, UserDefaults.standard.bool(forKey: "kitbagOpenNote") {
-        noteID = (notes.book.pinned.first ?? notes.book.notes.first)?.id
-      }
-      route = ModuleRoute(module, noteID: noteID)
-    }
-  #endif
-
-  /// A tool was closed: a reminder set in Headway is waiting by now, so give it Headway's icon.
-  private func toolClosed() {
-    Task { await deadlines.decorateGuestNotifications() }
   }
 }
 

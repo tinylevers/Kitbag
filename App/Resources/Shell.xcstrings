@@ -67,6 +67,17 @@
         }
       }
     },
+    "Opens full screen": {
+      "comment": "Accessibility label of the glyph on a sidebar row that covers the whole window (an app inside Kitbag).",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全画面で開きます"
+          }
+        }
+      }
+    },
     "Settings": {
       "comment": "Name of the settings tool on the home screen.",
       "localizations": {

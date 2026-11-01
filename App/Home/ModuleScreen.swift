@@ -11,6 +11,8 @@ enum HomeButtonPlacement {
 /// A tool shown full screen, with the house button that returns to the home screen.
 struct ModuleScreen<Content: View>: View {
   let placement: HomeButtonPlacement
+  /// The name of the tool, written at the left of the slim bar (in a wide window, where the guest's own bar is not the only one).
+  var title: LocalizedStringResource?
   let close: () -> Void
   @ViewBuilder var content: Content
 
@@ -27,6 +29,9 @@ struct ModuleScreen<Content: View>: View {
       content
         .safeAreaInset(edge: .top, spacing: 0) {
           HStack {
+            if let title {
+              Text(title).font(.headline).foregroundStyle(.secondary)
+            }
             Spacer()
             HomeButton(action: close)
           }
