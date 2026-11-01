@@ -11,54 +11,135 @@ struct NotesView: View {
   /// A note to open straight away (from the Today screen).
   let initialNoteID: UUID?
 
-  @State private var path: [UUID] = []
+  @Environment(\.detailWidth) private var detailWidth
+  /// The note that is open: pushed onto the stack in a narrow pane, shown beside the list in a wider one.
+  @State private var selected: UUID?
   @State private var query = ""
 
+  private var twoPanes: Bool { detailWidth.hasTwoPanes }
+
   var body: some View {
-    NavigationStack(path: $path) {
-      List {
-        notices
-        let results = store.book.search(query)
-        if results.isEmpty {
-          emptyState.listRowBackground(Color.clear)
-        } else if query.isEmpty, !store.book.pinned.isEmpty {
-          Section {
-            ForEach(store.book.pinned) { row($0) }
-          } header: {
-            Text("Pinned", tableName: "Notes")
-          }
-          .listRowBackground(palette.card)
-          Section {
-            ForEach(results.filter { !$0.isPinned }) { row($0) }
-          } header: {
-            Text("Notes", tableName: "Notes")
-          }
-          .listRowBackground(palette.card)
-        } else {
-          ForEach(results) { row($0) }
-            .listRowBackground(palette.card)
-        }
+    // One navigation stack for both layouts: a second one inside the first would draw its bar across the whole pane.
+    NavigationStack(path: pushed) {
+      Group {
+        if twoPanes { twoPaneBody } else { stackedBody }
       }
-      .listStyle(.insetGrouped)
-      .scrollContentBackground(.hidden)
-      .themedScreen()
-      .contentMargins(.bottom, 80, for: .scrollContent)
-      .searchable(text: $query, prompt: Text("Search notes", tableName: "Notes"))
       .navigationTitle(Text("Notes", tableName: "Notes"))
       .navigationBarTitleDisplayMode(.inline)
       .navigationDestination(for: UUID.self) { NoteEditor(noteID: $0) }
-      .overlay(alignment: .bottomTrailing) { newNoteButton }
     }
     .onAppear {
-      if let id = initialNoteID, path.isEmpty, store.book.note(id: id) != nil { path = [id] }
+      if let id = initialNoteID, selected == nil, store.book.note(id: id) != nil { selected = id }
+    }
+  }
+
+  /// The iPhone's way: the list, and the editor pushed over it.
+  private var stackedBody: some View {
+    List {
+      listContent
+    }
+    .modifier(ListChrome())
+    .searchable(text: $query, prompt: Text("Search notes", tableName: "Notes"))
+    .overlay(alignment: .bottomTrailing) { newNoteButton }
+  }
+
+  /// A wider pane: the list at the left and the open note at the right.
+  private var twoPaneBody: some View {
+    HStack(spacing: 0) {
+      VStack(spacing: 0) {
+        searchField
+        List(selection: $selected) {
+          listContent
+        }
+        .modifier(ListChrome())
+      }
+      .overlay(alignment: .bottomTrailing) { newNoteButton }
+      .frame(width: 340)
+      Divider()
+      if let selected, store.book.note(id: selected) != nil {
+        NoteEditor(noteID: selected).id(selected)
+      } else {
+        ContentUnavailableView {
+          Label {
+            Text("Select a note", tableName: "Notes")
+          } icon: {
+            Image(systemName: "note.text")
+          }
+        }
+        .themedScreen()
+      }
+    }
+  }
+
+  /// A search field at the top of the list, where the bar is shared with the open note.
+  private var searchField: some View {
+    HStack(spacing: 8) {
+      Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+      TextField(text: $query) {
+        Text("Search notes", tableName: "Notes")
+      }
+      .textFieldStyle(.plain)
+      if !query.isEmpty {
+        Button {
+          query = ""
+        } label: {
+          Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Clear", tableName: "Notes"))
+      }
+    }
+    .padding(.horizontal, 12)
+    .padding(.vertical, 9)
+    .background(palette.card, in: Capsule())
+    .overlay(Capsule().strokeBorder(palette.cardStroke, lineWidth: 1))
+    .padding(.horizontal, 16)
+    .padding(.vertical, 8)
+  }
+
+  /// The stack's path: the note that is pushed in a narrow pane. With two panes nothing is pushed; the note is shown beside the
+  /// list. Either way it is kept in `selected`, so that it carries over when the pane changes size.
+  private var pushed: Binding<[UUID]> {
+    Binding(
+      get: { twoPanes ? [] : selected.map { [$0] } ?? [] },
+      set: { if !twoPanes { selected = $0.last } })
+  }
+
+  @ViewBuilder private var listContent: some View {
+    notices
+    let results = store.book.search(query)
+    if results.isEmpty {
+      emptyState.listRowBackground(Color.clear)
+    } else if query.isEmpty, !store.book.pinned.isEmpty {
+      Section {
+        ForEach(store.book.pinned) { row($0) }
+      } header: {
+        Text("Pinned", tableName: "Notes")
+      }
+      .listRowBackground(palette.card)
+      Section {
+        ForEach(results.filter { !$0.isPinned }) { row($0) }
+      } header: {
+        Text("Notes", tableName: "Notes")
+      }
+      .listRowBackground(palette.card)
+    } else {
+      ForEach(results) { row($0) }
+        .listRowBackground(palette.card)
     }
   }
 
   // MARK: Parts
 
   private func row(_ note: Note) -> some View {
-    NavigationLink(value: note.id) {
-      NoteRow(note: note)
+    Group {
+      if twoPanes {
+        NoteRow(note: note).tag(note.id)
+      } else {
+        NavigationLink(value: note.id) {
+          NoteRow(note: note)
+        }
+      }
     }
     .swipeActions(edge: .leading) {
       Button {
@@ -120,7 +201,7 @@ struct NotesView: View {
   private var newNoteButton: some View {
     Button {
       query = ""
-      path.append(store.create().id)
+      selected = store.create().id
     } label: {
       Image(systemName: "square.and.pencil")
         .font(.system(size: 22, weight: .semibold))
@@ -175,11 +256,23 @@ struct NoteRow: View {
   }
 }
 
+/// How the list of notes looks, the same beside the editor and under it.
+private struct ListChrome: ViewModifier {
+  func body(content: Content) -> some View {
+    content
+      .listStyle(.insetGrouped)
+      .scrollContentBackground(.hidden)
+      .themedScreen()
+      .contentMargins(.bottom, 80, for: .scrollContent)
+  }
+}
+
 /// The text of one note, with its photos and files. It saves as you type, and an empty note is dropped when you leave.
 struct NoteEditor: View {
   @Environment(NoteStore.self) private var store
   @Environment(TimetableStore.self) private var timetable
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.detailWidth) private var detailWidth
 
   let noteID: UUID
 
@@ -206,7 +299,7 @@ struct NoteEditor: View {
     .themedScreen()
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
-      ToolbarItemGroup(placement: .bottomBar) {
+      ToolbarItemGroup(placement: detailWidth.hasTwoPanes ? .topBarTrailing : .bottomBar) {
         Button {
           store.setPinned(id: noteID, !(note?.isPinned ?? false))
         } label: {
@@ -218,7 +311,7 @@ struct NoteEditor: View {
         attachMenu
         ShareLink(item: text) { Image(systemName: "square.and.arrow.up") }
           .disabled(text.isEmpty)
-        Spacer()
+        if !detailWidth.hasTwoPanes { Spacer() }
         Button(role: .destructive) {
           confirmingDelete = true
         } label: {

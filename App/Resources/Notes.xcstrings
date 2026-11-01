@@ -78,6 +78,17 @@
         }
       }
     },
+    "Clear": {
+      "comment": "Accessibility label of the button that empties the search field.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消去"
+          }
+        }
+      }
+    },
     "Code": {
       "comment": "Accessibility label of a format button.",
       "localizations": {
@@ -298,6 +309,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "メモを検索"
+          }
+        }
+      }
+    },
+    "Select a note": {
+      "comment": "Shown at the right of the list on an iPad when no note is open.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモを選んでください"
           }
         }
       }
