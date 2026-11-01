@@ -70,6 +70,7 @@ struct GPAView: View {
           }
           if !terms.isEmpty { targetCard }
         }
+        .readableWidth(820)
         .padding(.horizontal, 16)
         .padding(.bottom, 32)
       }

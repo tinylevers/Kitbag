@@ -130,6 +130,7 @@ struct WeatherView: View {
         daySummary(day, forecast: forecast, today: today)
         footer(forecast)
       }
+      .readableWidth(920)
       .padding(.horizontal, 12)
       .padding(.bottom, 12)
     }
