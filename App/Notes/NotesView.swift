@@ -12,6 +12,7 @@ struct NotesView: View {
   let initialNoteID: UUID?
 
   @Environment(\.detailWidth) private var detailWidth
+  @Environment(Shell.self) private var shell
   /// The note that is open: pushed onto the stack in a narrow pane, shown beside the list in a wider one.
   @State private var selected: UUID?
   @State private var query = ""
@@ -29,8 +30,11 @@ struct NotesView: View {
       .navigationDestination(for: UUID.self) { NoteEditor(noteID: $0) }
     }
     .onAppear {
-      if let id = initialNoteID, selected == nil, store.book.note(id: id) != nil { selected = id }
+      // A note asked for (from Today, or a link) wins over the one that was open before the window changed size.
+      let wanted = initialNoteID ?? shell.openNote
+      if let id = wanted, selected == nil, store.book.note(id: id) != nil { selected = id }
     }
+    .onChange(of: selected) { _, id in shell.openNote = id }
   }
 
   /// The iPhone's way: the list, and the editor pushed over it.
@@ -48,7 +52,7 @@ struct NotesView: View {
     HStack(spacing: 0) {
       VStack(spacing: 0) {
         searchField
-        List(selection: $selected) {
+        List {
           listContent
         }
         .modifier(ListChrome())
@@ -134,7 +138,15 @@ struct NotesView: View {
   private func row(_ note: Note) -> some View {
     Group {
       if twoPanes {
-        NoteRow(note: note).tag(note.id)
+        // A button and not the list's own selection: the system draws the chosen row's text in white, which the pale
+        // background of the themes cannot take.
+        Button {
+          selected = note.id
+        } label: {
+          NoteRow(note: note).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .listRowBackground(note.id == selected ? palette.accent.opacity(0.16) : palette.card)
       } else {
         NavigationLink(value: note.id) {
           NoteRow(note: note)

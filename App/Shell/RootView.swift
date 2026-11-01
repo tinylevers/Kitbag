@@ -23,13 +23,12 @@ struct RootView: View {
         HomeView()
       }
     }
-    .environment(shell)
-    .environment(\.openModule) { shell.open($0) }
     .onChange(of: sizeClass, initial: true) { _, new in shell.windowBecame(regular: new == .regular) }
     .onOpenURL { shell.receive($0) }
     .restoreBackup($shell.backupToRestore)
     #if DEBUG
       .task { openFromLaunchArguments() }
+      .overlay(alignment: .bottomLeading) { widthBadge }
     #endif
     .onChange(of: shell.route?.module) { _, module in
       // A guest that shows its version should show its own, not Kitbag's (see GuestVersionShim).
@@ -45,6 +44,10 @@ struct RootView: View {
         route.module.content(guests: guests, route: route)
       }
     }
+    // Last, so that the cover above sees them too: a presented view gets the environment of the place it is presented from,
+    // not of what is inside it.
+    .environment(shell)
+    .environment(\.openModule) { shell.open($0) }
   }
 
   /// A tool was closed: a reminder set in Headway is waiting by now, so give it Headway's icon.
@@ -53,6 +56,22 @@ struct RootView: View {
   }
 
   #if DEBUG
+    /// With `-kitbagShowWidth YES`: the width of the window and its size class in a corner, for recording what a split of the
+    /// screen gives. Only in debug builds.
+    @ViewBuilder private var widthBadge: some View {
+      if UserDefaults.standard.bool(forKey: "kitbagShowWidth") {
+        GeometryReader { proxy in
+          Text(verbatim: "w \(Int(proxy.size.width.rounded())) \(sizeClass == .regular ? "regular" : "compact") d=\(shell.detail?.module.rawValue ?? "-") r=\(shell.route?.module.rawValue ?? "-") n=\(shell.openNote?.uuidString.prefix(4) ?? "-")")
+            .font(.caption2.monospaced())
+            .padding(4)
+            .background(.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 4))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+            .allowsHitTesting(false)
+        }
+      }
+    }
+
     /// For taking screenshots of each tool without tapping: launch with `-kitbagOpen timetable` (any tool's raw name), and
     /// with `-kitbagOpenNote YES` as well for the first note's editor. Only in debug builds.
     @MainActor private func openFromLaunchArguments() {

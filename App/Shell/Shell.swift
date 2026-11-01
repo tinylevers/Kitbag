@@ -14,6 +14,8 @@ final class Shell {
   var route: ModuleRoute?
   /// A backup file that was opened in Kitbag (AirDrop, Files); the person is asked before it is restored.
   var backupToRestore: URL?
+  /// The note that is open in Notes, so that it stays open when the window changes size (the notes screen is built again).
+  var openNote: UUID?
   /// Whether the window is wide enough for the regular layout (set from the size class by `RootView`).
   private(set) var isRegular = false
 
@@ -39,7 +41,12 @@ final class Shell {
     if regular {
       if let route, route.module.isKitbagTool { self.route = nil }
     } else if route == nil, let detail {
-      route = detail
+      // The cover is shown a moment after the compact layout has taken the window: presenting it in the same update that
+      // swaps the layouts is dropped by the system.
+      Task { @MainActor in
+        try? await Task.sleep(for: .milliseconds(450))
+        if !isRegular, route == nil { route = detail }
+      }
     }
   }
 
