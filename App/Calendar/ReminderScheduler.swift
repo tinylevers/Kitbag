@@ -31,6 +31,10 @@ struct ReminderScheduler {
 
   /// Asks for permission the first time; true when notifications may be shown.
   func authorize() async -> Bool {
+    #if DEBUG
+      // For screenshots: launch with `-kitbagNoNotificationPrompt YES` and the permission dialog never covers the screen.
+      if UserDefaults.standard.bool(forKey: "kitbagNoNotificationPrompt") { return false }
+    #endif
     switch await status() {
     case .authorized, .provisional, .ephemeral: return true
     case .notDetermined: return (try? await center.requestAuthorization(options: [.alert, .sound])) == true

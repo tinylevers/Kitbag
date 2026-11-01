@@ -7,6 +7,9 @@ struct HomeView: View {
   @Environment(GuestRuntimes.self) private var guests
   @Environment(\.kitbagStyle) private var style
   @Environment(DeadlineStore.self) private var deadlines
+  #if DEBUG
+    @Environment(NoteStore.self) private var notes
+  #endif
   @State private var route: ModuleRoute?
   /// A backup file that was opened in Kitbag (AirDrop, Files); the person is asked before it is restored.
   @State private var backupToRestore: URL?
@@ -60,6 +63,9 @@ struct HomeView: View {
       route = ModuleRoute(module)
     }
     .restoreBackup($backupToRestore)
+    #if DEBUG
+      .task { openFromLaunchArguments() }
+    #endif
     .onChange(of: route?.module) { _, module in
       // A guest that shows its version should show its own, not Kitbag's (see GuestVersionShim).
       GuestVersionShim.show(module?.guestName)
@@ -71,6 +77,21 @@ struct HomeView: View {
       .environment(\.openModule) { self.route = $0 }
     }
   }
+
+  #if DEBUG
+    /// For taking screenshots of each tool without tapping: launch with `-kitbagOpen timetable` (any tool's raw name), and
+    /// with `-kitbagOpenNote YES` as well for the first note's editor. Only in debug builds.
+    @MainActor private func openFromLaunchArguments() {
+      guard let name = UserDefaults.standard.string(forKey: "kitbagOpen"), let module = ModuleID(rawValue: name) else {
+        return
+      }
+      var noteID: UUID?
+      if module == .notes, UserDefaults.standard.bool(forKey: "kitbagOpenNote") {
+        noteID = (notes.book.pinned.first ?? notes.book.notes.first)?.id
+      }
+      route = ModuleRoute(module, noteID: noteID)
+    }
+  #endif
 
   /// A tool was closed: a reminder set in Headway is waiting by now, so give it Headway's icon.
   private func toolClosed() {
