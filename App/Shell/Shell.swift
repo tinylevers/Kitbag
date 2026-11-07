@@ -16,7 +16,7 @@ final class Shell {
   var backupToRestore: URL?
   /// The note that is open in Notes, so that it stays open when the window changes size (the notes screen is built again).
   var openNote: UUID?
-  /// Whether the window is wide enough for the regular layout (set from the size class by `RootView`).
+  /// Whether the window is wide enough for the regular layout (set from the size class by `KitbagRoot`).
   private(set) var isRegular = false
 
   /// Opens a tool. A tool of Kitbag becomes the detail (and, in a compact window, also covers the screen); a guest always

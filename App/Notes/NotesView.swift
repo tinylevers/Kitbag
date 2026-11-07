@@ -43,7 +43,7 @@ struct NotesView: View {
       listContent
     }
     .modifier(ListChrome())
-    .searchable(text: $query, prompt: Text("Search notes", tableName: "Notes"))
+    .kitbagSearchable(text: $query, prompt: Text("Search notes", tableName: "Notes"))
     .overlay(alignment: .bottomTrailing) { newNoteButton }
   }
 
@@ -77,28 +77,7 @@ struct NotesView: View {
 
   /// A search field at the top of the list, where the bar is shared with the open note.
   private var searchField: some View {
-    HStack(spacing: 8) {
-      Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-      TextField(text: $query) {
-        Text("Search notes", tableName: "Notes")
-      }
-      .textFieldStyle(.plain)
-      if !query.isEmpty {
-        Button {
-          query = ""
-        } label: {
-          Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text("Clear", tableName: "Notes"))
-      }
-    }
-    .padding(.horizontal, 12)
-    .padding(.vertical, 9)
-    .background(palette.card, in: Capsule())
-    .overlay(Capsule().strokeBorder(palette.cardStroke, lineWidth: 1))
-    .padding(.horizontal, 16)
-    .padding(.vertical, 8)
+    SearchField(text: $query, prompt: Text("Search notes", tableName: "Notes"))
   }
 
   /// The stack's path: the note that is pushed in a narrow pane. With two panes nothing is pushed; the note is shown beside the

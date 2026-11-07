@@ -5,7 +5,7 @@ import SwiftUI
 /// the split view in one that is wide. What is open lives in `Shell`, so that a window that changes size keeps the person in
 /// the same tool. The cover for a tool or a guest, the links that open tools and the question about a backup file are here
 /// once, whichever layout is showing.
-struct RootView: View {
+struct KitbagRoot: View {
   @Environment(\.horizontalSizeClass) private var sizeClass
   @Environment(GuestRuntimes.self) private var guests
   @Environment(DeadlineStore.self) private var deadlines

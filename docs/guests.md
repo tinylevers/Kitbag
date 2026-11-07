@@ -61,6 +61,10 @@ Known limits: every guest's launch work is paid when Kitbag starts, unless its a
 two guests that define a resource with the same name clash (image assets are not carried at all, string catalogs are
 merged, and a key that two guests translate differently goes to the first guest: "Times" and "System default" today);
 a guest reads `UserDefaults.standard` with its own keys, so Kitbag's keys are prefixed `kitbag.` and `weather.`.
+A type that Kitbag defines shadows a guest's type of the same name inside the adapter files (`App/Guests/*Guest.swift`),
+which `@testable import` the guest: Kitbag's first `RootView` made `HeadwayGuestView` build Kitbag's own screen where Headway's
+`RootView` was meant, and opening Headway crashed. Kitbag's own root is `KitbagRoot` for that reason; check a new type's
+name against the guest's before using it.
 
 ## Upgrading a guest (for example Headway 0.6.2 to 0.7.0)
 

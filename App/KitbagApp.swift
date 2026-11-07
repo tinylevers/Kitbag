@@ -57,7 +57,7 @@ struct KitbagApp: App {
     WindowGroup {
       LanguageRoot {
         ThemeRoot {
-          RootView()
+          KitbagRoot()
         }
       }
       .environment(guests)

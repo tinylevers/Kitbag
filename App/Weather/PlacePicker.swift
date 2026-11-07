@@ -54,8 +54,7 @@ struct PlacePicker: View {
           }
         }
       }
-      .searchable(text: $query, prompt: Text("Search for a city", tableName: "Weather"))
-      .onSubmit(of: .search) {
+      .kitbagSearchable(text: $query, prompt: Text("Search for a city", tableName: "Weather")) {
         Task {
           searching = true
           results = await store.search(query)
