@@ -139,7 +139,7 @@ A build signed with a free Apple ID stops opening after seven days, and the sign
 Xcode asks Apple for a new provisioning profile. Kitbag shows what is left at the bottom of the home screen (and in
 Settings) and warns with a notification two days before, the evening before and on the day.
 
-`tools/refresh_device.sh` renews it from the Mac without opening Xcode (an iPhone or an iPad: it uses the only one that is paired; with several it does nothing but say which they are, and you name the one to renew with `--device <name or id>` or `KITBAG_DEVICE`; each device has its own signature and its own date): it moves this app's provisioning profile aside so
+`tools/refresh_device.sh` renews it from the Mac without opening Xcode (an iPhone or an iPad: it uses the only one that is paired; with several it does nothing but say which they are, and you name the one to renew with `--device <name or id>` or `KITBAG_DEVICE`, or take them all with `--all`; each device has its own signature and its own date): it moves this app's provisioning profile aside so
 that the build fetches a new one, builds for the device and installs with `devicectl`, over the local network or, when it is plugged in, over a USB
 cable (whichever the phone can be reached by; no AirDrop; over the network the phone and the Mac must be on the same
 Wi-Fi, and the phone must be awake). It waits up to a few minutes for the

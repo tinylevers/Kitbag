@@ -7,6 +7,7 @@
 #   tools/refresh_device.sh --force    renew now
 #   tools/refresh_device.sh --check    say when it last ran and whether the device answers; change nothing
 #   tools/refresh_device.sh --device <name or id> [--force|--check]    the device to use, by its name or its identifier
+#   tools/refresh_device.sh --all [--force|--check]    every paired iPhone and iPad, one after the other, each on its own date
 #
 # Which device: the one you name (--device, or KITBAG_DEVICE: the name as `xcrun devicectl list devices` shows it, or its
 # identifier). With none named it uses the only paired iPhone or iPad. With more than one it does nothing but say which they
@@ -47,19 +48,25 @@ notify() {
 }
 
 mode="due"
+all=0
 while (( $# )); do
   case "$1" in
     --force) mode="force" ;;
     --check) mode="check" ;;
+    --all) all=1 ;;
     --device)
-      [[ -n "${2:-}" ]] || { print "--device needs a name or an identifier" >&2; exit 2; }
+      [[ -n "${2:-}" ]] || { print -r -- "--device needs a name or an identifier" >&2; exit 2; }
       DEVICE="$2"
       shift
       ;;
-    *) print "usage: ${0:t} [--device <name or id>] [--force|--check]" >&2; exit 2 ;;
+    *) print "usage: ${0:t} [--device <name or id> | --all] [--force|--check]" >&2; exit 2 ;;
   esac
   shift
 done
+if (( all )) && [[ -n "$DEVICE" ]]; then
+  print -r -- "--all and --device (or KITBAG_DEVICE) do not go together: name one device, or take them all." >&2
+  exit 2
+fi
 now="$(date +%s)"
 last=0
 age_days=0
@@ -100,6 +107,37 @@ PY
   rm -f "$json"
   return $code
 }
+
+# --all: each paired iPhone and iPad in turn, by running this script for it (so each has its own date, log lines and result).
+if (( all )); then
+  json="$(mktemp)"
+  xcrun devicectl list devices --json-output "$json" >/dev/null 2>&1
+  ids=("${(@f)$(/usr/bin/python3 - "$json" <<'PY'
+import json, sys
+try:
+    devices = json.load(open(sys.argv[1]))["result"]["devices"]
+except Exception:
+    sys.exit(0)
+for d in devices:
+    h = d.get("hardwareProperties", {})
+    if h.get("reality") == "physical" and h.get("deviceType") in ("iPhone", "iPad"):
+        print(h["udid"])
+PY
+)}")
+  rm -f "$json"
+  if (( ${#ids} == 0 )) || [[ -z "${ids[1]}" ]]; then
+    print "No paired iPhone or iPad was found."
+    exit 1
+  fi
+  flag=()
+  [[ "$mode" == "force" ]] && flag=(--force)
+  [[ "$mode" == "check" ]] && flag=(--check)
+  failures=0
+  for id in "${ids[@]}"; do
+    /bin/zsh "$0" --device "$id" "${flag[@]}" || failures=1
+  done
+  exit $failures
+fi
 
 # Asks the device something, which wakes the connection if it is merely idle.
 poke() {
@@ -239,6 +277,11 @@ for attempt in 1 2 3; do
   wait_for_device 120 || true
 done
 if (( ! built )); then
+  # Keep this attempt's log: the next one would write over it, and then nobody could say why it failed.
+  mkdir -p "$STATE_DIR/failed-builds"
+  cp "$STATE_DIR/build.log" "$STATE_DIR/failed-builds/$(date +%Y%m%d-%H%M%S).log" 2>/dev/null
+  ls -t "$STATE_DIR/failed-builds" | tail -n +11 | while read -r old; do rm -f "$STATE_DIR/failed-builds/$old"; done
+  reason="$(grep -m2 -E "error:|Error Domain|session has expired|Communication with Apple" "$STATE_DIR/build.log" | cut -c1-200 | tr '\n' ' ')"
   for (( i = 1; i <= ${#MOVED_FROM}; i++ )); do
     [[ -e "${MOVED_TO[$i]}" && ! -e "${MOVED_FROM[$i]}" ]] && mv "${MOVED_TO[$i]}" "${MOVED_FROM[$i]}"
   done
@@ -247,7 +290,12 @@ if (( ! built )); then
     notify "Xcode is signed out of your Apple ID. Sign in under Xcode > Settings > Accounts, then run tools/refresh_device.sh."
     exit 1
   fi
-  log "The build failed; see $STATE_DIR/build.log"
+  if grep -qiE "session has expired|log in again|sign in again" "$STATE_DIR/build.log"; then
+    log "Xcode's sign-in to your Apple ID has expired, so it cannot ask for a new signature: open Xcode > Settings > Accounts and sign in again, then run this again."
+    notify "Xcode's Apple ID sign-in has expired. Sign in again under Xcode > Settings > Accounts."
+    exit 1
+  fi
+  log "The build failed${reason:+ ($reason)}; the log is kept in $STATE_DIR/failed-builds"
   notify "The build for your $KIND failed. See $STATE_DIR/build.log"
   exit 1
 fi

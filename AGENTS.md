@@ -45,7 +45,7 @@ adds what is specific to this project.
 - Bundle identifier `dev.kosuke.kitbag`. Free Apple ID: `Config/Local.xcconfig` holds the team (not committed).
 - A free Apple ID's signature lasts seven days. The app reads the expiry from `embedded.mobileprovision`
   (`ProvisioningProfile` in KitbagCore, `SigningStatus` in the app), shows it quietly at the bottom of the home screen
-  and warns by notification. `tools/refresh_device.sh` renews it over Wi-Fi or a USB cable from the Mac (`devicectl` picks the transport; an iPhone or an iPad, chosen with `--device`/`KITBAG_DEVICE` when more than one is paired, never guessed) (it moves the app's provisioning
+  and warns by notification. `tools/refresh_device.sh` renews it over Wi-Fi or a USB cable from the Mac (`devicectl` picks the transport; an iPhone or an iPad, chosen with `--device`/`KITBAG_DEVICE`, or all of them with `--all`, when more than one is paired; never guessed) (it moves the app's provisioning
   profile aside, because Xcode only asks Apple for a new one when the old one is gone), and
   `tools/install_refresh_agent.sh` runs that from launchd. Checked: a rebuilt app gets a new profile with seven fresh days
   and installs over Wi-Fi in about a minute. Not checked: the agent over several days, and a locked phone.
