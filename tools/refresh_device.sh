@@ -7,15 +7,16 @@
 #   tools/refresh_device.sh --force    renew now
 #   tools/refresh_device.sh --check    say when it last ran and whether the device answers; change nothing
 #   tools/refresh_device.sh --device <name or id> [--force|--check]    the device to use, by its name or its identifier
-#   tools/refresh_device.sh --all [--force|--check]    every paired iPhone and iPad, one after the other, each on its own date
+#   tools/refresh_device.sh --all [--force|--check]    every paired iPhone and iPad, each on its own date; they wait for their devices side by side and build one at a time
 #
 # Which device: the one you name (--device, or KITBAG_DEVICE: the name as `xcrun devicectl list devices` shows it, or its
 # identifier). With none named it uses the only paired iPhone or iPad. With more than one it does nothing but say which they
 # are: it never picks one for you, so an iPad is never renewed instead of the iPhone. The date of the last install is kept
 # for each device, because each one holds its own copy of the signature.
 #
-# It makes no sound and shows nothing: the result goes to ~/Library/Logs/KitbagRefresh.log (set KITBAG_NOTIFY=1 for a
-# macOS notification as well). What it needs: the device paired with this Mac, awake, and your team in Config/Local.xcconfig.
+# It stays quiet: the result goes to ~/Library/Logs/KitbagRefresh.log (set KITBAG_NOTIFY=1 for a macOS notification for
+# every result as well). The one thing it always announces, at most every three hours for each device, is that only you can
+# help: the device is locked and Xcode cannot build for it. It then waits up to 55 minutes for you to unlock it. What it needs: the device paired with this Mac, awake, and your team in Config/Local.xcconfig.
 # It works over the local network (pair it once for network use: Xcode > Window > Devices and Simulators > "Connect via
 # network"; the device and the Mac on the same Wi-Fi) and over a USB cable, which needs no network: plug the device in, unlock
 # it, and the script uses whichever the system finds. A
@@ -133,9 +134,20 @@ PY
   [[ "$mode" == "force" ]] && flag=(--force)
   [[ "$mode" == "check" ]] && flag=(--check)
   failures=0
-  for id in "${ids[@]}"; do
-    /bin/zsh "$0" --device "$id" "${flag[@]}" || failures=1
-  done
+  if [[ "$mode" == "check" ]]; then
+    for id in "${ids[@]}"; do
+      /bin/zsh "$0" --device "$id" "${flag[@]}" || failures=1
+    done
+  else
+    # Each device may have to wait a long time (asleep, locked), so they wait side by side; only the build and the install
+    # take turns (see the lock below).
+    typeset -a pids
+    for id in "${ids[@]}"; do
+      /bin/zsh "$0" --device "$id" "${flag[@]}" &
+      pids+=($!)
+    done
+    for pid in "${pids[@]}"; do wait $pid || failures=1; done
+  fi
   exit $failures
 fi
 
@@ -204,6 +216,54 @@ ambiguous_notice() { # <code>
   fi
 }
 
+# Whether the device is unlocked right now. Xcode cannot start its development services on a locked device ("needs to be
+# unlocked to enable development services"), which is what made every build in the log of 4 to 13 November fail.
+device_unlocked() {
+  xcrun devicectl device info lockState --device "$UDID" --timeout 15 2>/dev/null | grep -q "passcodeRequired: false"
+}
+
+# Something only the person can do (unlock the device, sign in to Xcode): say it in the log and with a notification, which is
+# on whatever KITBAG_NOTIFY says, but at most every three hours for each device and reason.
+attention() { # <reason key> <message>
+  local marker="$STATE_DIR/attention-$UDID-$1" seen=0
+  [[ -f "$marker" ]] && seen="$(<"$marker")"
+  (( now - seen > 10800 )) || return 0
+  log "$2"
+  /usr/bin/osascript -e "display notification \"$2\" with title \"Kitbag\"" >/dev/null 2>&1 || true
+  print "$now" >"$marker"
+}
+
+# Waits up to $1 seconds until the device can be built for: reachable and unlocked. Sets UDID and the rest. False when it
+# does not happen; $state is then "unavailable" (asleep or away) or not (locked).
+wait_until_ready() {
+  local deadline=$(( $(date +%s) + $1 ))
+  while true; do
+    resolve_device || return 1
+    poke  # wakes the connection if it is merely idle
+    resolve_device || return 1
+    if [[ "$state" != "unavailable" ]]; then
+      device_unlocked && return 0
+      attention locked "Unlock your $KIND ($DEVICE_NAME) to renew Kitbag: its signature is about to run out. Keep it awake for two minutes."
+    fi
+    (( $(date +%s) >= deadline )) && return 1
+    sleep 15
+  done
+}
+
+# One build and install at a time: two devices share one build folder.
+LOCK="$STATE_DIR/build.lock"
+take_lock() {
+  local waited=0
+  until mkdir "$LOCK" 2>/dev/null; do
+    # A lock older than twenty minutes belongs to a run that died.
+    if [[ -d "$LOCK" ]] && (( $(date +%s) - $(stat -f %m "$LOCK") > 1200 )); then rmdir "$LOCK" 2>/dev/null; fi
+    sleep 5
+    (( waited += 5 ))
+    (( waited > 1500 )) && return 1
+  done
+  return 0
+}
+
 if [[ "$mode" == "check" ]]; then
   if resolve_device; then
     if (( last == 0 )); then print "Never installed on $DEVICE_NAME by this script."; else print "Last install on $DEVICE_NAME: $(date -r "$last" '+%Y-%m-%d %H:%M') (${age_days} days ago)."; fi
@@ -215,6 +275,7 @@ if [[ "$mode" == "check" ]]; then
       print "The $KIND ($DEVICE_NAME) is unavailable: asleep, away from this Wi-Fi, or its pairing has lapsed. Plugging it in with a USB cable and unlocking it also works."
     else
       print "The $KIND ($DEVICE_NAME) is $state, $how."
+      if device_unlocked; then print "It is unlocked."; else print "It is locked: Xcode cannot build for it until it is unlocked."; fi
     fi
   else
     explain_no_device $?
@@ -233,16 +294,23 @@ if [[ "$mode" == "due" ]] && (( last > 0 )) && (( age_days < MAX_AGE_DAYS )); th
   exit 0   # not due yet; stay quiet, the agent runs often
 fi
 
-wait_for_device 240
+# Due: wait for the device to be there and unlocked, up to 55 minutes (the agent starts the script again every hour), and go
+# the moment it is, because it may lock again soon.
+wait_until_ready 3300
 code=$?
 if (( code != 0 )); then
-  if [[ "$state" == "unavailable" ]]; then
-    log "The $KIND${DEVICE_NAME:+ ($DEVICE_NAME)} is not available (asleep, away from this Wi-Fi, or its pairing has lapsed; a USB cable works too); will try again on the next run."
+  if [[ -z "${UDID:-}" ]]; then
+    ambiguous_notice 1
+  elif [[ "$state" == "unavailable" ]]; then
+    log "The $KIND${DEVICE_NAME:+ ($DEVICE_NAME)} is not available (asleep, away from this Wi-Fi, or its pairing has lapsed; a USB cable works too); will try again."
   else
-    ambiguous_notice $code
+    log "The $KIND${DEVICE_NAME:+ ($DEVICE_NAME)} stayed locked; will try again."
   fi
   exit 1
 fi
+take_lock || { log "Another renewal kept the build folder for too long; will try again."; exit 1; }
+# Not inside take_lock: zsh runs an EXIT trap that is set in a function as soon as the function returns.
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 
 # Move this app's provisioning profile aside so that the build fetches a new one (seven fresh days).
 # What was moved is remembered, so that a build that fails (Xcode signed out, no network) puts it back: with no new profile,
@@ -274,7 +342,7 @@ for attempt in 1 2 3; do
   fi
   grep -q "Unable to find a destination" "$STATE_DIR/build.log" || break
   log "The build did not see the phone (attempt $attempt); waiting for it."
-  wait_for_device 120 || true
+  wait_until_ready 120 || true
 done
 if (( ! built )); then
   # Keep this attempt's log: the next one would write over it, and then nobody could say why it failed.
@@ -288,6 +356,11 @@ if (( ! built )); then
   if grep -q "No Accounts" "$STATE_DIR/build.log"; then
     log "Xcode is signed out of its Apple ID, so it cannot ask for a new signature: open Xcode > Settings > Accounts and sign in, then run this again."
     notify "Xcode is signed out of your Apple ID. Sign in under Xcode > Settings > Accounts, then run tools/refresh_device.sh."
+    exit 1
+  fi
+  if grep -qi "needs to be unlocked" "$STATE_DIR/build.log"; then
+    attention locked-build "The $KIND ($DEVICE_NAME) locked before Xcode could start. Unlock it and keep it awake for two minutes; Kitbag will try again."
+    log "The build failed: the $KIND locked again before Xcode could start its development services; the log is kept in $STATE_DIR/failed-builds"
     exit 1
   fi
   if grep -qiE "session has expired|log in again|sign in again" "$STATE_DIR/build.log"; then
@@ -307,6 +380,6 @@ if ! xcrun devicectl device install app --device "$UDID" "$APP" --timeout 120 >"
   exit 1
 fi
 
-print "$now" >"$LAST_FILE"
+date +%s >"$LAST_FILE"
 log "Installed. The new signature lasts seven days."
 notify "Kitbag was renewed on your $KIND for seven more days."

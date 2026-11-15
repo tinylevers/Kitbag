@@ -48,7 +48,10 @@ adds what is specific to this project.
   and warns by notification. `tools/refresh_device.sh` renews it over Wi-Fi or a USB cable from the Mac (`devicectl` picks the transport; an iPhone or an iPad, chosen with `--device`/`KITBAG_DEVICE`, or all of them with `--all`, when more than one is paired; never guessed) (it moves the app's provisioning
   profile aside, because Xcode only asks Apple for a new one when the old one is gone), and
   `tools/install_refresh_agent.sh` runs that from launchd. Checked: a rebuilt app gets a new profile with seven fresh days
-  and installs over Wi-Fi in about a minute. Not checked: the agent over several days, and a locked phone.
+  and installs over Wi-Fi in about a minute. The hourly agent renewed an iPhone (2026-11-13) and an iPad (2026-11-14) by itself,
+  each after waiting for the device to be unlocked; before that every renewal failed because Xcode refuses a locked device
+  (the script used to give up after 75 s). Not checked: two devices contending for the build lock in a real run (the lock was
+  only tested on its own), and whether the macOS notification is actually shown to the person.
 - How a guest runs inside Kitbag (details and the upgrade steps are in `docs/guests.md`):
   - `tools/guests.txt` pins each guest to a release tag of its own repository (a sibling folder).
     `tools/sync_guests.sh` copies that tagged snapshot (`git archive`, so the guest's repository is only read) into

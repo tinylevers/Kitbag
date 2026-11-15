@@ -142,12 +142,15 @@ Settings) and warns with a notification two days before, the evening before and 
 `tools/refresh_device.sh` renews it from the Mac without opening Xcode (an iPhone or an iPad: it uses the only one that is paired; with several it does nothing but say which they are, and you name the one to renew with `--device <name or id>` or `KITBAG_DEVICE`, or take them all with `--all`; each device has its own signature and its own date): it moves this app's provisioning profile aside so
 that the build fetches a new one, builds for the device and installs with `devicectl`, over the local network or, when it is plugged in, over a USB
 cable (whichever the phone can be reached by; no AirDrop; over the network the phone and the Mac must be on the same
-Wi-Fi, and the phone must be awake). It waits up to a few minutes for the
-phone to be reachable and, if it is not, tries again later. The phone must be paired for network use once (Xcode >
-Window > Devices and Simulators > "Connect via network"). `tools/refresh_device.sh --check` says when it last ran and
-whether the phone is reachable. `tools/install_refresh_agent.sh` installs a launchd agent that runs it every hour and does
-something only once the last install is four days old (`--remove` takes it away); it makes no sound and shows nothing, the
-result is in `~/Library/Logs/KitbagRefresh.log` (`KITBAG_NOTIFY=1` adds macOS notifications). Installing over a running app
+Wi-Fi, and the phone must be awake). Xcode cannot build for a locked phone ("needs to be unlocked to enable development
+services"), so once a renewal is due the script waits up to 55 minutes for the device to be reachable and unlocked, and
+builds the moment it is; if it never is, it tries again at the next hourly run. The one thing it always announces (a macOS
+notification and a line in the log, at most every three hours for each device) is that the device is locked and needs you.
+With `--all`, the devices wait side by side and build one at a time. The phone must be paired for network use once (Xcode >
+Window > Devices and Simulators > "Connect via network"). `tools/refresh_device.sh --check` says when it last ran, whether
+the phone is reachable and whether it is locked. `tools/install_refresh_agent.sh` installs a launchd agent that runs it every hour and does
+something only once the last install is four days old (`--remove` takes it away); otherwise it is quiet, the
+result is in `~/Library/Logs/KitbagRefresh.log` (`KITBAG_NOTIFY=1` adds macOS notifications for every result). Installing over a running app
 closes it; the app's data stays.
 
 ## Architecture
