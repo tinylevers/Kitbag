@@ -243,6 +243,14 @@ risk, so they go first and can be released as free-signed builds while the membe
 5. **Order as in the table**, with 3 and 4 waiting for the membership (recommended). The membership is the author's act
    and is already on the path for the first two submissions.
 
+## Agreed with the Mac app master thread (2026-11-21)
+
+- Nothing is built until the author says go.
+- The membership will exist anyway when Mantissa and Routeline are submitted, so the WeatherKit field spike can start the day
+  the paid team is available, in parallel with their review, without delaying them.
+- If CloudKit is not ready when steps 0 to 2b are, that is said at that point, and the author may prefer Kitbag 1.0 without
+  sync and sync in 1.1. Sync is the one step that is allowed to move.
+
 ## Not verified
 
 Every **unverified** above, in one list, each with how it gets checked: WeatherKit field and past-day coverage (the spike);
@@ -250,3 +258,6 @@ exact attribution layout (Apple's attribution page when coding); whether the Sim
 without a paid team (try once after enrolment); the App Privacy label for WeatherKit and a private CloudKit database
 (Apple's label guidance when filling it in); which file APIs the privacy report counts (the archive's Privacy Report);
 CloudKit production-schema rules and the need for query indexes (CloudKit Dashboard and the spike).
+
+Each check is run when its step is reached, and its result is written here, under a heading `Results` with the date,
+what was run and what came of it, so that this list becomes a record.
