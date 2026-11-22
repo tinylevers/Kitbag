@@ -87,6 +87,11 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
   - `App/Home/LayoutStore.swift`: the tool order and the Today parts, kept in UserDefaults.
   - `App/Support/AppFiles.swift`: where data files live (Application Support/Kitbag) and how an unreadable one is set
     aside. A file written by hand is rewritten once on load so that every id stays the same.
+  - `App/Home/AuthorAppsView.swift` and `KitbagCore/AuthorApp`: the fixed "Apps" row under the tools (Routeline and Mantissa, real icons in
+    `Assets.xcassets/AuthorIcon*`, copied from each app's own `AppIcon`; refresh them when an app's icon changes). A tap opens the
+    installed app (`canOpenURL`, the two schemes in `LSApplicationQueriesSchemes`) or its App Store page; the row is hidden until
+    `AuthorApp.all` has a `storeID`. A debug build shows it with `-kitbagShowApps YES`. Never a tile among the tools, never more
+    than these two, never anything sent (App Review 2.5.8, 5.1.2).
   - `App/Modules/ModuleID.swift`: the tools: title, icon (a symbol on a colour), content.
   - `App/Home/`: `HomeView` (the date pinned at the top through `safeAreaInset` so that everything else scrolls under it, a
     material bar that gets an edge once something has passed beneath; then Today, the tools, the signature footer; the

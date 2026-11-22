@@ -63,6 +63,26 @@ private struct PadSidebar: View {
         .tag(SidebarItem.tool(module))
         .listRowBackground(rowBackground(for: .tool(module)))
       }
+
+      let apps = AuthorApps.visible
+      if !apps.isEmpty {
+        Section {
+          ForEach(apps) { app in
+            Button {
+              AuthorApps.open(app)
+            } label: {
+              HStack(spacing: 12) {
+                AppIconImage(image: AuthorApps.icon(app), size: 28)
+                Text(verbatim: app.name).foregroundStyle(.primary)
+              }
+            }
+            .listRowBackground(Color.clear)
+            .accessibilityHint(Text("Opens the app, or its App Store page if it is not installed", tableName: "Shell"))
+          }
+        } header: {
+          Text("Apps", tableName: "Shell")
+        }
+      }
     }
     .listStyle(.sidebar)
     .scrollContentBackground(.hidden)

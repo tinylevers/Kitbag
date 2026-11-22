@@ -153,8 +153,6 @@ struct SettingsView: View {
         }
         .listRowBackground(palette.card)
 
-        AuthorAppsSection()
-          .listRowBackground(palette.card)
       }
       .scrollContentBackground(.hidden)
       .themedScreen()
@@ -180,39 +178,6 @@ struct SettingsView: View {
     let version = info?["CFBundleShortVersionString"] as? String ?? "?"
     let build = info?["CFBundleVersion"] as? String ?? "?"
     return "\(version) (\(build))"
-  }
-}
-
-/// Links to the author's other apps, one row for each that is on the App Store (see `AuthorApp`). A link and nothing more:
-/// no tile and nothing of theirs inside Kitbag. Until one is live the section is not there at all.
-private struct AuthorAppsSection: View {
-  private let apps = AuthorApp.live(in: AuthorApp.all)
-
-  var body: some View {
-    if !apps.isEmpty {
-      Section {
-        ForEach(apps) { app in
-          if let url = app.storeURL {
-            Link(destination: url) {
-              VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: app.name).foregroundStyle(.primary)
-                Text(LocalizedStringKey(tagline(of: app)), tableName: "Settings").font(.footnote).foregroundStyle(
-                  Color.secondaryText)
-              }
-            }
-          }
-        }
-      } header: {
-        Text("More from the author", tableName: "Settings")
-      }
-    }
-  }
-
-  private func tagline(of app: AuthorApp) -> String {
-    switch app.id {
-    case "routeline": "A live bus map for Madison"
-    default: "An exact scientific and graphing calculator"
-    }
   }
 }
 

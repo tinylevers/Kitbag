@@ -77,6 +77,28 @@
           }
         }
       }
+    },
+    "Apps": {
+      "comment": "Heading of the row with the author's other apps, under the tools. Not the home screen.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ"
+          }
+        }
+      }
+    },
+    "Opens the app, or its App Store page if it is not installed": {
+      "comment": "Accessibility hint of an icon in the Apps row.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを開きます．入っていなければ App Store のページを開きます．"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

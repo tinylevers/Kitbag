@@ -1452,36 +1452,6 @@
         }
       }
     },
-    "More from the author": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "作者の他のアプリ"
-          }
-        }
-      }
-    },
-    "A live bus map for Madison": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "マディソンのバスのリアルタイム地図"
-          }
-        }
-      }
-    },
-    "An exact scientific and graphing calculator": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "厳密な関数電卓とグラフ電卓"
-          }
-        }
-      }
-    },
     "Today and tools": {
       "localizations": {
         "ja": {

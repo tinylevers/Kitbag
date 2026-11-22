@@ -61,10 +61,13 @@ and `guestName`; the full-screen cover with a house button stays only if a Kitba
 
 **Keep:** the widgets, the App Group, the backup file format (`BackupManager` already leaves guests out).
 
-**Promote from About:** a section "More from the author" in Settings > About with one row each for Routeline and Mantissa
-(icon, one line, a `Link` to the App Store page). A row exists only once its app is live (the identifier is a constant that
-is `nil` until then), so nothing points at a page that does not exist. No tile, no embedded content, no deep link into the
-other app, no use of their data: it stays a link, which keeps Kitbag clear of "merely a catalog".
+**Promote from About (changed by the author's decision of 2026-11-22):** not a section in Settings > About but a fixed row "Apps"
+under the tools (on Today in a narrow window, a section of the sidebar in a wide one), with the real icon and name of Routeline and
+Mantissa, separate from the tools and with nothing a person can add. A tap opens the app if it is installed, else its App Store
+page; whether it is installed is asked of iOS on the device (`canOpenURL`, `LSApplicationQueriesSchemes` holds only
+`dev.kosuke.routeline` and `dev.kosuke.mantissa`), and nothing is sent. A row exists only once its app is live (the identifier is a
+constant that is `nil` until then), so nothing points at a page that does not exist. No tile among the tools, no embedded
+content, no use of their data (App Review 2.5.8 and 5.1.2). The listing and the review notes call it "More from the author".
 
 **Data of the guests:** Headway wrote its own files into Kitbag's storage. Proposal: no migration (Routeline is a different
 app with a different bundle identifier and cannot read them) and one line in the release notes. The files are listed before
@@ -445,3 +448,23 @@ On the iPhone simulator in dark: the course detail and the course editor, the te
 sheet (the alert editor): all read well. With the iPad captures of the earlier sweep, every screen of the app that this thread can
 open has now been looked at in dark. **Not looked at: the widgets in dark** (a widget is seen only on a Home Screen; setting one up was
 not attempted). `docs/accessibility.md` is brought up to date.
+
+### 2026-11-22 (evening), the "Apps" row (the author's decision, relayed by the master thread)
+
+A fixed row "Apps" under the tools (Today in a narrow window; a sidebar section in a wide one) with the real icon and name of Routeline and
+Mantissa (`AuthorAppsView`, `KitbagCore/AuthorApp`, icons in `Assets.xcassets/AuthorIcon*`, copied from the two apps' own `AppIcon` at
+Mantissa `60fabdc` (branch `fix/store-readiness`) and Routeline `92c17a2` (branch `improve/stopped-buses-and-footer`): refresh when an icon
+changes). It replaces the "More from the author" section of Settings > About (removed). A tap: the installed app if `canOpenURL`
+says so, else its App Store page, else nothing; `LSApplicationQueriesSchemes` has only `dev.kosuke.routeline` and
+`dev.kosuke.mantissa`; the row stays hidden until `AuthorApp.all` has a `storeID` (so it is hidden today); PRIVACY.md says the check is
+made on the device and nothing is sent. The support and privacy-policy addresses (`AppLinks`) stay `nil` until the author decides
+where the pages live (the author's decision: on the apps' own website, not on GitHub).
+
+- Checked: `swift test` (256, with the action rules and the scheme checks), lint clean. In the simulators (iPhone and iPad Pro 13-inch),
+  with the debug flag `-kitbagShowApps YES`: the row is under the tools, separate, with a heading, real icons, in the sidebar as a
+  section on the iPad. **Opening an installed app, run on the iPhone simulator with a stand-in**: an older Mantissa simulator build
+  from the scratch folder, patched to register `dev.kosuke.mantissa` (a copy; no repository was touched). A tap on the Mantissa icon opened
+  it, with iOS's "back to Kitbag" link; the stand-in was uninstalled afterwards. This shows the mechanism (query schemes, `canOpenURL`,
+  `open`); **Not run:** the same with the real current Mantissa and with Routeline (Routeline's thread has still to register its scheme;
+  Mantissa's current branch has it), and the App Store path (there is no App Store in the simulator; only the decision is tested).
+- The simulator's screenshots lag one action behind, so a screenshot taken right after a tap may still show the old screen.

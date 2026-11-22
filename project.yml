@@ -83,6 +83,11 @@ targets:
         UILaunchScreen: {}
         # Kitbag uses only HTTPS, the keychain and Apple's own frameworks: no encryption of its own (export compliance).
         ITSAppUsesNonExemptEncryption: false
+        # The two apps of the author that the Apps row can open: iOS is asked on the device whether each is installed, and Kitbag may
+        # ask about these two and no others.
+        LSApplicationQueriesSchemes:
+          - dev.kosuke.routeline
+          - dev.kosuke.mantissa
         # A backup file (.kitbag) that Kitbag can open, so that one sent by AirDrop offers to restore itself.
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: dev.kosuke.kitbag.backup

@@ -16,6 +16,7 @@ struct HomeView: View {
       VStack(alignment: .leading, spacing: style.todayLayout == .editorial ? 24 : 30) {
         TodayView { shell.open($0) }
         ToolsView { shell.open(ModuleRoute($0)) }
+        AuthorAppsRow()
         SigningFooter { shell.open(ModuleRoute(.settings)) }
       }
       .padding(.horizontal, 20)

@@ -39,8 +39,12 @@ them. It does not contain or load other apps, and it has no place for links or a
 - All screenshots and sample data are invented. The weather data **[after 2b]** is Apple's. The source code is free software
   (GPL-3.0) at https://github.com/kosuke-apps/Kitbag; the copy from the App Store is under Apple's standard Licensed Application End
   User License Agreement (stated in the app, in Settings > About > Licences).
-- No other app's name, icon or content is used or promised; the "More from the author" rows of Settings > About appear only once
-  those apps are on the App Store and are plain links to their pages.
+- No other developer's app, name or icon is used. The only reference to other apps is a fixed row of two, "More from the author"
+  (the row's heading in the app is "Apps"), under the tools: the real icon and name of the author's own Routeline and Mantissa.
+  Tapping one leaves Kitbag, to the installed app or, if it is not installed, to its App Store page. Nothing of them runs in
+  Kitbag, nothing can be added to the row, and the row is not part of the list of tools. Whether an app is installed is asked of
+  iOS on the device (`canOpenURL`, with only the two apps' reverse-domain schemes in `LSApplicationQueriesSchemes`); nothing is
+  sent (5.1.2). A row appears only once the app has an App Store address.
 - Export compliance: the app uses only HTTPS and the system keychain (`ITSAppUsesNonExemptEncryption` is false).
 
 ## Support and privacy

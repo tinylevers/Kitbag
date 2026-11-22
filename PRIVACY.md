@@ -10,6 +10,8 @@ below).
   stored in the app's own storage on the phone. They are part of an iCloud or computer backup of the phone if you make
   one, and nowhere else. Kitbag does not use iCloud itself.
 - **Your settings** (language, theme, which tools are shown, reminder choices, weather place, units).
+- **Which of the author's other apps are installed:** Kitbag asks iOS, on the device, whether Routeline and Mantissa are installed, to
+  decide whether a tap opens the app or its App Store page. The question is answered on the device and nothing is sent.
 - **Your location:** Kitbag never asks for it and has no permission to read it. The weather is for a place you choose by
   name; only that place is kept.
 - **The addresses of calendars you subscribe to** (a Canvas or Google "secret address" lets anyone who has it read that
