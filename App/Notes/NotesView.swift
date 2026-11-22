@@ -226,12 +226,12 @@ struct NoteRow: View {
         if !note.attachments.isEmpty {
           Label("\(note.attachments.count)", systemImage: "paperclip")
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
             .accessibilityLabel(Text("\(note.attachments.count) attachments", tableName: "Notes"))
         }
       }
       if !note.preview.isEmpty {
-        Text(note.preview).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+        Text(note.preview).font(.subheadline).foregroundStyle(Color.secondaryText).lineLimit(2)
       }
       HStack(spacing: 6) {
         Text(note.modifiedAt, format: .dateTime.month(.abbreviated).day().hour().minute())

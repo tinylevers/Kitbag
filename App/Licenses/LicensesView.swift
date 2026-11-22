@@ -33,7 +33,7 @@ struct LicensesView: View {
             Text(
               "Weather data by Open-Meteo.com, under CC BY 4.0. Free for non-commercial use.", tableName: "Licenses"
             )
-            .font(.footnote).foregroundStyle(.secondary)
+            .font(.footnote).foregroundStyle(Color.secondaryText)
           }
         }
         Link(destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!) {
@@ -52,7 +52,7 @@ struct LicensesView: View {
           } label: {
             VStack(alignment: .leading, spacing: 2) {
               Text(verbatim: credit.name)
-              Text("\(Text(credit.purpose)) · \(credit.licence)").font(.footnote).foregroundStyle(.secondary)
+              Text("\(Text(credit.purpose)) · \(credit.licence)").font(.footnote).foregroundStyle(Color.secondaryText)
             }
           }
         }
@@ -99,12 +99,12 @@ private struct LicenseText: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 12) {
         Text(verbatim: copyright).font(.subheadline.weight(.semibold))
-        Text(verbatim: licence).font(.footnote).foregroundStyle(.secondary)
+        Text(verbatim: licence).font(.footnote).foregroundStyle(Color.secondaryText)
         if let text {
           Text(verbatim: text).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
         } else {
           Text("The text of this licence is in the source repository.", tableName: "Licenses")
-            .font(.footnote).foregroundStyle(.secondary)
+            .font(.footnote).foregroundStyle(Color.secondaryText)
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)

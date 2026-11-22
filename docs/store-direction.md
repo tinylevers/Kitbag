@@ -410,3 +410,31 @@ The code has no animation beyond a divider's fade and one disclosure.
 **Contrast, the rest of the calculation.** The system secondary label (the grey of the 121 `.secondary` texts) is 3.2 to 3.4:1 on the light
 themes' surfaces, so small secondary text in light mode is below 4.5:1; on the dark themes it is 4.3 to 5.9:1. The Sufficient Contrast
 label therefore cannot be claimed yet (`docs/accessibility.md` says what would fix it).
+
+### 2026-11-22 (afternoon), secondary text colour (the master thread's plan: one colour, 4.5:1 in light, Increase Contrast darker)
+
+`Color.secondaryText` (in `App/Theme/Theme.swift`) replaces the system's secondary grey wherever Kitbag styles text or a symbol as
+secondary: 116 `.foregroundStyle(.secondary)` uses in `App/` (the nine in `Widgets/` are left alone, a widget draws on the system's
+vibrancy), six conditions that choose a secondary colour for text (done and overdue deadlines, the data-use limit, the notification
+status, the weather day strip) and the headings of the System theme. Light mode: grey `5C5C61`, 4.9:1 or better on every light
+surface of the app (white, the two cream backgrounds, the slate and grouped greys, the sticky note); Increase Contrast on: `3D3D42`
+(7.9:1 or better); dark mode: the system's own secondary label, unchanged. Left as they were: translucent fills and rules, the
+dimmed numbers of the days outside the month, the placeholder dashes of the weather table, the note editor's dimmed marks.
+
+- Measured: in the real screenshot of Today, the due-soon dates had a darkest pixel of (136,136,138) on (250,248,246): **3.34:1** before;
+  **6.27:1** after; **10.19:1** with Increase Contrast on (simulator setting).
+- Regression check, same form as for the fonts: the build of the commit before (`f09d0d7`, in a worktree) against the build after, the
+  same iPhone simulator, default text size, fourteen screens, light and dark, captured alone, a pixel comparison at 6 % tolerance with
+  the changed pixels marked in red. **Light:** the red marks are only the secondary-styled texts and symbols (dates, course codes,
+  captions such as "Credits counted", the weekday letters of the month page, "Nothing on this day.", the dashes of the feels-like
+  line, the three menu symbols of the GPA screen, the weather figures under the chart); between 8 and 2,500 pixels per screen out of
+  3.2 million; no line moved, no other text or colour changed. The two dark-only screens in the light run: 0 pixels. **Dark:** no
+  text changed (0 to 430 pixels per screen, which are the home-indicator bar at the very bottom, the glass edge of the round buttons
+  and the three menu symbols of the GPA screen, whose hierarchical grey differs by a shade from the system label). A first dark run
+  was thrown away: the first capture after switching appearance was black.
+- Evidence: before and after images of Today, the GPA screen and Settings, a capture with Increase Contrast on, red-marked diffs of every
+  screen and the changed-pixel counts were made and are kept outside the repository.
+- `swift test` (252) and the lint were run on the same tree.
+- Not changed, and still the system's grey (about 3.4:1 in light mode): the 34 section footers, 17 labelled values and the 21 text
+  field placeholders that the system styles, and the dimmed marks of the note editor. They are the rest of the "Sufficient Contrast"
+  claim (`docs/accessibility.md`).

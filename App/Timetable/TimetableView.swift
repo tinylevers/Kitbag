@@ -200,7 +200,7 @@ struct TimetableView: View {
       if term.courses.isEmpty {
         Text("No courses in this term yet.", tableName: "Timetable")
           .font(.subheadline)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Color.secondaryText)
       }
       ForEach(term.courses) { course in
         CourseCard(course: course) { sheet = .course(termID: term.id, courseID: course.id) }
@@ -261,7 +261,7 @@ struct TimetableView: View {
       Button {
         store.dismissNotices()
       } label: {
-        Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+        Image(systemName: "xmark.circle.fill").foregroundStyle(Color.secondaryText)
       }
       .accessibilityLabel(Text("Dismiss", tableName: "Timetable"))
     }

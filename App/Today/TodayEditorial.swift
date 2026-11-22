@@ -45,7 +45,7 @@ struct TodayEditorial: View {
         } else {
           Text("No classes in the next week.", tableName: "Today")
             .font(.system(.subheadline, design: .serif).italic())
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
         }
       }
     case .todaysClasses:
@@ -67,7 +67,7 @@ struct TodayEditorial: View {
                 .font(.system(.subheadline, design: .serif).weight(.semibold))
                 .lineLimit(1)
               if !note.preview.isEmpty {
-                Text(note.preview).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                Text(note.preview).font(.footnote).foregroundStyle(Color.secondaryText).lineLimit(2)
               }
             }
             Spacer(minLength: 0)
@@ -159,7 +159,7 @@ private struct EditorialNextClass: View {
         }
         Text(details)
           .font(.footnote)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Color.secondaryText)
         if inProgress {
           ProgressBar(
             fraction: now.timeIntervalSince(upcoming.start) / max(upcoming.end.timeIntervalSince(upcoming.start), 1),

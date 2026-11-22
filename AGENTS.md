@@ -80,7 +80,7 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
     `history.json` is the person's own and stays), and refreshes the weather and the stale subscriptions when the app
     becomes active.
   - `App/Theme/`: `Theme` (five themes: Ivory, Slate, Midnight, Forest, System; each has a light and a dark palette,
-    a title typeface and may force dark; `themedScreen()`, `themedCard()`, `SectionHeading`), `ThemeStore` (choice and
+    a title typeface and may force dark; `themedScreen()`, `themedCard()`, `SectionHeading`). Small text in a colour of its own uses `Color.secondaryText` (secondary grey, 4.5:1 or better; darker with Increase Contrast) or `Color.textRed`, `textGreen`, `textOrange`, `textCyan`, never the system's bright ones or `.secondary`; `scaledFont` is for fonts that must follow the text size, `ThemeStore` (choice and
     appearance in UserDefaults, `ThemeRoot` hands the palette and tint down).
   - `App/Settings/SettingsView.swift`: theme and appearance, the app icon (alternate icons made by
     `tools/make_icons.swift`, shown from `IconPreviews.xcassets`), and the lists that order and hide tools and Today's parts.

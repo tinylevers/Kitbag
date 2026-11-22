@@ -8,7 +8,7 @@ struct SearchField: View {
 
   var body: some View {
     HStack(spacing: 8) {
-      Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+      Image(systemName: "magnifyingglass").foregroundStyle(Color.secondaryText)
       TextField(text: $text) {
         prompt
       }
@@ -18,7 +18,7 @@ struct SearchField: View {
         Button {
           text = ""
         } label: {
-          Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+          Image(systemName: "xmark.circle.fill").foregroundStyle(Color.secondaryText)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("Clear", tableName: "Notes"))

@@ -110,7 +110,7 @@ struct GradeScalesView: View {
           separator: "  ")
       )
       .font(.caption)
-      .foregroundStyle(.secondary)
+      .foregroundStyle(Color.secondaryText)
       .lineLimit(2)
     }
   }

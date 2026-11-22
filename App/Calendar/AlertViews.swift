@@ -129,7 +129,7 @@ struct AlertList: View {
       VStack(alignment: .leading, spacing: 2) {
         Text(alert.title(hasTime: hasTime)).foregroundStyle(.primary)
         if hasTime != true, let time = alert.timeOfDay {
-          Text("at \(time.formatted)", tableName: "Calendar").font(.caption).foregroundStyle(.secondary)
+          Text("at \(time.formatted)", tableName: "Calendar").font(.caption).foregroundStyle(Color.secondaryText)
         }
         if let fireDate, let fire = fireDate(alert) {
           fireText(fire).font(.caption)
@@ -157,9 +157,9 @@ struct AlertList: View {
         Text(shown, format: format)
         Text("· after quiet hours", tableName: "Calendar")
       }
-      .foregroundStyle(.secondary)
+      .foregroundStyle(Color.secondaryText)
     } else {
-      Text(shown, format: format).foregroundStyle(.secondary)
+      Text(shown, format: format).foregroundStyle(Color.secondaryText)
     }
   }
 }

@@ -76,7 +76,7 @@ struct AttachmentTile: View {
             Image(uiImage: thumbnail).resizable().scaledToFit()
           }
         } else {
-          Image(systemName: symbol).font(.title2).foregroundStyle(.secondary)
+          Image(systemName: symbol).font(.title2).foregroundStyle(Color.secondaryText)
         }
       }
       .frame(width: side, height: side)

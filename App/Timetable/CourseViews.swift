@@ -43,7 +43,7 @@ struct CourseCard: View {
                 Text(course.instructors.joined(separator: ", ")).font(.caption).lineLimit(1)
               }
             }
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
           }
         }
         .multilineTextAlignment(.leading)
@@ -187,9 +187,10 @@ struct CourseDetailView: View {
               .font(.subheadline.monospacedDigit())
           }
           Text(meeting.days.map { $0.name(width: .short) }.joined(separator: " "))
-            .font(.footnote).foregroundStyle(.secondary)
+            .font(.footnote).foregroundStyle(Color.secondaryText)
           if !meeting.location.isEmpty {
-            Label(meeting.location, systemImage: "mappin.and.ellipse").font(.footnote).foregroundStyle(.secondary)
+            Label(meeting.location, systemImage: "mappin.and.ellipse").font(.footnote).foregroundStyle(
+              Color.secondaryText)
           }
         }
         .padding(.vertical, 2)
@@ -238,7 +239,7 @@ struct CourseDetailView: View {
             Text(item.title).foregroundStyle(.primary)
             Spacer()
             Text(item.date.date(calendar: .current), format: .dateTime.month(.abbreviated).day())
-              .font(.footnote).foregroundStyle(.secondary)
+              .font(.footnote).foregroundStyle(Color.secondaryText)
           }
         }
       }
@@ -277,7 +278,7 @@ struct CourseDetailView: View {
             Text(note.title.isEmpty ? L10n.string("New note", table: "Notes") : note.title).foregroundStyle(
               .primary)
             if !note.preview.isEmpty {
-              Text(note.preview).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+              Text(note.preview).font(.footnote).foregroundStyle(Color.secondaryText).lineLimit(1)
             }
           }
         }

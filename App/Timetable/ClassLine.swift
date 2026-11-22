@@ -12,11 +12,11 @@ struct ClassLine: View {
         .overlay(Circle().stroke(Color.primary.opacity(0.25), lineWidth: 0.5))
       Text("\(slot.meeting.start.twelveHourText)–\(slot.meeting.end.twelveHourText)")
         .font(.footnote.monospacedDigit())
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.secondaryText)
         .frame(width: 88, alignment: .leading)
       Text(slot.course.code).font(.subheadline.weight(.medium))
       Spacer(minLength: 8)
-      Text(slot.meeting.location).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+      Text(slot.meeting.location).font(.footnote).foregroundStyle(Color.secondaryText).lineLimit(1)
     }
     .opacity(isOver ? 0.4 : 1)
     .accessibilityElement(children: .combine)

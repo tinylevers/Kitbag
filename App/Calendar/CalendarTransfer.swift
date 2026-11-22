@@ -106,7 +106,7 @@ struct ImportPreviewSheet: View {
           if isUpdate { Text("Update", tableName: "Calendar").bold() }
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.secondaryText)
       }
     }
   }
@@ -215,7 +215,7 @@ struct SubscriptionsView: View {
         }
       }
       .font(.footnote)
-      .foregroundStyle(.secondary)
+      .foregroundStyle(Color.secondaryText)
     }
   }
 }

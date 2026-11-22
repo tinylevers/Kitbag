@@ -302,16 +302,16 @@ struct WeatherMetricDetail: View {
         if day == today {
           Text("Today", tableName: "Weather").font(.caption).foregroundStyle(palette.accent)
         } else if day < today {
-          Text("Past", tableName: "Weather").font(.caption).foregroundStyle(.secondary)
+          Text("Past", tableName: "Weather").font(.caption).foregroundStyle(Color.secondaryText)
         }
       }
       Spacer()
       VStack(alignment: .trailing, spacing: 0) {
         HStack(alignment: .firstTextBaseline, spacing: 3) {
           Text(reading.text).scaledFont(34, weight: .semibold)
-          Text(reader.unit(metric)).font(.footnote).foregroundStyle(.secondary)
+          Text(reader.unit(metric)).font(.footnote).foregroundStyle(Color.secondaryText)
         }
-        if let detail = reading.detail { Text(detail).font(.footnote).foregroundStyle(.secondary) }
+        if let detail = reading.detail { Text(detail).font(.footnote).foregroundStyle(Color.secondaryText) }
       }
     }
     .padding(.horizontal, 4)
@@ -323,7 +323,7 @@ struct WeatherMetricDetail: View {
   private var dayChart: some View {
     let days = forecast.daily
     return VStack(alignment: .leading, spacing: 4) {
-      Text("Every day", tableName: "Weather").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+      Text("Every day", tableName: "Weather").font(.caption.weight(.semibold)).foregroundStyle(Color.secondaryText)
       Chart {
         ForEach(days) { entry in
           if let value = reader.reading(metric, on: entry.date).value {
@@ -413,10 +413,10 @@ struct WeatherMetricDetail: View {
     let low = values.min() ?? 0
     let high = values.max() ?? 1
     return VStack(alignment: .leading, spacing: 6) {
-      Text("Calendar", tableName: "Weather").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+      Text("Calendar", tableName: "Weather").font(.caption.weight(.semibold)).foregroundStyle(Color.secondaryText)
       LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
         ForEach(weekdays, id: \.self) { name in
-          Text(name).scaledFont(10, weight: .medium).foregroundStyle(.secondary)
+          Text(name).scaledFont(10, weight: .medium).foregroundStyle(Color.secondaryText)
         }
         ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
           if let entry = cell {
@@ -446,9 +446,9 @@ struct WeatherMetricDetail: View {
     } label: {
       VStack(spacing: 1) {
         Text("\(date.day)").scaledFont(9, weight: date == today ? .bold : .regular).foregroundStyle(
-          date == today ? palette.accent : .secondary)
+          date == today ? palette.accent : Color.secondaryText)
         Text(reading.text).scaledFont(12, weight: .semibold).lineLimit(1).minimumScaleFactor(0.6)
-        Text(reading.detail ?? " ").scaledFont(8).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(
+        Text(reading.detail ?? " ").scaledFont(8).foregroundStyle(Color.secondaryText).lineLimit(1).minimumScaleFactor(
           0.5)
       }
       .frame(maxWidth: .infinity, minHeight: 50)
@@ -470,11 +470,13 @@ struct WeatherMetricDetail: View {
   @ViewBuilder private var hourSection: some View {
     let hours = forecast.hours(on: day)
     VStack(alignment: .leading, spacing: 4) {
-      Text("Through the day", tableName: "Weather").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+      Text("Through the day", tableName: "Weather").font(.caption.weight(.semibold)).foregroundStyle(
+        Color.secondaryText)
       if metric == .sun {
         SunStrip(day: forecast.day(day), forecast: forecast, isToday: day == today)
       } else if hours.isEmpty {
-        Text("No hourly figures for this day.", tableName: "Weather").font(.footnote).foregroundStyle(.secondary)
+        Text("No hourly figures for this day.", tableName: "Weather").font(.footnote).foregroundStyle(
+          Color.secondaryText)
       } else {
         hourChart(hours)
       }
@@ -524,7 +526,7 @@ struct WeatherMetricDetail: View {
       .foregroundStyle(palette.accent)
       .interpolationMethod(.catmullRom)
     LineMark(x: .value("Hour", hour.time), y: .value("Feels", feels), series: .value("S", "b"))
-      .foregroundStyle(Color.secondary)
+      .foregroundStyle(Color.secondaryText)
       .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
       .interpolationMethod(.catmullRom)
   }
@@ -536,7 +538,7 @@ struct WeatherMetricDetail: View {
       .interpolationMethod(.catmullRom)
     if let gust = hour.windGusts {
       LineMark(x: .value("Hour", hour.time), y: .value("Gusts", format.windValue(gust)), series: .value("S", "b"))
-        .foregroundStyle(Color.secondary)
+        .foregroundStyle(Color.secondaryText)
         .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
         .interpolationMethod(.catmullRom)
     }
@@ -634,13 +636,14 @@ private struct SunStrip: View {
         .frame(height: 14)
         HStack {
           ForEach([0, 6, 12, 18, 24], id: \.self) { hour in
-            Text("\(hour)").scaledFont(9).foregroundStyle(.secondary)
+            Text("\(hour)").scaledFont(9).foregroundStyle(Color.secondaryText)
             if hour < 24 { Spacer() }
           }
         }
       }
     } else {
-      Text("No sunrise or sunset on this day.", tableName: "Weather").font(.footnote).foregroundStyle(.secondary)
+      Text("No sunrise or sunset on this day.", tableName: "Weather").font(.footnote).foregroundStyle(
+        Color.secondaryText)
     }
   }
 }

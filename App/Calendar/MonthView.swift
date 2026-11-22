@@ -38,7 +38,7 @@ struct MonthGridView: View {
         ForEach(MonthGrid.columnOrder(calendar: calendar), id: \.self) { weekday in
           Text(calendar.veryShortStandaloneWeekdaySymbols[weekday.calendarSymbolIndex])
             .font(.caption2.weight(.medium))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
             .frame(maxWidth: .infinity)
         }
       }
@@ -100,7 +100,7 @@ private struct DayCell: View {
           }
           if kinds.isEmpty && hasDone {
             if differentiateWithoutColor {
-              Image(systemName: "checkmark").font(.system(size: 7, weight: .bold)).foregroundStyle(.secondary)
+              Image(systemName: "checkmark").font(.system(size: 7, weight: .bold)).foregroundStyle(Color.secondaryText)
             } else {
               Circle().fill(Color.secondary.opacity(0.4)).frame(width: 5, height: 5)
             }
@@ -171,17 +171,17 @@ struct DayAgenda: View {
         VStack(alignment: .leading, spacing: 8) {
           ForEach(subscribed, id: \.occurrence.id) { item in
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-              Image(systemName: "calendar.badge.clock").foregroundStyle(.secondary).frame(width: 20)
+              Image(systemName: "calendar.badge.clock").foregroundStyle(Color.secondaryText).frame(width: 20)
               VStack(alignment: .leading, spacing: 1) {
                 Text(item.occurrence.title).font(.subheadline.weight(.medium))
-                Text(item.subscription.name).font(.caption).foregroundStyle(.secondary)
+                Text(item.subscription.name).font(.caption).foregroundStyle(Color.secondaryText)
               }
               Spacer(minLength: 8)
               if item.occurrence.isAllDay {
-                Text("All day", tableName: "Calendar").font(.footnote).foregroundStyle(.secondary)
+                Text("All day", tableName: "Calendar").font(.footnote).foregroundStyle(Color.secondaryText)
               } else {
                 Text(item.occurrence.start, format: .dateTime.hour().minute()).font(.footnote).foregroundStyle(
-                  .secondary)
+                  Color.secondaryText)
               }
             }
           }
@@ -190,7 +190,7 @@ struct DayAgenda: View {
       if slots.isEmpty && items.isEmpty && termEvents.isEmpty && subscribed.isEmpty {
         Text("Nothing on this day.", tableName: "Calendar")
           .font(.subheadline)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Color.secondaryText)
       }
     }
     .themedCard(padding: 16, radius: 20)

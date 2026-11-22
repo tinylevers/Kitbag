@@ -144,7 +144,7 @@ struct TermHeader: View {
           }
         }
         .font(.subheadline)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.secondaryText)
         if let start = term.startDate, let end = term.endDate, end > start, term.contains(today) {
           let total = Double(end.days(since: start, calendar: calendar))
           let done = Double(today.days(since: start, calendar: calendar))
@@ -167,7 +167,7 @@ struct TermHeader: View {
           .font(.subheadline)
         }
       }
-      Text(summaryText).font(.footnote).foregroundStyle(.secondary)
+      Text(summaryText).font(.footnote).foregroundStyle(Color.secondaryText)
     }
     .themedCard()
   }

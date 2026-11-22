@@ -62,7 +62,7 @@ struct GPAView: View {
           overallCard
           if terms.isEmpty {
             Text("Add a term you took, or a course, with the plus button.", tableName: "GPA")
-              .font(.subheadline).foregroundStyle(.secondary)
+              .font(.subheadline).foregroundStyle(Color.secondaryText)
           }
           ForEach(terms) { term in termCard(term) }
           if !openCourses.isEmpty || !terms.isEmpty {
@@ -229,10 +229,11 @@ struct GPAView: View {
           Spacer()
           Text("Credits earned: \(format(earnedCredits))", tableName: "GPA")
         }
-        .font(.footnote).foregroundStyle(.secondary)
+        .font(.footnote).foregroundStyle(Color.secondaryText)
       } else {
-        Text("–").scaledFont(56, weight: .semibold, design: design).foregroundStyle(.secondary)
-        Text("Enter grades and credits to see your GPA.", tableName: "GPA").font(.footnote).foregroundStyle(.secondary)
+        Text("–").scaledFont(56, weight: .semibold, design: design).foregroundStyle(Color.secondaryText)
+        Text("Enter grades and credits to see your GPA.", tableName: "GPA").font(.footnote).foregroundStyle(
+          Color.secondaryText)
       }
     }
     .themedCard(padding: 18, radius: 22)
@@ -254,13 +255,13 @@ struct GPAView: View {
       HStack(alignment: .firstTextBaseline) {
         VStack(alignment: .leading, spacing: 2) {
           Text(term.termName).scaledFont(19, weight: .semibold, design: design)
-          if let note = termNote(term) { Text(note).font(.caption).foregroundStyle(.secondary) }
+          if let note = termNote(term) { Text(note).font(.caption).foregroundStyle(Color.secondaryText) }
         }
         Spacer()
         if let result = result(term) {
           Text(format(result.gpa)).scaledFont(19, weight: .semibold, design: design)
         } else {
-          Text("–").foregroundStyle(.secondary)
+          Text("–").foregroundStyle(Color.secondaryText)
         }
         termMenu(term)
       }
@@ -268,7 +269,7 @@ struct GPAView: View {
         courseRow(course, in: term)
       }
       if term.courses.isEmpty {
-        Text("No courses in this term.", tableName: "GPA").font(.footnote).foregroundStyle(.secondary)
+        Text("No courses in this term.", tableName: "GPA").font(.footnote).foregroundStyle(Color.secondaryText)
       }
     }
     .themedCard()
@@ -332,7 +333,7 @@ struct GPAView: View {
         }
       }
     } label: {
-      Image(systemName: "ellipsis.circle").foregroundStyle(.secondary)
+      Image(systemName: "ellipsis.circle").foregroundStyle(Color.secondaryText)
     }
     .accessibilityLabel(Text("Term options", tableName: "GPA"))
   }
@@ -346,12 +347,12 @@ struct GPAView: View {
           Circle().fill(course.color.strongColor).frame(width: 10, height: 10)
           Text(course.code).font(.subheadline.weight(.medium)).lineLimit(2).multilineTextAlignment(.leading)
           if let credits = course.credits {
-            Text(creditsText(credits)).font(.caption).foregroundStyle(.secondary)
+            Text(creditsText(credits)).font(.caption).foregroundStyle(Color.secondaryText)
           } else {
             Text("add credits", tableName: "GPA").font(.caption).foregroundStyle(Color.textOrange)
           }
           if let symbol = course.gpaMode.symbol {
-            Image(systemName: symbol).font(.caption).foregroundStyle(.secondary)
+            Image(systemName: symbol).font(.caption).foregroundStyle(Color.secondaryText)
           }
           Spacer(minLength: 4)
         }
@@ -396,12 +397,12 @@ struct GPAView: View {
       SectionHeading(Text("What if", tableName: "GPA"))
       if !openCourses.isEmpty {
         Text("Imagine grades for courses that have none yet.", tableName: "GPA").font(.footnote).foregroundStyle(
-          .secondary)
+          Color.secondaryText)
         ForEach(openCourses, id: \.course.id) { item in
           HStack {
             Circle().fill(item.course.color.strongColor).frame(width: 10, height: 10)
             Text(item.course.code).font(.subheadline.weight(.medium))
-            Text(item.term.termName).font(.caption).foregroundStyle(.secondary)
+            Text(item.term.termName).font(.caption).foregroundStyle(Color.secondaryText)
             Spacer()
             imaginedMenu(for: item.course, scale: scale(for: item.term))
           }
@@ -409,7 +410,8 @@ struct GPAView: View {
       }
 
       Divider()
-      Text("Imagine a course that is not in any term.", tableName: "GPA").font(.footnote).foregroundStyle(.secondary)
+      Text("Imagine a course that is not in any term.", tableName: "GPA").font(.footnote).foregroundStyle(
+        Color.secondaryText)
       ForEach(hypothetical) { course in
         HStack {
           Text("\(creditsText(course.credits)) credits", tableName: "GPA").font(.subheadline)
@@ -418,7 +420,7 @@ struct GPAView: View {
           Button {
             hypothetical.removeAll { $0.id == course.id }
           } label: {
-            Image(systemName: "minus.circle.fill").foregroundStyle(.secondary)
+            Image(systemName: "minus.circle.fill").foregroundStyle(Color.secondaryText)
           }
           .buttonStyle(.plain)
           .accessibilityLabel(Text("Remove", tableName: "GPA"))
@@ -469,7 +471,7 @@ struct GPAView: View {
             ) {
               HStack {
                 Text(item.1.code).font(.subheadline)
-                Text(item.0.termName).font(.caption).foregroundStyle(.secondary)
+                Text(item.0.termName).font(.caption).foregroundStyle(Color.secondaryText)
               }
             }
           }
@@ -481,7 +483,7 @@ struct GPAView: View {
       Divider()
       HStack {
         VStack(alignment: .leading) {
-          Text("Now", tableName: "GPA").font(.caption).foregroundStyle(.secondary)
+          Text("Now", tableName: "GPA").font(.caption).foregroundStyle(Color.secondaryText)
           Text(overall.map { format($0.gpa) } ?? "–").font(.title3.weight(.semibold))
         }
         Spacer()
@@ -491,7 +493,7 @@ struct GPAView: View {
         }
         Spacer()
         VStack(alignment: .trailing) {
-          Text("What if", tableName: "GPA").font(.caption).foregroundStyle(.secondary)
+          Text("What if", tableName: "GPA").font(.caption).foregroundStyle(Color.secondaryText)
           Text(projected.map { format($0.gpa) } ?? "–").font(.title3.weight(.semibold))
         }
       }
@@ -572,11 +574,13 @@ struct GPAView: View {
           Text("Needs an average of \(format(needed)) on those credits.", tableName: "GPA").font(
             .subheadline.weight(.medium))
           if let grade = GPA.lowestGrade(reaching: needed, scale: scale) {
-            Text("That is \(grade) or better on average.", tableName: "GPA").font(.footnote).foregroundStyle(.secondary)
+            Text("That is \(grade) or better on average.", tableName: "GPA").font(.footnote).foregroundStyle(
+              Color.secondaryText)
           }
         }
       } else {
-        Text("Enter the credits you still have to earn.", tableName: "GPA").font(.footnote).foregroundStyle(.secondary)
+        Text("Enter the credits you still have to earn.", tableName: "GPA").font(.footnote).foregroundStyle(
+          Color.secondaryText)
       }
     }
     .themedCard()

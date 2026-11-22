@@ -178,7 +178,7 @@ struct NextClassButton: View {
       } else {
         Text("No classes in the next week.", tableName: "Today")
           .font(.subheadline)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Color.secondaryText)
       }
     }
   }
@@ -364,8 +364,8 @@ struct DueSoonRow: View {
             .frame(width: 20)
           VStack(alignment: .leading, spacing: 2) {
             Text(deadline.title).font(.subheadline.weight(.medium))
-            if let course { Text(course.code).font(.caption).foregroundStyle(.secondary) }
-            dueText.font(.footnote).foregroundStyle(.secondary)
+            if let course { Text(course.code).font(.caption).foregroundStyle(Color.secondaryText) }
+            dueText.font(.footnote).foregroundStyle(Color.secondaryText)
           }
         }
       } else {
@@ -374,9 +374,9 @@ struct DueSoonRow: View {
             .foregroundStyle(deadline.kind.color)
             .frame(width: 20)
           Text(deadline.title).font(.subheadline.weight(.medium)).lineLimit(1)
-          if let course { Text(course.code).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+          if let course { Text(course.code).font(.caption).foregroundStyle(Color.secondaryText).lineLimit(1) }
           Spacer(minLength: 8)
-          dueText.font(.footnote).foregroundStyle(.secondary)
+          dueText.font(.footnote).foregroundStyle(Color.secondaryText)
         }
       }
     }
@@ -460,18 +460,18 @@ struct ExternalDueRow: View {
       typeSize.isAccessibilitySize
       ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 10))
     layout {
-      Image(systemName: "calendar.badge.clock").foregroundStyle(.secondary).frame(width: 20)
+      Image(systemName: "calendar.badge.clock").foregroundStyle(Color.secondaryText).frame(width: 20)
       VStack(alignment: .leading, spacing: 1) {
         Text(occurrence.title).font(.subheadline.weight(.medium)).lineLimit(2)
-        Text(name).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+        Text(name).font(.caption).foregroundStyle(Color.secondaryText).lineLimit(1)
       }
       if typeSize.isAccessibilitySize { EmptyView() } else { Spacer(minLength: 8) }
       if occurrence.isAllDay {
         Text(occurrence.start, format: Date.FormatStyle(timeZone: .gmt).weekday(.abbreviated).month(.abbreviated).day())
-          .font(.footnote).foregroundStyle(.secondary)
+          .font(.footnote).foregroundStyle(Color.secondaryText)
       } else {
         Text(occurrence.start, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
-          .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
+          .font(.footnote).foregroundStyle(Color.secondaryText).multilineTextAlignment(.trailing)
       }
     }
     .accessibilityElement(children: .combine)

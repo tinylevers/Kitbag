@@ -17,12 +17,12 @@ struct PlacePicker: View {
         if searching {
           ProgressView().frame(maxWidth: .infinity)
         } else if let reason = store.searchBlocked {
-          Text(SubscriptionStore.describe(reason)).foregroundStyle(.secondary)
+          Text(SubscriptionStore.describe(reason)).foregroundStyle(Color.secondaryText)
         } else if store.searchFailed {
           Text("Could not search. Check your connection and try again.", tableName: "Weather")
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
         } else if searched && results.isEmpty {
-          Text("No places found.", tableName: "Weather").foregroundStyle(.secondary)
+          Text("No places found.", tableName: "Weather").foregroundStyle(Color.secondaryText)
         }
         Section {
           ForEach(Array(results.enumerated()), id: \.offset) { _, place in
@@ -34,7 +34,7 @@ struct PlacePicker: View {
             } label: {
               VStack(alignment: .leading, spacing: 2) {
                 Text(place.name).foregroundStyle(.primary)
-                if !place.detail.isEmpty { Text(place.detail).font(.footnote).foregroundStyle(.secondary) }
+                if !place.detail.isEmpty { Text(place.detail).font(.footnote).foregroundStyle(Color.secondaryText) }
               }
             }
           }
@@ -76,7 +76,7 @@ struct WeatherCard: View {
       WeatherSymbol(kind: forecast.current.kind, isDay: forecast.current.isDay, size: 34)
       VStack(alignment: .leading, spacing: 1) {
         Text(format.temperature(forecast.current.temperature)).font(.title2.weight(.semibold))
-        Text(forecast.current.kind.title).font(.footnote).foregroundStyle(.secondary)
+        Text(forecast.current.kind.title).font(.footnote).foregroundStyle(Color.secondaryText)
       }
       Spacer(minLength: 8)
       VStack(alignment: .trailing, spacing: 1) {
@@ -92,7 +92,7 @@ struct WeatherCard: View {
               .foregroundStyle(Color.textCyan)
           }
         }
-        Text(forecast.place.name).font(.caption).foregroundStyle(.secondary)
+        Text(forecast.place.name).font(.caption).foregroundStyle(Color.secondaryText)
       }
     }
     .themedCard(padding: 14, radius: 20)

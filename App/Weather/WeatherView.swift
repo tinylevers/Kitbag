@@ -178,7 +178,7 @@ struct WeatherView: View {
             tableName: "Weather")
         }
         Text("Feels like \(format.temperature(current.apparentTemperature))", tableName: "Weather")
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Color.secondaryText)
       }
       .font(.footnote)
       Spacer(minLength: 4)
@@ -192,7 +192,7 @@ struct WeatherView: View {
             Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
           }
           if !forecast.place.detail.isEmpty {
-            Text(forecast.place.detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            Text(forecast.place.detail).font(.caption2).foregroundStyle(Color.secondaryText).lineLimit(1)
           }
         }
         .foregroundStyle(.primary)
@@ -275,7 +275,7 @@ struct WeatherView: View {
         }
       }
       .font(.caption2)
-      .foregroundStyle(.secondary)
+      .foregroundStyle(Color.secondaryText)
     }
   }
 
@@ -293,7 +293,7 @@ struct WeatherView: View {
     return VStack(alignment: .leading, spacing: 4) {
       HStack(spacing: 6) {
         Text(name).font(.caption.weight(.semibold))
-        Text("Tap a figure for every day", tableName: "Weather").font(.caption2).foregroundStyle(.secondary)
+        Text("Tap a figure for every day", tableName: "Weather").font(.caption2).foregroundStyle(Color.secondaryText)
       }
       .padding(.horizontal, 2)
       LazyVGrid(columns: columns, spacing: 6) {
@@ -312,9 +312,9 @@ struct WeatherView: View {
         Image(systemName: metric.symbol).font(.caption).foregroundStyle(metric.tint)
         HStack(alignment: .firstTextBaseline, spacing: 1) {
           Text(reading.text).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
-          if !unit.isEmpty, reading.value != nil { Text(unit).scaledFont(8).foregroundStyle(.secondary) }
+          if !unit.isEmpty, reading.value != nil { Text(unit).scaledFont(8).foregroundStyle(Color.secondaryText) }
         }
-        Text(reading.detail ?? " ").scaledFont(9).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(
+        Text(reading.detail ?? " ").scaledFont(9).foregroundStyle(Color.secondaryText).lineLimit(1).minimumScaleFactor(
           0.6)
       }
       .frame(maxWidth: .infinity)
@@ -336,7 +336,7 @@ struct WeatherView: View {
       Link(destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!) { Text("CC BY 4.0") }
     }
     .font(.caption2)
-    .foregroundStyle(.secondary)
+    .foregroundStyle(Color.secondaryText)
     .lineLimit(1)
     .minimumScaleFactor(0.7)
   }
@@ -417,7 +417,7 @@ private struct DayStrip: View {
         .scaledFont(13, weight: .semibold)
       WeatherSymbol(kind: day.kind, isDay: true, size: 15 * unit).frame(height: 18 * unit)
       Text(format.temperature(day.maxTemperature)).scaledFont(11, weight: .semibold)
-      Text(format.temperature(day.minTemperature)).scaledFont(10).foregroundStyle(.secondary)
+      Text(format.temperature(day.minTemperature)).scaledFont(10).foregroundStyle(Color.secondaryText)
     }
     .frame(width: 44 * unit)
     .padding(.vertical, 5)
@@ -486,7 +486,7 @@ private struct HourChart: View {
             x: .value("Hour", hour.time), y: .value("Feels like", format.temperatureValue(hour.apparentTemperature)),
             series: .value("Series", "feels")
           )
-          .foregroundStyle(Color.secondary)
+          .foregroundStyle(Color.secondaryText)
           .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
           .interpolationMethod(.catmullRom)
           LineMark(
@@ -549,12 +549,12 @@ private struct HourChart: View {
           .font(.caption.weight(.bold))
         Text(format.temperature(hour.temperature)).font(.caption.weight(.semibold))
         Text("Feels \(format.temperature(hour.apparentTemperature))", tableName: "Weather").font(.caption2)
-          .foregroundStyle(
-            .secondary)
+          .foregroundStyle(Color.secondaryText)
         if let chance = hour.precipitationProbability {
-          Text("Rain \(format.percent(chance))", tableName: "Weather").font(.caption2).foregroundStyle(.secondary)
+          Text("Rain \(format.percent(chance))", tableName: "Weather").font(.caption2).foregroundStyle(
+            Color.secondaryText)
         }
-        Text(format.wind(hour.windSpeed)).font(.caption2).foregroundStyle(.secondary)
+        Text(format.wind(hour.windSpeed)).font(.caption2).foregroundStyle(Color.secondaryText)
         Spacer(minLength: 0)
         Image(systemName: "xmark.circle.fill").font(.caption2).foregroundStyle(.tertiary)
       }
@@ -705,7 +705,7 @@ private struct HourlyTable: View {
       Text("\(Int(format.temperatureValue(hour.temperature).rounded()))°").scaledFont(12, weight: .semibold)
     case .feelsLike:
       Text("\(Int(format.temperatureValue(hour.apparentTemperature).rounded()))°").scaledFont(11)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.secondaryText)
     case .rainChance:
       text(hour.precipitationProbability.map { "\(Int($0.rounded()))" })
     case .rain:

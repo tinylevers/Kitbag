@@ -45,7 +45,7 @@ struct SettingsView: View {
             StylePicker()
             Text(themes.style.summary)
               .font(.footnote)
-              .foregroundStyle(.secondary)
+              .foregroundStyle(Color.secondaryText)
               .padding(.horizontal, 16)
           }
           .listRowInsets(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
@@ -197,7 +197,7 @@ private struct AuthorAppsSection: View {
               VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: app.name).foregroundStyle(.primary)
                 Text(LocalizedStringKey(tagline(of: app)), tableName: "Settings").font(.footnote).foregroundStyle(
-                  .secondary)
+                  Color.secondaryText)
               }
             }
           }
@@ -280,7 +280,7 @@ private struct NotificationSettings: View {
   var body: some View {
     Section {
       LabeledContent {
-        Text(statusText, tableName: "Settings").foregroundStyle(allowed ? Color.secondary : Color.textRed)
+        Text(statusText, tableName: "Settings").foregroundStyle(allowed ? Color.secondaryText : Color.textRed)
       } label: {
         Text("Notifications", tableName: "Settings")
       }
@@ -546,7 +546,7 @@ private struct TodayLayoutView: View {
       Section {
         ForEach(layout.orderedSections) { section in
           HStack(spacing: 12) {
-            Image(systemName: section.symbol).frame(width: 26).foregroundStyle(.secondary)
+            Image(systemName: section.symbol).frame(width: 26).foregroundStyle(Color.secondaryText)
             Text(section.title)
             Spacer()
             Toggle(

@@ -97,7 +97,7 @@ struct GradeReportPreview: View {
                 Text(course.name).font(.subheadline).lineLimit(2)
                 Spacer(minLength: 8)
                 Text(course.credits.formatted(.number.precision(.fractionLength(0...1))))
-                  .font(.caption).foregroundStyle(.secondary)
+                  .font(.caption).foregroundStyle(Color.secondaryText)
                 Text(course.grade ?? "–").font(.subheadline.weight(.semibold)).frame(minWidth: 28)
               }
             }

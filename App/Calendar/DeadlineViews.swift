@@ -33,7 +33,7 @@ struct DeadlineRow: View {
           Text(deadline.title)
             .font(.subheadline.weight(.medium))
             .strikethrough(deadline.isDone)
-            .foregroundStyle(deadline.isDone ? Color.secondary : Color.primary)
+            .foregroundStyle(deadline.isDone ? Color.secondaryText : Color.primary)
             .multilineTextAlignment(.leading)
           HStack(spacing: 6) {
             Image(systemName: deadline.kind.symbol).foregroundStyle(deadline.kind.color)
@@ -44,10 +44,10 @@ struct DeadlineRow: View {
             }
             if overdue { Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Color.textRed) }
             dueText
-              .foregroundStyle(overdue ? Color.textRed : Color.secondary)
+              .foregroundStyle(overdue ? Color.textRed : Color.secondaryText)
           }
           .font(.caption)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Color.secondaryText)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())

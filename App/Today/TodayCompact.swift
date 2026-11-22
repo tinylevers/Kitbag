@@ -31,7 +31,8 @@ struct TodayCompact: View {
               }
               .buttonStyle(.plain)
             } else {
-              Text("No classes in the next week.", tableName: "Today").font(.footnote).foregroundStyle(.secondary)
+              Text("No classes in the next week.", tableName: "Today").font(.footnote).foregroundStyle(
+                Color.secondaryText)
             }
           }
         case .todaysClasses:
@@ -84,7 +85,7 @@ private struct CompactWeatherRow: View {
     HStack(spacing: 8) {
       WeatherSymbol(kind: forecast.current.kind, isDay: forecast.current.isDay, size: 22)
       Text(format.temperature(forecast.current.temperature)).font(.headline)
-      Text(forecast.current.kind.title).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+      Text(forecast.current.kind.title).font(.footnote).foregroundStyle(Color.secondaryText).lineLimit(1)
       Spacer(minLength: 6)
       if let today {
         Text(
@@ -93,7 +94,7 @@ private struct CompactWeatherRow: View {
         )
         .font(.caption)
       }
-      Text(forecast.place.name).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+      Text(forecast.place.name).font(.caption2).foregroundStyle(Color.secondaryText).lineLimit(1)
     }
     .themedCard(padding: 10, radius: 14)
     .accessibilityElement(children: .combine)
@@ -117,16 +118,16 @@ private struct CompactNextClassRow: View {
         (inProgress ? Text("Now", tableName: "Today") : Text("Next", tableName: "Today"))
           .font(.caption2.weight(.bold))
           .textCase(.uppercase)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Color.secondaryText)
         Text(slot.course.code).font(.headline).lineLimit(1)
-        Text(timeRange).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+        Text(timeRange).font(.footnote.monospacedDigit()).foregroundStyle(Color.secondaryText)
         Spacer(minLength: 6)
-        timing.font(.caption.weight(.medium)).foregroundStyle(.secondary)
+        timing.font(.caption.weight(.medium)).foregroundStyle(Color.secondaryText)
       }
       if !slot.meeting.location.isEmpty {
         Label(slot.meeting.location, systemImage: "mappin.and.ellipse")
           .font(.caption)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Color.secondaryText)
           .lineLimit(1)
           .padding(.leading, 12)
       }

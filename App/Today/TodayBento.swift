@@ -142,7 +142,7 @@ private struct BentoWeatherTile: View {
         .scaledFont(38, weight: .semibold, design: design)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
-      Text(forecast.current.kind.title).font(.footnote).foregroundStyle(.secondary)
+      Text(forecast.current.kind.title).font(.footnote).foregroundStyle(Color.secondaryText)
       if let today {
         Text(
           "H \(format.temperature(today.maxTemperature))  L \(format.temperature(today.minTemperature))",
@@ -155,7 +155,7 @@ private struct BentoWeatherTile: View {
             .foregroundStyle(Color.textCyan)
         }
       }
-      Text(forecast.place.name).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+      Text(forecast.place.name).font(.caption2).foregroundStyle(Color.secondaryText).lineLimit(1)
     }
     .frame(maxHeight: .infinity, alignment: .topLeading)
     .themedCard(padding: 16, radius: 22)

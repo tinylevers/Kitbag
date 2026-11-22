@@ -192,7 +192,7 @@ private struct MutedCoursesView: View {
                 .overlay(Circle().stroke(Color.primary.opacity(0.25), lineWidth: 0.5))
               VStack(alignment: .leading, spacing: 0) {
                 Text(course.code)
-                if !course.title.isEmpty { Text(course.title).font(.caption).foregroundStyle(.secondary) }
+                if !course.title.isEmpty { Text(course.title).font(.caption).foregroundStyle(Color.secondaryText) }
               }
             }
           }
@@ -335,7 +335,7 @@ private struct PendingRemindersView: View {
 
       if loaded, mine.isEmpty {
         Section {
-          Text("Nothing is scheduled right now.", tableName: "Settings").foregroundStyle(.secondary)
+          Text("Nothing is scheduled right now.", tableName: "Settings").foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
       }
@@ -343,11 +343,11 @@ private struct PendingRemindersView: View {
       Section {
         ForEach(mine) { item in
           HStack(alignment: .top, spacing: 12) {
-            Image(systemName: symbol(item.kind)).foregroundStyle(.secondary).frame(width: 22)
+            Image(systemName: symbol(item.kind)).foregroundStyle(Color.secondaryText).frame(width: 22)
             VStack(alignment: .leading, spacing: 2) {
               Text(item.title).font(.subheadline.weight(.medium))
               let detail = [item.subtitle, item.body].filter { !$0.isEmpty }.joined(separator: " · ")
-              if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(.secondary) }
+              if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(Color.secondaryText) }
               if let date = item.date {
                 Text(date, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
                   .font(.caption.weight(.medium))

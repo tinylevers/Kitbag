@@ -235,7 +235,7 @@ struct CalendarView: View {
       Button {
         deadlines.dismissNotices()
       } label: {
-        Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+        Image(systemName: "xmark.circle.fill").foregroundStyle(Color.secondaryText)
       }
       .accessibilityLabel(Text("Dismiss", tableName: "Calendar"))
     }

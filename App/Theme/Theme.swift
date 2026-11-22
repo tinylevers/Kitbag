@@ -29,6 +29,17 @@ extension Color {
   static let textGreen = Color(light: 0x1B6E36, dark: 0x7ED89B)
   static let textOrange = Color(light: 0x9A4A00, dark: 0xFFB454)
   static let textCyan = Color(light: 0x00687F, dark: 0x5ED3F3)
+
+  /// The grey of secondary text (dates, captions, hints). The system's own secondary grey is 3.2 to 3.4:1 on the light themes'
+  /// backgrounds and cards, below the 4.5:1 that small text needs. In light mode this is darker (4.9:1 or better on every light
+  /// surface); with Increase Contrast on it is darker still (7.9:1 or better); in dark mode it is the system's own colour,
+  /// unchanged (4.3 to 5.9:1). Use it for text; the system grey stays for fills, rules and placeholders.
+  static let secondaryText = Color(
+    uiColor: UIColor { traits in
+      if traits.userInterfaceStyle == .dark { return UIColor.secondaryLabel.resolvedColor(with: traits) }
+      func grey(_ value: CGFloat) -> UIColor { UIColor(red: value, green: value, blue: value + 0.02, alpha: 1) }
+      return traits.accessibilityContrast == .high ? grey(0x3D / 255) : grey(0x5C / 255)
+    })
 }
 
 /// The colours of a theme in one appearance (light or dark).
@@ -140,12 +151,12 @@ struct KitbagTheme {
       backgroundTop: Color(uiColor: .systemGroupedBackground),
       backgroundBottom: Color(uiColor: .systemGroupedBackground),
       card: Color(uiColor: .secondarySystemGroupedBackground), cardStroke: Color.clear, accent: Color.blue,
-      shadow: Color.clear, heading: Color.secondary),
+      shadow: Color.clear, heading: Color.secondaryText),
     dark: Palette(
       backgroundTop: Color(uiColor: .systemGroupedBackground),
       backgroundBottom: Color(uiColor: .systemGroupedBackground),
       card: Color(uiColor: .secondarySystemGroupedBackground), cardStroke: Color.clear, accent: Color.blue,
-      shadow: Color.clear, heading: Color.secondary),
+      shadow: Color.clear, heading: Color.secondaryText),
     design: .default, forcedScheme: nil)
 }
 

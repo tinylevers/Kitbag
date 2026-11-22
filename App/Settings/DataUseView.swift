@@ -59,7 +59,7 @@ struct DataUseView: View {
         Image(systemName: connectionSymbol)
         Text(connectionName)
       }
-      .foregroundStyle(store.connection.isMetered ? Color.textOrange : Color.secondary)
+      .foregroundStyle(store.connection.isMetered ? Color.textOrange : Color.secondaryText)
       .accessibilityElement(children: .combine)
     }
     .listRowBackground(palette.card)
@@ -101,7 +101,7 @@ struct DataUseView: View {
             .tint(used >= limit ? Color.red : palette.accent)
           Text("Used this month on mobile data: \(Self.size(used)) of \(Self.size(limit))", tableName: "DataUse")
             .font(.footnote)
-            .foregroundStyle(used >= limit ? Color.textRed : Color.secondary)
+            .foregroundStyle(used >= limit ? Color.textRed : Color.secondaryText)
         }
       }
     } footer: {
@@ -224,7 +224,7 @@ struct DataUseView: View {
       (Text("Wi-Fi \(Self.size(tally.wifi)) · mobile \(Self.size(tally.mobile))", tableName: "DataUse")
         + Text(verbatim: " · ") + Text("\(tally.requests) updates", tableName: "DataUse"))
         .font(.caption)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.secondaryText)
         .monospacedDigit()
     }
     .accessibilityElement(children: .combine)
