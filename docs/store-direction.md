@@ -216,7 +216,7 @@ conflict edges; (f) two-device test on an iPhone and an iPad, then a TestFlight 
 | 2.4.2 | No background work except the CloudKit notification. |
 | 5.2.2 | The calendar subscription fetches an address the person enters (their own Canvas or Google feed) with no Kitbag identity; the review notes say so. WeatherKit and CloudKit are Apple's own services. |
 | Universal app | A 13-inch iPad needs 13-inch screenshots; `tools/capture_screens.sh` gets an iPad variant for a 13-inch simulator. |
-| Licence | GPL-3.0 (the author's announced direction). `LICENSE`, README and `THIRD_PARTY.md` were switched by the GitHub management thread (branch merged 2026-11-22); the copyright string, the Licences screen and AGENTS.md by this thread, with the wording of Mantissa's store-readiness branch. Versions 0.1.0 to 0.5.2 stay MIT. |
+| Licence | GPL-3.0 (the author's announced direction). `LICENSE`, README and `THIRD_PARTY.md` were switched by the GitHub management thread (branch merged 2026-11-22); the copyright string, the Licences screen and AGENTS.md by this thread, with the wording of Mantissa's store-readiness branch. |
 | Repository | Fourteen local commits (iPad work, renewal script) are not pushed; pushing and the release gate go through the GitHub management thread. |
 
 ## Added to step 4 by the Mac app master thread (2026-11-21, after it read guidelines 2, 4 and 5 again)

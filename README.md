@@ -155,8 +155,7 @@ a simulator. `AGENTS.md` has the file-by-file map. `docs/ipad-design.md` explain
 ## Licence
 
 Kitbag is free software under the GNU General Public License, version 3 (GPL-3.0): Copyright (c) 2026 Kosuke Satake
-(see [LICENSE](LICENSE)). Third-party material is listed in `THIRD_PARTY.md`. Everything published before the switch to
-GPL-3.0, including version 0.5.2 and the commits before the one that replaced `LICENSE`, stays under the MIT licence.
+(see [LICENSE](LICENSE)). Third-party material is listed in `THIRD_PARTY.md`.
 
 Kitbag is the official name of this project and <https://github.com/kosuke-apps/Kitbag> its official source;
 forks use another name. The iPhone app on the App Store is offered under Apple's standard end user licence agreement.
