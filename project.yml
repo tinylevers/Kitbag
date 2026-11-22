@@ -81,6 +81,8 @@ targets:
         # A backup that is opened in Kitbag is copied, not edited where it is.
         LSSupportsOpeningDocumentsInPlace: false
         UILaunchScreen: {}
+        # Kitbag uses only HTTPS, the keychain and Apple's own frameworks: no encryption of its own (export compliance).
+        ITSAppUsesNonExemptEncryption: false
         # A backup file (.kitbag) that Kitbag can open, so that one sent by AirDrop offers to restore itself.
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: dev.kosuke.kitbag.backup

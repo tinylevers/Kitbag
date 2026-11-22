@@ -319,3 +319,34 @@ or store number is set; none is today). Added: `LegacyGuestData` (KitbagCore) an
   to remove; only the prefix test is run); a Release build and the Release binary (step 4); the widgets in the simulator;
   the real devices. Mantissa's `history.json` is left in Application Support on purpose (the person's own history; Kitbag
   never reads it). The ignored `Guests/` folder (34 MB) is still on this machine; deleting it is the author's to do.
+
+### 2026-11-22, step 2a (a chosen place, no location permission) and the hygiene part of step 4, version 0.8.0
+
+2a: `PlaceSearch` (MapKit's `MKLocalSearch`) replaces Open-Meteo's place search; `LocationProvider`, the follow-my-location mode, the
+Use my location buttons and the location purpose string (and its two translations, which still named bus stops) are gone.
+`weather.followsLocation` is removed on launch; the last place found stays. The rules that turn a result into a place are in
+`KitbagCore/PlaceCandidate`, tested.
+
+- Checked: `swift test` (252 tests) and lint clean; in the iPhone simulator, Weather > Choose a place has no location button, a
+  search for "Madison" lists "Madison, WI, United States" (Apple's search works in the Simulator with no key), choosing it loads
+  the forecast, and the options menu has Change place and the units. Generated `Info.plist` has no `NS*UsageDescription` key.
+- Not checked: a search on a real device, results in Japanese for a Japanese query (the search follows the phone's language, not
+  Kitbag's own language choice), a failed search (no connection) on screen.
+
+Step 4, what was run and found:
+
+- 2.5.19: the 13 test launch arguments (`kitbagOpen`, `kitbagFakeExpiry`, `kitbagSnoozeTest` and the rest) are in no string of the
+  Release binary built for a device (`strings`, with the Debug build as the positive control). `kitbag.theme`, `.style`,
+  `.appearance` are ordinary settings.
+- Privacy manifest: `nm` and `strings` over the Release app and the widget extension. The app reads a file's modification date
+  (`ShareSheet`, in the app's own temporary folder): declared as `NSPrivacyAccessedAPICategoryFileTimestamp`, `C617.1`, next to
+  UserDefaults `CA92.1`. The widget extension uses no required-reason API (it shares the App Group by files, not defaults), so it
+  has no manifest. **This is a symbol and source scan, not Xcode's Privacy Report**, which is made from an archive and is still
+  the reference before the submission.
+- `ITSAppUsesNonExemptEncryption` is `false` in `project.yml` (only HTTPS, the keychain and Apple frameworks).
+- Contrast: the small section headings of the Ivory and Slate light themes were below 4.5:1 and are darker now
+  (`docs/accessibility.md`).
+- Accessibility: `docs/accessibility.md` lists, feature by feature, what was checked and what was not. At present none of the seven
+  features can honestly be claimed; the file says what each needs.
+- Release bundle: 18 MB (about half of 0.6.0's). **Not run:** `tools/make_unsigned_ipa.sh` (the machine-path check of its payload);
+  an archive and its Privacy Report; the Release app on a device.

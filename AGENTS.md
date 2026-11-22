@@ -208,8 +208,9 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
   - Licensing and privacy: `LICENSE` (MIT, Copyright (c) 2026 Kosuke Satake) is copied into the app and shown in Settings >
     About > Licences (`App/Licenses/LicensesView.swift`: Kitbag with its text from the bundle, plus the data credits). That screen, `LICENSE`,
     `THIRD_PARTY.md` and the README must change together. `PRIVACY.md` says what stays on the phone and lists every network address in Kitbag's own
-    code; `App/Resources/PrivacyInfo.xcprivacy` declares no tracking and the one required-reason API used (UserDefaults,
-    CA92.1). Pre-publication checks (all done 2026-10-18, nothing published): gitleaks clean over the history, only the
+    code; `App/Resources/PrivacyInfo.xcprivacy` declares no tracking and the two required-reason APIs used (UserDefaults, CA92.1; file
+    timestamps, C617.1, from `ShareSheet` reading the dates of its own temporary folders). The widget extension uses none (checked
+    in the Release binary on 2026-11-22). What was checked for accessibility, and what was not, is in `docs/accessibility.md`. Pre-publication checks (all done 2026-10-18, nothing published): gitleaks clean over the history, only the
     noreply address in commits, no `.label.toml` tracked, no local path in a tracked file, personal data kept in `Local/`.
   - Backup folder (`App/Backup/BackupFolder.swift`): the person picks a folder with the system picker (iCloud Drive works, and
     needs no capability, which a free Apple ID cannot sign: tested, Xcode says "Personal development teams do not support the

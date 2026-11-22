@@ -375,12 +375,14 @@ struct TimetablePageViewer: View {
           } label: {
             Image(systemName: "minus.magnifyingglass")
           }
+          .accessibilityLabel(Text("Zoom out", tableName: "Timetable"))
           .disabled(zoom <= 1)
           Button {
             setZoom(zoom + 0.5)
           } label: {
             Image(systemName: "plus.magnifyingglass")
           }
+          .accessibilityLabel(Text("Zoom in", tableName: "Timetable"))
           .disabled(zoom >= 4)
           Spacer()
           Button(action: exportPDF) {

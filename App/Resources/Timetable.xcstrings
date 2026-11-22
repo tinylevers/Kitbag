@@ -919,6 +919,28 @@
           }
         }
       }
+    },
+    "Zoom out": {
+      "comment": "Accessibility label of a button that zooms the timetable page.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縮小"
+          }
+        }
+      }
+    },
+    "Zoom in": {
+      "comment": "Accessibility label of a button that zooms the timetable page.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拡大"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

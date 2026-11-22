@@ -62,7 +62,7 @@ struct KitbagTheme {
       card: Color(hex: 0xFFFFFF, opacity: 0.82),
       cardStroke: Color(hex: 0xDCCDB1, opacity: 0.7), accent: Color(hex: 0x8C2F39),
       shadow: Color(hex: 0x5A4524, opacity: 0.10),
-      heading: Color(hex: 0x8A7A5C)),
+      heading: Color(hex: 0x706148)),
     dark: Palette(
       backgroundTop: Color(hex: 0x1D1A16), backgroundBottom: Color(hex: 0x272119),
       card: Color(hex: 0xFFFFFF, opacity: 0.06),
@@ -79,7 +79,7 @@ struct KitbagTheme {
       card: Color(hex: 0xFFFFFF, opacity: 0.9),
       cardStroke: Color(hex: 0xD3DAE8, opacity: 0.8), accent: Color(hex: 0x3B5BDB),
       shadow: Color(hex: 0x1F2A44, opacity: 0.08),
-      heading: Color(hex: 0x6B7690)),
+      heading: Color(hex: 0x58627C)),
     dark: Palette(
       backgroundTop: Color(hex: 0x11141B), backgroundBottom: Color(hex: 0x1A202C),
       card: Color(hex: 0xFFFFFF, opacity: 0.06),
