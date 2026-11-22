@@ -438,3 +438,10 @@ dimmed numbers of the days outside the month, the placeholder dashes of the weat
 - Not changed, and still the system's grey (about 3.4:1 in light mode): the 34 section footers, 17 labelled values and the 21 text
   field placeholders that the system styles, and the dimmed marks of the note editor. They are the rest of the "Sufficient Contrast"
   claim (`docs/accessibility.md`).
+
+### 2026-11-22 (evening), the rest of the dark sweep
+
+On the iPhone simulator in dark: the course detail and the course editor, the term editor, and the new-deadline editor with its Reminder
+sheet (the alert editor): all read well. With the iPad captures of the earlier sweep, every screen of the app that this thread can
+open has now been looked at in dark. **Not looked at: the widgets in dark** (a widget is seen only on a Home Screen; setting one up was
+not attempted). `docs/accessibility.md` is brought up to date.
