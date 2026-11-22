@@ -41,9 +41,12 @@ struct ColumnsLayout: Layout {
     max((total - gutter * CGFloat(columns - 1)) / CGFloat(columns), 1)
   }
 
-  private func place(_ subviews: Subviews, columnWidth: CGFloat) -> (heights: [CGFloat], result: ColumnPlacement.Result) {
+  private func place(_ subviews: Subviews, columnWidth: CGFloat) -> (heights: [CGFloat], result: ColumnPlacement.Result)
+  {
     let heights = subviews.map { $0.sizeThatFits(ProposedViewSize(width: columnWidth, height: nil)).height }
-    return (heights, ColumnPlacement.place(heights: heights.map(Double.init), columns: columns, spacing: Double(spacing)))
+    return (
+      heights, ColumnPlacement.place(heights: heights.map(Double.init), columns: columns, spacing: Double(spacing))
+    )
   }
 
   func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {

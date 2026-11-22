@@ -336,7 +336,8 @@ struct ReminderScheduler {
       content.title = L10n.string("Kitbag stops opening today at \(time)", table: "Settings")
     }
     content.body = String(
-      localized: "Connect your \(DeviceName.current) to your Mac and install Kitbag again to renew it.", table: "Settings")
+      localized: "Connect your \(DeviceName.current) to your Mac and install Kitbag again to renew it.",
+      table: "Settings")
     content.sound = .default
     return content
   }

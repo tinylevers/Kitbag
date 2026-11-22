@@ -25,7 +25,11 @@ private struct MeasuresDetailWidth: ViewModifier {
       if width > 0 { content.environment(\.detailWidth, LayoutWidth(width: width)) }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .onGeometryChange(for: Double.self) { Double($0.size.width) } action: { width = $0 }
+    .onGeometryChange(for: Double.self) {
+      Double($0.size.width)
+    } action: {
+      width = $0
+    }
   }
 }
 

@@ -61,13 +61,16 @@ struct KitbagRoot: View {
     @ViewBuilder private var widthBadge: some View {
       if UserDefaults.standard.bool(forKey: "kitbagShowWidth") {
         GeometryReader { proxy in
-          Text(verbatim: "w \(Int(proxy.size.width.rounded())) \(sizeClass == .regular ? "regular" : "compact") d=\(shell.detail?.module.rawValue ?? "-") r=\(shell.route?.module.rawValue ?? "-") n=\(shell.openNote?.uuidString.prefix(4) ?? "-")")
-            .font(.caption2.monospaced())
-            .padding(4)
-            .background(.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 4))
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-            .allowsHitTesting(false)
+          Text(
+            verbatim:
+              "w \(Int(proxy.size.width.rounded())) \(sizeClass == .regular ? "regular" : "compact") d=\(shell.detail?.module.rawValue ?? "-") r=\(shell.route?.module.rawValue ?? "-") n=\(shell.openNote?.uuidString.prefix(4) ?? "-")"
+          )
+          .font(.caption2.monospaced())
+          .padding(4)
+          .background(.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 4))
+          .foregroundStyle(.white)
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+          .allowsHitTesting(false)
         }
       }
     }
