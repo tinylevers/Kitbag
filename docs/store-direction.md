@@ -359,3 +359,16 @@ conflict; the full GPL-3.0 text, 35 KB, with the copyright line above it). This 
 licence sentence, the standard warranty notice, a link to the source, the Apple EULA sentence and the AI-assistance and privacy
 sentence, English and Japanese) and AGENTS.md. Not checked: the Licences screen on a device, and the Japanese wording by anyone but
 the author.
+
+### 2026-11-22 (afternoon), the three small accessibility items and the Larger Text fix, after the master thread's plan
+
+- Larger Text: 43 fixed-size fonts now scale (`scaledFont`); the weather screen, the term header, Today's due-soon rows and the note
+  titles adapt at the accessibility sizes; the month page caps its numbers. Captured at AX3 and the largest size, and the default
+  size compared with the earlier captures (Notes identical, Today the same). One regression found in the captures and fixed: the
+  month page's day numbers turned into "..." in their 32 pt cells. A crash found on the first run (the replacement had rewritten
+  the modifier's own body into a call to itself: infinite recursion) is fixed; the lesson is that a bulk rewrite of source needs a
+  launch before it is trusted.
+- Contrast: bright system colours used as small text were replaced (see `docs/accessibility.md`).
+- Differentiate Without Color: run in the simulator with the setting on; the month page shows symbols.
+- Dark: the deadline editor and the weather metric sheet were looked at in dark; the rest is listed in `docs/accessibility.md`.
+- Not done: VoiceOver, Voice Control, and the screens listed as not looked at.

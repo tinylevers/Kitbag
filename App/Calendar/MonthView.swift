@@ -75,6 +75,8 @@ private struct DayCell: View {
       VStack(spacing: 3) {
         Text("\(day.day)")
           .scaledFont(16, weight: isToday ? .bold : .regular)
+          // A month grid of seven narrow columns cannot hold the largest text; the Upcoming list beside it can.
+          .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
           .foregroundStyle(isToday ? Color.white : (isInMonth ? Color.primary : Color.secondary.opacity(0.55)))
           .frame(width: 32, height: 32)
           .background {

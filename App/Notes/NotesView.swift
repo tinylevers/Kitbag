@@ -195,7 +195,7 @@ struct NotesView: View {
       selected = store.create().id
     } label: {
       Image(systemName: "square.and.pencil")
-        .scaledFont(22, weight: .semibold)
+        .font(.system(size: 22, weight: .semibold))
         .foregroundStyle(.white)
         .frame(width: 56, height: 56)
         .background(Color.accentColor, in: Circle())
@@ -210,6 +210,7 @@ struct NotesView: View {
 /// A note in a list: its title, the start of its text, when it changed, and a pin if it is pinned.
 struct NoteRow: View {
   @Environment(TimetableStore.self) private var timetable
+  @Environment(\.dynamicTypeSize) private var typeSize
   let note: Note
 
   var body: some View {
@@ -218,7 +219,7 @@ struct NoteRow: View {
       HStack {
         Text(note.title.isEmpty ? L10n.string("New note", table: "Notes") : note.title)
           .font(.headline)
-          .lineLimit(1)
+          .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
         if note.isPinned {
           Image(systemName: "pin.fill").font(.caption).foregroundStyle(Color.textOrange)
         }
