@@ -77,7 +77,7 @@ targets:
         CFBundleDisplayName: Kitbag
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSHumanReadableCopyright: Copyright © 2026 Kosuke Satake. MIT License.
+        NSHumanReadableCopyright: Copyright © 2026 Kosuke Satake. GPL-3.0 License.
         # A backup that is opened in Kitbag is copied, not edited where it is.
         LSSupportsOpeningDocumentsInPlace: false
         UILaunchScreen: {}

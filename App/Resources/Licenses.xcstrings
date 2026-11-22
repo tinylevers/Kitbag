@@ -78,12 +78,42 @@
         }
       }
     },
-    "Kitbag is free software under the MIT licence. It was built with AI assistance. What it sends over the network is listed in the privacy policy.": {
+    "Source code": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kitbag は MIT ライセンスのフリーソフトウェアで，AI の支援を受けて作られました．ネットワークに送る内容は，プライバシーポリシーに書かれています．"
+            "value": "ソースコード"
+          }
+        }
+      }
+    },
+    "Kitbag is free software: you can redistribute it and change it under the terms of the GNU General Public License, version 3. It has no third-party code.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitbag はフリーソフトウェアです．GNU General Public License バージョン 3 の条件のもとで，再配布や変更ができます．第三者のコードは使っていません．"
+          }
+        }
+      }
+    },
+    "The copy of Kitbag from the App Store is licensed to you under Apple's standard Licensed Application End User License Agreement. The source code is free software under the GNU General Public License, version 3.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store から入手した Kitbag は，Apple の標準使用許諾契約（Licensed Application End User License Agreement）のもとで使用許諾されます．ソースコードは GNU General Public License バージョン 3 のフリーソフトウェアです．"
+          }
+        }
+      }
+    },
+    "It was built with AI assistance. What it sends over the network is listed in the privacy policy.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI の支援を受けて作られました．ネットワークに送る内容は，プライバシーポリシーに書かれています．"
           }
         }
       }

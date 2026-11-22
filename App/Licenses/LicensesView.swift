@@ -20,7 +20,7 @@ struct LicensesView: View {
 
   private static let credits: [Credit] = [
     Credit(
-      id: "kitbag", name: "Kitbag", purpose: LocalizedStringResource("This app", table: "Licenses"), licence: "MIT",
+      id: "kitbag", name: "Kitbag", purpose: LocalizedStringResource("This app", table: "Licenses"), licence: "GPL-3.0",
       copyright: "Copyright (c) 2026 Kosuke Satake", file: ("LICENSE", nil), link: nil)
   ]
 
@@ -59,9 +59,25 @@ struct LicensesView: View {
       } header: {
         Text("Software", tableName: "Licenses")
       } footer: {
-        Text(
-          "Kitbag is free software under the MIT licence. It was built with AI assistance. What it sends over the network is listed in the privacy policy.",
-          tableName: "Licenses")
+        VStack(alignment: .leading, spacing: 8) {
+          Link(destination: AppLinks.source) {
+            Text("Source code", tableName: "Licenses").frame(minHeight: 44, alignment: .leading)
+          }
+          Text(
+            "Kitbag is free software: you can redistribute it and change it under the terms of the GNU General Public License, version 3. It has no third-party code.",
+            tableName: "Licenses")
+          // The notice the licence itself asks a program to show; it is the licence's own wording, so it is not translated.
+          Text(
+            verbatim:
+              "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
+          )
+          Text(
+            "The copy of Kitbag from the App Store is licensed to you under Apple's standard Licensed Application End User License Agreement. The source code is free software under the GNU General Public License, version 3.",
+            tableName: "Licenses")
+          Text(
+            "It was built with AI assistance. What it sends over the network is listed in the privacy policy.",
+            tableName: "Licenses")
+        }
       }
       .listRowBackground(palette.card)
     }

@@ -205,7 +205,7 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
     (`LanguageRoot`); text built in code goes through `L10n.string` and dates through `formattedInLanguage` or a style with
     `.locale(...)`, because `String(localized:)` and `formatted(date:time:)` would follow the phone. The choice is passed to
     the widgets (through `WidgetSettings`). Never use `String(localized:)` in Kitbag's own sources.
-  - Licensing and privacy: `LICENSE` (MIT, Copyright (c) 2026 Kosuke Satake) is copied into the app and shown in Settings >
+  - Licensing and privacy: `LICENSE` (GPL-3.0, Copyright (c) 2026 Kosuke Satake; 0.1.0 to 0.5.2 were published under MIT) is copied into the app and shown in Settings >
     About > Licences (`App/Licenses/LicensesView.swift`: Kitbag with its text from the bundle, plus the data credits). That screen, `LICENSE`,
     `THIRD_PARTY.md` and the README must change together. `PRIVACY.md` says what stays on the phone and lists every network address in Kitbag's own
     code; `App/Resources/PrivacyInfo.xcprivacy` declares no tracking and the two required-reason APIs used (UserDefaults, CA92.1; file
