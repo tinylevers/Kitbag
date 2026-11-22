@@ -1,7 +1,7 @@
 # Third-party material
 
 Kitbag's own code is under the GNU General Public License, version 3 (`LICENSE`, Copyright (c) 2026 Kosuke Satake);
-versions 0.1.0 to 0.5.2 were published under the MIT licence. Kitbag has no dependency of its own. Apple's frameworks (SwiftUI, UIKit, Charts, WidgetKit, AppIntents, QuickLook, PhotosUI, MapKit, Security,
+everything published before the switch (version 0.5.2 and the commits before the one that replaced `LICENSE`) stays under the MIT licence. Kitbag has no dependency of its own. Apple's frameworks (SwiftUI, UIKit, Charts, WidgetKit, AppIntents, QuickLook, PhotosUI, MapKit, Security,
 UserNotifications) are part of the system and need no entry. The licences and data credits are also shown
 in the app (Settings > About > Licences); keep that screen, `LICENSE` and this file in step.
 
