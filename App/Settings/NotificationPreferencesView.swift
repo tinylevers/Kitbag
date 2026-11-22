@@ -328,7 +328,7 @@ private struct PendingRemindersView: View {
             "Notifications are turned off for Kitbag in iOS Settings, so none of these will be shown.",
             tableName: "Settings"
           )
-          .foregroundStyle(.red)
+          .foregroundStyle(Color.textRed)
         }
       }
       .listRowBackground(palette.card)

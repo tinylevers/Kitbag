@@ -10,6 +10,27 @@ extension Color {
   }
 }
 
+extension Color {
+  /// One colour for the light appearance and another for the dark one.
+  init(light: UInt32, dark: UInt32) {
+    func ui(_ hex: UInt32) -> UIColor {
+      UIColor(
+        red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+        blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+    }
+    self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? ui(dark) : ui(light) })
+  }
+
+  // The system's red, orange, green and cyan are bright: as small text or a thin symbol on a light card they reach only 2.2:1
+  // to 3.9:1. These are the same hues, dark enough on light cards and light enough on dark ones to reach 4.5:1 on every
+  // background of every theme (computed in docs/accessibility.md). Use them for text and symbols; the system colours stay for
+  // fills and tints.
+  static let textRed = Color(light: 0xB3261E, dark: 0xFF8A80)
+  static let textGreen = Color(light: 0x1B6E36, dark: 0x7ED89B)
+  static let textOrange = Color(light: 0x9A4A00, dark: 0xFFB454)
+  static let textCyan = Color(light: 0x00687F, dark: 0x5ED3F3)
+}
+
 /// The colours of a theme in one appearance (light or dark).
 struct Palette {
   var backgroundTop: Color

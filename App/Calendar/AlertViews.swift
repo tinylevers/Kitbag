@@ -150,7 +150,7 @@ struct AlertList: View {
         Text(shown, format: format)
         Text("· already passed", tableName: "Calendar")
       }
-      .foregroundStyle(.red)
+      .foregroundStyle(Color.textRed)
     } else if shown != fire {
       HStack(spacing: 4) {
         Image(systemName: "moon.zzz")

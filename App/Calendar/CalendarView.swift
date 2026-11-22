@@ -249,7 +249,7 @@ struct CalendarView: View {
       editing = Deadline(title: "", date: mode == .month ? selected : LocalDate(Date(), calendar: .current))
     } label: {
       Image(systemName: "plus")
-        .font(.system(size: 22, weight: .semibold))
+        .scaledFont(22, weight: .semibold)
         .foregroundStyle(.white)
         .frame(width: 56, height: 56)
         .background(Color.accentColor, in: Circle())

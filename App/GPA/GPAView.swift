@@ -222,7 +222,7 @@ struct GPAView: View {
     VStack(alignment: .leading, spacing: 8) {
       SectionHeading(Text("Cumulative GPA", tableName: "GPA"))
       if let overall {
-        Text(format(overall.gpa)).font(.system(size: 56, weight: .semibold, design: design))
+        Text(format(overall.gpa)).scaledFont(56, weight: .semibold, design: design)
         gauge(overall.gpa)
         HStack {
           Text("Credits counted: \(format(overall.credits))", tableName: "GPA")
@@ -231,7 +231,7 @@ struct GPAView: View {
         }
         .font(.footnote).foregroundStyle(.secondary)
       } else {
-        Text("–").font(.system(size: 56, weight: .semibold, design: design)).foregroundStyle(.secondary)
+        Text("–").scaledFont(56, weight: .semibold, design: design).foregroundStyle(.secondary)
         Text("Enter grades and credits to see your GPA.", tableName: "GPA").font(.footnote).foregroundStyle(.secondary)
       }
     }
@@ -253,12 +253,12 @@ struct GPAView: View {
     VStack(alignment: .leading, spacing: 10) {
       HStack(alignment: .firstTextBaseline) {
         VStack(alignment: .leading, spacing: 2) {
-          Text(term.termName).font(.system(size: 19, weight: .semibold, design: design))
+          Text(term.termName).scaledFont(19, weight: .semibold, design: design)
           if let note = termNote(term) { Text(note).font(.caption).foregroundStyle(.secondary) }
         }
         Spacer()
         if let result = result(term) {
-          Text(format(result.gpa)).font(.system(size: 19, weight: .semibold, design: design))
+          Text(format(result.gpa)).scaledFont(19, weight: .semibold, design: design)
         } else {
           Text("–").foregroundStyle(.secondary)
         }
@@ -348,7 +348,7 @@ struct GPAView: View {
           if let credits = course.credits {
             Text(creditsText(credits)).font(.caption).foregroundStyle(.secondary)
           } else {
-            Text("add credits", tableName: "GPA").font(.caption).foregroundStyle(.orange)
+            Text("add credits", tableName: "GPA").font(.caption).foregroundStyle(Color.textOrange)
           }
           if let symbol = course.gpaMode.symbol {
             Image(systemName: symbol).font(.caption).foregroundStyle(.secondary)
@@ -487,7 +487,7 @@ struct GPAView: View {
         Spacer()
         if let projected, let overall {
           Image(systemName: projected.gpa >= overall.gpa ? "arrow.up.right" : "arrow.down.right")
-            .foregroundStyle(projected.gpa >= overall.gpa ? Color.green : Color.red)
+            .foregroundStyle(projected.gpa >= overall.gpa ? Color.textGreen : Color.textRed)
         }
         Spacer()
         VStack(alignment: .trailing) {
@@ -564,9 +564,10 @@ struct GPAView: View {
       }
       if let needed {
         if needed > scale.top + 1e-9 {
-          Text("Out of reach: it would need more than the top grade.", tableName: "GPA").foregroundStyle(.red)
+          Text("Out of reach: it would need more than the top grade.", tableName: "GPA").foregroundStyle(Color.textRed)
         } else if needed <= 0 {
-          Text("Already safe: any grade keeps you at or above the target.", tableName: "GPA").foregroundStyle(.green)
+          Text("Already safe: any grade keeps you at or above the target.", tableName: "GPA").foregroundStyle(
+            Color.textGreen)
         } else {
           Text("Needs an average of \(format(needed)) on those credits.", tableName: "GPA").font(
             .subheadline.weight(.medium))

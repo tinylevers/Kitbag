@@ -13,6 +13,7 @@ struct WeatherView: View {
   @State private var selectedDay: LocalDate?
   @State private var showingPlaces = false
   @State private var metric: WeatherMetric?
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   private var units: UnitPreference { UnitPreference(rawValue: unitsRaw) ?? .automatic }
   private var format: WeatherFormat { WeatherFormat(usesUSUnits: units.usesUSUnits) }
@@ -159,10 +160,15 @@ struct WeatherView: View {
   /// The place, and the weather now: small, because the rest of the screen needs the room.
   private func header(_ forecast: Forecast, today: Forecast.Day?) -> some View {
     let current = forecast.current
-    return HStack(alignment: .center, spacing: 10) {
+    // At the accessibility sizes the figures and the place no longer fit side by side: they stack.
+    let layout =
+      typeSize.isAccessibilitySize
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+      : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
+    return layout {
       WeatherSymbol(kind: current.kind, isDay: current.isDay, size: 34)
       VStack(alignment: .leading, spacing: 0) {
-        Text(format.temperature(current.temperature)).font(.system(size: 34, weight: .semibold, design: design))
+        Text(format.temperature(current.temperature)).scaledFont(34, weight: .semibold, design: design)
         Text(current.kind.title).font(.footnote.weight(.medium))
       }
       VStack(alignment: .leading, spacing: 1) {
@@ -179,9 +185,10 @@ struct WeatherView: View {
       Button {
         showingPlaces = true
       } label: {
-        VStack(alignment: .trailing, spacing: 1) {
+        VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 1) {
           HStack(spacing: 4) {
-            Text(forecast.place.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+            Text(forecast.place.name).font(.subheadline.weight(.semibold)).lineLimit(
+              typeSize.isAccessibilitySize ? 2 : 1)
             Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
           }
           if !forecast.place.detail.isEmpty {
@@ -200,7 +207,9 @@ struct WeatherView: View {
   private func nowStats(_ forecast: Forecast, today: Forecast.Day?) -> some View {
     let current = forecast.current
     let hour = forecast.hours(from: Date(), count: 1).first
-    let columns = Array(repeating: GridItem(.flexible(), spacing: 6, alignment: .leading), count: 3)
+    let columns = Array(
+      repeating: GridItem(.flexible(), spacing: 6, alignment: .leading),
+      count: typeSize >= .accessibility1 ? 1 : (typeSize >= .xxLarge ? 2 : 3))
     return LazyVGrid(columns: columns, spacing: 4) {
       stat("wind", "\(format.wind(current.windSpeed)) \(WeatherFormat.compass(current.windDirection))")
       stat("gauge.with.dots.needle.bottom.50percent", format.pressure(current.pressure))
@@ -223,18 +232,24 @@ struct WeatherView: View {
   // MARK: Day
 
   private func dayHeading(_ day: LocalDate, today: LocalDate, calendar: Calendar, isToday: Bool) -> some View {
-    HStack {
-      Text(day.date(calendar: .current), format: .dateTime.weekday(.wide).month(.abbreviated).day())
-        .font(.footnote.weight(.semibold))
-      if day < today {
-        Text("Past", tableName: "Weather")
-          .font(.caption2.weight(.bold))
-          .padding(.horizontal, 6)
-          .padding(.vertical, 1)
-          .background(Color.secondary.opacity(0.2), in: Capsule())
+    let stacked = typeSize.isAccessibilitySize
+    let outer = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout())
+    let legend =
+      stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 8))
+    return outer {
+      HStack {
+        Text(day.date(calendar: .current), format: .dateTime.weekday(.wide).month(.abbreviated).day())
+          .font(.footnote.weight(.semibold))
+        if day < today {
+          Text("Past", tableName: "Weather")
+            .font(.caption2.weight(.bold))
+            .padding(.horizontal, 6)
+            .padding(.vertical, 1)
+            .background(Color.secondary.opacity(0.2), in: Capsule())
+        }
       }
-      Spacer()
-      HStack(spacing: 8) {
+      if !stacked { Spacer() }
+      legend {
         Label {
           Text("Temp", tableName: "Weather")
         } icon: {
@@ -267,7 +282,9 @@ struct WeatherView: View {
   /// The chosen day's figures, one tile for each measure; a tile opens that measure across all the days.
   private func daySummary(_ day: LocalDate, forecast: Forecast, today: LocalDate) -> some View {
     let reader = MetricReader(forecast: forecast, format: format)
-    let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 4)
+    let columns = Array(
+      repeating: GridItem(.flexible(), spacing: 6),
+      count: typeSize >= .accessibility1 ? 2 : (typeSize >= .xxLarge ? 3 : 4))
     let name =
       day == today
       ? L10n.string("Today", table: "Weather")
@@ -295,9 +312,9 @@ struct WeatherView: View {
         Image(systemName: metric.symbol).font(.caption).foregroundStyle(metric.tint)
         HStack(alignment: .firstTextBaseline, spacing: 1) {
           Text(reading.text).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
-          if !unit.isEmpty, reading.value != nil { Text(unit).font(.system(size: 8)).foregroundStyle(.secondary) }
+          if !unit.isEmpty, reading.value != nil { Text(unit).scaledFont(8).foregroundStyle(.secondary) }
         }
-        Text(reading.detail ?? " ").font(.system(size: 9)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(
+        Text(reading.detail ?? " ").scaledFont(9).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(
           0.6)
       }
       .frame(maxWidth: .infinity)
@@ -354,6 +371,8 @@ struct WeatherView: View {
 /// A scrolling strip of days, a week back to ten ahead: pick one to see its hours below.
 private struct DayStrip: View {
   @Environment(\.palette) private var palette
+  /// 1 at the default text size; the chips grow with it so that a larger text is not squeezed into the same width.
+  @ScaledMetric(relativeTo: .caption) private var unit: CGFloat = 1
   let forecast: Forecast
   let selected: LocalDate
   let today: LocalDate
@@ -391,16 +410,16 @@ private struct DayStrip: View {
           : day.date.date(calendar: .current).formatted(
             .dateTime.weekday(.abbreviated).locale(LanguageStore.shared.locale))
       )
-      .font(.system(size: 10, weight: day == forecast.day(today) ? .bold : .medium))
+      .scaledFont(10, weight: day == forecast.day(today) ? .bold : .medium)
       .lineLimit(1)
       .minimumScaleFactor(0.7)
       Text(day.date.date(calendar: .current), format: .dateTime.day())
-        .font(.system(size: 13, weight: .semibold))
-      WeatherSymbol(kind: day.kind, isDay: true, size: 15).frame(height: 18)
-      Text(format.temperature(day.maxTemperature)).font(.system(size: 11, weight: .semibold))
-      Text(format.temperature(day.minTemperature)).font(.system(size: 10)).foregroundStyle(.secondary)
+        .scaledFont(13, weight: .semibold)
+      WeatherSymbol(kind: day.kind, isDay: true, size: 15 * unit).frame(height: 18 * unit)
+      Text(format.temperature(day.maxTemperature)).scaledFont(11, weight: .semibold)
+      Text(format.temperature(day.minTemperature)).scaledFont(10).foregroundStyle(.secondary)
     }
-    .frame(width: 44)
+    .frame(width: 44 * unit)
     .padding(.vertical, 5)
     .background(
       isSelected ? palette.accent.opacity(0.22) : palette.card,
@@ -609,25 +628,27 @@ private enum HourlyRow: CaseIterable {
 /// left. The hour that is now is outlined; past hours are dimmed.
 private struct HourlyTable: View {
   @Environment(\.palette) private var palette
+  /// 1 at the default text size; columns, rows and the label column grow with the text (the table scrolls sideways).
+  @ScaledMetric(relativeTo: .caption) private var unit: CGFloat = 1
   let hours: [Forecast.Hour]
   let forecast: Forecast
   let now: Date
   let isToday: Bool
   let format: WeatherFormat
 
-  private let columnWidth: CGFloat = 46
+  private var columnWidth: CGFloat { 46 * unit }
 
   var body: some View {
     HStack(alignment: .top, spacing: 4) {
       VStack(alignment: .leading, spacing: 0) {
         ForEach(HourlyRow.allCases, id: \.self) { row in
           HStack(spacing: 2) {
-            Text(row.title).font(.system(size: 10, weight: .medium))
-            if let unit = row.unit(format) { Text(unit).font(.system(size: 8)).foregroundStyle(.tertiary) }
+            Text(row.title).scaledFont(10, weight: .medium)
+            if let unit = row.unit(format) { Text(unit).scaledFont(8).foregroundStyle(.tertiary) }
           }
           .lineLimit(1)
           .minimumScaleFactor(0.7)
-          .frame(width: 58, height: row.height, alignment: .leading)
+          .frame(width: 58 * unit, height: row.height * unit, alignment: .leading)
         }
       }
       ScrollViewReader { proxy in
@@ -660,7 +681,7 @@ private struct HourlyTable: View {
     return VStack(spacing: 0) {
       ForEach(HourlyRow.allCases, id: \.self) { row in
         cell(row, hour, zone: zone)
-          .frame(width: columnWidth, height: row.height)
+          .frame(width: columnWidth, height: row.height * unit)
           .background(tint(row, hour))
       }
     }
@@ -677,13 +698,13 @@ private struct HourlyTable: View {
   @ViewBuilder private func cell(_ row: HourlyRow, _ hour: Forecast.Hour, zone: TimeZone) -> some View {
     switch row {
     case .time:
-      Text(hour.time, format: Date.FormatStyle(timeZone: zone).hour()).font(.system(size: 11, weight: .semibold))
+      Text(hour.time, format: Date.FormatStyle(timeZone: zone).hour()).scaledFont(11, weight: .semibold)
     case .sky:
-      WeatherSymbol(kind: hour.kind, isDay: hour.isDay, size: 15)
+      WeatherSymbol(kind: hour.kind, isDay: hour.isDay, size: 15 * unit)
     case .temperature:
-      Text("\(Int(format.temperatureValue(hour.temperature).rounded()))°").font(.system(size: 12, weight: .semibold))
+      Text("\(Int(format.temperatureValue(hour.temperature).rounded()))°").scaledFont(12, weight: .semibold)
     case .feelsLike:
-      Text("\(Int(format.temperatureValue(hour.apparentTemperature).rounded()))°").font(.system(size: 11))
+      Text("\(Int(format.temperatureValue(hour.apparentTemperature).rounded()))°").scaledFont(11)
         .foregroundStyle(.secondary)
     case .rainChance:
       text(hour.precipitationProbability.map { "\(Int($0.rounded()))" })
@@ -692,9 +713,9 @@ private struct HourlyTable: View {
     case .wind:
       HStack(spacing: 1) {
         if let direction = hour.windDirection {
-          Image(systemName: "location.north.fill").font(.system(size: 7)).rotationEffect(.degrees(direction + 180))
+          Image(systemName: "location.north.fill").scaledFont(7).rotationEffect(.degrees(direction + 180))
         }
-        Text("\(Int(format.windValue(hour.windSpeed).rounded()))").font(.system(size: 11))
+        Text("\(Int(format.windValue(hour.windSpeed).rounded()))").scaledFont(11)
       }
     case .gusts:
       text(hour.windGusts.map { "\(Int(format.windValue($0).rounded()))" })
@@ -714,7 +735,7 @@ private struct HourlyTable: View {
   }
 
   private func text(_ value: String?) -> some View {
-    Text(value ?? "–").font(.system(size: 11)).foregroundStyle(
+    Text(value ?? "–").scaledFont(11).foregroundStyle(
       value == nil || value == "–" ? Color.secondary.opacity(0.5) : Color.primary)
   }
 

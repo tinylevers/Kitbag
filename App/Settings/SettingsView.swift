@@ -280,7 +280,7 @@ private struct NotificationSettings: View {
   var body: some View {
     Section {
       LabeledContent {
-        Text(statusText, tableName: "Settings").foregroundStyle(allowed ? Color.secondary : Color.red)
+        Text(statusText, tableName: "Settings").foregroundStyle(allowed ? Color.secondary : Color.textRed)
       } label: {
         Text("Notifications", tableName: "Settings")
       }
@@ -474,7 +474,7 @@ private struct AppIconPicker: View {
         }
       }
       if failed {
-        Text("The icon could not be changed.", tableName: "Settings").font(.footnote).foregroundStyle(.red)
+        Text("The icon could not be changed.", tableName: "Settings").font(.footnote).foregroundStyle(Color.textRed)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)

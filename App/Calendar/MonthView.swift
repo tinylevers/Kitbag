@@ -68,12 +68,13 @@ private struct DayCell: View {
   let hasDone: Bool
   let hasExternal: Bool
   let select: () -> Void
+  @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
 
   var body: some View {
     Button(action: select) {
       VStack(spacing: 3) {
         Text("\(day.day)")
-          .font(.system(size: 16, weight: isToday ? .bold : .regular))
+          .scaledFont(16, weight: isToday ? .bold : .regular)
           .foregroundStyle(isToday ? Color.white : (isInMonth ? Color.primary : Color.secondary.opacity(0.55)))
           .frame(width: 32, height: 32)
           .background {
@@ -88,16 +89,25 @@ private struct DayCell: View {
           }
         HStack(spacing: 3) {
           ForEach(Array(kinds.prefix(3).enumerated()), id: \.offset) { _, kind in
-            Circle().fill(kind.color).frame(width: 5, height: 5)
+            if differentiateWithoutColor {
+              // The kind by its own symbol, as well as by colour.
+              Image(systemName: kind.symbol).font(.system(size: 7, weight: .bold)).foregroundStyle(kind.color)
+            } else {
+              Circle().fill(kind.color).frame(width: 5, height: 5)
+            }
           }
           if kinds.isEmpty && hasDone {
-            Circle().fill(Color.secondary.opacity(0.4)).frame(width: 5, height: 5)
+            if differentiateWithoutColor {
+              Image(systemName: "checkmark").font(.system(size: 7, weight: .bold)).foregroundStyle(.secondary)
+            } else {
+              Circle().fill(Color.secondary.opacity(0.4)).frame(width: 5, height: 5)
+            }
           }
           if hasExternal {
             Circle().strokeBorder(Color.secondary, lineWidth: 1).frame(width: 5, height: 5)
           }
         }
-        .frame(height: 6)
+        .frame(height: differentiateWithoutColor ? 9 : 6)
       }
       .frame(maxWidth: .infinity, minHeight: 48)
       .contentShape(Rectangle())

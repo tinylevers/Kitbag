@@ -67,6 +67,7 @@ struct TermHeader: View {
   @Environment(TimetableStore.self) private var store
   @Environment(\.titleDesign) private var design
   @Environment(\.palette) private var palette
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   let term: Timetable
   let select: (UUID) -> Void
@@ -76,8 +77,16 @@ struct TermHeader: View {
   var body: some View {
     let calendar = Calendar.current
     let today = LocalDate(Date(), calendar: calendar)
-    VStack(alignment: .leading, spacing: 10) {
-      HStack(alignment: .firstTextBaseline) {
+    // At the accessibility sizes the name of the term, its badge and the dates stack instead of fighting for one line.
+    let stacked = typeSize.isAccessibilitySize
+    let titleRow =
+      stacked
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+      : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+    let dateRow =
+      stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 6))
+    return VStack(alignment: .leading, spacing: 10) {
+      titleRow {
         Menu {
           ForEach(store.terms) { other in
             Button {
@@ -107,12 +116,12 @@ struct TermHeader: View {
           }
         } label: {
           HStack(spacing: 6) {
-            Text(term.termName).font(.system(size: 28, weight: .semibold, design: design))
+            Text(term.termName).scaledFont(28, weight: .semibold, design: design)
             Image(systemName: "chevron.down").font(.footnote.weight(.semibold))
           }
           .foregroundStyle(.primary)
         }
-        Spacer()
+        if !stacked { Spacer() }
         if term.id == store.timetable.id {
           Text("Current", tableName: "Timetable")
             .font(.caption2.weight(.bold))
@@ -125,12 +134,12 @@ struct TermHeader: View {
         }
       }
       if let range = term.dateRangeText(calendar: calendar) {
-        HStack(spacing: 6) {
+        dateRow {
           Label(range, systemImage: "calendar")
           if let week = term.weekNumber(on: today, calendar: calendar), let total = term.totalWeeks(calendar: calendar),
             term.contains(today)
           {
-            Text("·")
+            if !stacked { Text("·") }
             Text("Week \(week) of \(total)", tableName: "Timetable")
           }
         }
@@ -230,7 +239,7 @@ struct TermEditor: View {
             }
             if let start = term.startDate, let end = term.endDate, end < start {
               Text("The last day must not be before the first.", tableName: "Timetable")
-                .font(.footnote).foregroundStyle(.red)
+                .font(.footnote).foregroundStyle(Color.textRed)
             }
           }
         } footer: {

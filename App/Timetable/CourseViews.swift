@@ -14,7 +14,7 @@ struct CourseCard: View {
         course.color.strongColor.frame(width: 6)
         VStack(alignment: .leading, spacing: 6) {
           HStack(alignment: .firstTextBaseline) {
-            Text(course.code).font(.system(size: 19, weight: .semibold, design: design))
+            Text(course.code).scaledFont(19, weight: .semibold, design: design)
             Spacer(minLength: 8)
             if let credits = course.credits {
               Text(creditsText(credits))
@@ -137,7 +137,7 @@ struct CourseDetailView: View {
   private func header(_ course: Course) -> some View {
     Section {
       VStack(alignment: .leading, spacing: 4) {
-        Text(course.code).font(.system(size: 28, weight: .semibold, design: design))
+        Text(course.code).scaledFont(28, weight: .semibold, design: design)
         if !course.title.isEmpty { Text(course.title).font(.title3) }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -469,10 +469,10 @@ private struct MeetingFields: View {
       TextField(text: $meeting.location) { Text("Location", tableName: "Timetable") }
       TextField(text: $meeting.instructor) { Text("Instructor", tableName: "Timetable") }
       if meeting.days.isEmpty {
-        Text("Choose at least one day.", tableName: "Timetable").font(.footnote).foregroundStyle(.red)
+        Text("Choose at least one day.", tableName: "Timetable").font(.footnote).foregroundStyle(Color.textRed)
       }
       if meeting.end <= meeting.start {
-        Text("The end must be after the start.", tableName: "Timetable").font(.footnote).foregroundStyle(.red)
+        Text("The end must be after the start.", tableName: "Timetable").font(.footnote).foregroundStyle(Color.textRed)
       }
       Button(role: .destructive, action: delete) {
         Text("Delete this class", tableName: "Timetable")
@@ -494,7 +494,7 @@ private struct MeetingFields: View {
           }
         } label: {
           Text(String(day.name(width: .short).prefix(3)))
-            .font(.system(size: 11, weight: .medium))
+            .scaledFont(11, weight: .medium)
             .frame(maxWidth: .infinity, minHeight: 30)
             .background(isOn ? Color.accentColor : Color.secondary.opacity(0.15), in: RoundedRectangle(cornerRadius: 6))
             .foregroundStyle(isOn ? Color.white : Color.primary)

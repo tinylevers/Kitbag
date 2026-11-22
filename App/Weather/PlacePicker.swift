@@ -89,7 +89,7 @@ struct WeatherCard: View {
           if let chance = today.precipitationProbability, chance >= 10 {
             Label(format.percent(chance), systemImage: "drop.fill")
               .font(.footnote)
-              .foregroundStyle(Color.cyan)
+              .foregroundStyle(Color.textCyan)
           }
         }
         Text(forecast.place.name).font(.caption).foregroundStyle(.secondary)

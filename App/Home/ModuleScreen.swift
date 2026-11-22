@@ -24,6 +24,7 @@ struct HomeButton: View {
   var body: some View {
     Button(action: action) {
       Image(systemName: "house.fill")
+        // A glyph in a 44 pt circle (a touch target): it stays that size.
         .font(.system(size: 18, weight: .semibold))
         .frame(width: 44, height: 44)
         .background(.regularMaterial, in: Circle())

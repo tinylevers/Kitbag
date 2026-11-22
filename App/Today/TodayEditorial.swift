@@ -151,7 +151,7 @@ private struct EditorialNextClass: View {
           timing.font(.system(.footnote, design: .serif).italic()).foregroundStyle(palette.heading)
         }
         Text(slot.course.code)
-          .font(.system(size: 36, weight: .regular, design: .serif))
+          .scaledFont(36, weight: .regular, design: .serif)
           .lineLimit(1)
           .minimumScaleFactor(0.7)
         if !slot.course.title.isEmpty {

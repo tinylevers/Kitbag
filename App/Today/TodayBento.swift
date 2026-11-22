@@ -139,7 +139,7 @@ private struct BentoWeatherTile: View {
       WeatherSymbol(kind: forecast.current.kind, isDay: forecast.current.isDay, size: 30)
       Spacer(minLength: 6)
       Text(format.temperature(forecast.current.temperature))
-        .font(.system(size: 38, weight: .semibold, design: design))
+        .scaledFont(38, weight: .semibold, design: design)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
       Text(forecast.current.kind.title).font(.footnote).foregroundStyle(.secondary)
@@ -152,7 +152,7 @@ private struct BentoWeatherTile: View {
         if let chance = today.precipitationProbability, chance >= 10 {
           Label(format.percent(chance), systemImage: "drop.fill")
             .font(.caption)
-            .foregroundStyle(Color.cyan)
+            .foregroundStyle(Color.textCyan)
         }
       }
       Text(forecast.place.name).font(.caption2).foregroundStyle(.secondary).lineLimit(1)

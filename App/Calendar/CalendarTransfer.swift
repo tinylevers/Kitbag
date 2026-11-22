@@ -205,7 +205,7 @@ struct SubscriptionsView: View {
 
   @ViewBuilder private func status(_ subscription: CalendarSubscription) -> some View {
     if let error = subscription.lastError {
-      Text("Could not update: \(error)", tableName: "Calendar").font(.footnote).foregroundStyle(.red)
+      Text("Could not update: \(error)", tableName: "Calendar").font(.footnote).foregroundStyle(Color.textRed)
     } else {
       HStack(spacing: 6) {
         Text("Events: \(subscription.eventCount)", tableName: "Calendar")
@@ -251,7 +251,7 @@ struct AddSubscriptionView: View {
           }
         }
         if let failure {
-          Section { Text(failure).foregroundStyle(.red) }
+          Section { Text(failure).foregroundStyle(Color.textRed) }
         }
       }
       .navigationTitle(Text("Add a subscription", tableName: "Calendar"))

@@ -216,7 +216,7 @@ struct DueSoonLines: View {
             Image(systemName: "exclamationmark.circle.fill")
           }
           .font(.subheadline.weight(.medium))
-          .foregroundStyle(Color.red)
+          .foregroundStyle(Color.textRed)
         }
         .buttonStyle(.plain)
       }
@@ -267,7 +267,7 @@ struct NextClassCard: View {
         }
       }
       Text(slot.course.code)
-        .font(.system(size: shape == .tile ? 26 : 30, weight: .semibold, design: design))
+        .scaledFont(shape == .tile ? 26 : 30, weight: .semibold, design: design)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
       if !slot.course.title.isEmpty {
@@ -350,18 +350,35 @@ struct ProgressBar: View {
 /// A deadline on the Today screen: its kind, title and when it is due.
 struct DueSoonRow: View {
   @Environment(TimetableStore.self) private var timetable
+  @Environment(\.dynamicTypeSize) private var typeSize
   let deadline: Deadline
 
   var body: some View {
     let course = deadline.courseID.flatMap { timetable.course(id: $0) }
-    HStack(spacing: 10) {
-      Image(systemName: deadline.kind.symbol)
-        .foregroundStyle(deadline.kind.color)
-        .frame(width: 20)
-      Text(deadline.title).font(.subheadline.weight(.medium)).lineLimit(1)
-      if let course { Text(course.code).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
-      Spacer(minLength: 8)
-      dueText.font(.footnote).foregroundStyle(.secondary)
+    Group {
+      if typeSize.isAccessibilitySize {
+        // The title, the course and the time each get a line: at this size they do not fit side by side.
+        HStack(alignment: .top, spacing: 10) {
+          Image(systemName: deadline.kind.symbol)
+            .foregroundStyle(deadline.kind.color)
+            .frame(width: 20)
+          VStack(alignment: .leading, spacing: 2) {
+            Text(deadline.title).font(.subheadline.weight(.medium))
+            if let course { Text(course.code).font(.caption).foregroundStyle(.secondary) }
+            dueText.font(.footnote).foregroundStyle(.secondary)
+          }
+        }
+      } else {
+        HStack(spacing: 10) {
+          Image(systemName: deadline.kind.symbol)
+            .foregroundStyle(deadline.kind.color)
+            .frame(width: 20)
+          Text(deadline.title).font(.subheadline.weight(.medium)).lineLimit(1)
+          if let course { Text(course.code).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+          Spacer(minLength: 8)
+          dueText.font(.footnote).foregroundStyle(.secondary)
+        }
+      }
     }
     .accessibilityElement(children: .combine)
   }
@@ -379,6 +396,7 @@ struct DueSoonRow: View {
 /// A pinned note on the Today screen, like a sticky note.
 struct PinnedNoteCard: View {
   @Environment(\.kitbagStyle) private var style
+  @Environment(\.dynamicTypeSize) private var typeSize
   let note: Note
   var lines = 2
   /// Stretch to the height of the row, for notes side by side.
@@ -388,7 +406,7 @@ struct PinnedNoteCard: View {
     VStack(alignment: .leading, spacing: 4) {
       Text(note.title.isEmpty ? L10n.string("New note", table: "Notes") : note.title)
         .font(.subheadline.weight(.semibold))
-        .lineLimit(1)
+        .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
       if !note.preview.isEmpty {
         Text(note.preview).font(.footnote).foregroundStyle(.primary.opacity(0.7)).lineLimit(lines)
       }
@@ -433,17 +451,21 @@ enum DueEntry: Identifiable {
 }
 
 struct ExternalDueRow: View {
+  @Environment(\.dynamicTypeSize) private var typeSize
   let name: String
   let occurrence: CalendarEvent.Occurrence
 
   var body: some View {
-    HStack(spacing: 10) {
+    let layout =
+      typeSize.isAccessibilitySize
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 10))
+    layout {
       Image(systemName: "calendar.badge.clock").foregroundStyle(.secondary).frame(width: 20)
       VStack(alignment: .leading, spacing: 1) {
         Text(occurrence.title).font(.subheadline.weight(.medium)).lineLimit(2)
         Text(name).font(.caption).foregroundStyle(.secondary).lineLimit(1)
       }
-      Spacer(minLength: 8)
+      if typeSize.isAccessibilitySize { EmptyView() } else { Spacer(minLength: 8) }
       if occurrence.isAllDay {
         Text(occurrence.start, format: Date.FormatStyle(timeZone: .gmt).weekday(.abbreviated).month(.abbreviated).day())
           .font(.footnote).foregroundStyle(.secondary)

@@ -195,7 +195,7 @@ struct NotesView: View {
       selected = store.create().id
     } label: {
       Image(systemName: "square.and.pencil")
-        .font(.system(size: 22, weight: .semibold))
+        .scaledFont(22, weight: .semibold)
         .foregroundStyle(.white)
         .frame(width: 56, height: 56)
         .background(Color.accentColor, in: Circle())
@@ -220,7 +220,7 @@ struct NoteRow: View {
           .font(.headline)
           .lineLimit(1)
         if note.isPinned {
-          Image(systemName: "pin.fill").font(.caption).foregroundStyle(.orange)
+          Image(systemName: "pin.fill").font(.caption).foregroundStyle(Color.textOrange)
         }
         if !note.attachments.isEmpty {
           Label("\(note.attachments.count)", systemImage: "paperclip")

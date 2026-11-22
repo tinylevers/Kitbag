@@ -103,7 +103,7 @@ struct DataSettings: View {
           }
         }
         if let error = folder.lastError {
-          Text(error).font(.footnote).foregroundStyle(.red)
+          Text(error).font(.footnote).foregroundStyle(Color.textRed)
         }
         Button {
           Task { await folder.backUpIfDue(force: true) }

@@ -308,7 +308,7 @@ struct WeatherMetricDetail: View {
       Spacer()
       VStack(alignment: .trailing, spacing: 0) {
         HStack(alignment: .firstTextBaseline, spacing: 3) {
-          Text(reading.text).font(.system(size: 34, weight: .semibold))
+          Text(reading.text).scaledFont(34, weight: .semibold)
           Text(reader.unit(metric)).font(.footnote).foregroundStyle(.secondary)
         }
         if let detail = reading.detail { Text(detail).font(.footnote).foregroundStyle(.secondary) }
@@ -416,7 +416,7 @@ struct WeatherMetricDetail: View {
       Text("Calendar", tableName: "Weather").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
       LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
         ForEach(weekdays, id: \.self) { name in
-          Text(name).font(.system(size: 10, weight: .medium)).foregroundStyle(.secondary)
+          Text(name).scaledFont(10, weight: .medium).foregroundStyle(.secondary)
         }
         ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
           if let entry = cell {
@@ -445,10 +445,10 @@ struct WeatherMetricDetail: View {
       day = date
     } label: {
       VStack(spacing: 1) {
-        Text("\(date.day)").font(.system(size: 9, weight: date == today ? .bold : .regular)).foregroundStyle(
+        Text("\(date.day)").scaledFont(9, weight: date == today ? .bold : .regular).foregroundStyle(
           date == today ? palette.accent : .secondary)
-        Text(reading.text).font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
-        Text(reading.detail ?? " ").font(.system(size: 8)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(
+        Text(reading.text).scaledFont(12, weight: .semibold).lineLimit(1).minimumScaleFactor(0.6)
+        Text(reading.detail ?? " ").scaledFont(8).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(
           0.5)
       }
       .frame(maxWidth: .infinity, minHeight: 50)
@@ -634,7 +634,7 @@ private struct SunStrip: View {
         .frame(height: 14)
         HStack {
           ForEach([0, 6, 12, 18, 24], id: \.self) { hour in
-            Text("\(hour)").font(.system(size: 9)).foregroundStyle(.secondary)
+            Text("\(hour)").scaledFont(9).foregroundStyle(.secondary)
             if hour < 24 { Spacer() }
           }
         }

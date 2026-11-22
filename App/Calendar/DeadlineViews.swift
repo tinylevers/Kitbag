@@ -22,7 +22,7 @@ struct DeadlineRow: View {
       } label: {
         Image(systemName: deadline.isDone ? "checkmark.circle.fill" : "circle")
           .font(.title3)
-          .foregroundStyle(deadline.isDone ? Color.green : Color.secondary)
+          .foregroundStyle(deadline.isDone ? Color.textGreen : Color.secondary)
       }
       .buttonStyle(.plain)
       .accessibilityLabel(
@@ -42,8 +42,9 @@ struct DeadlineRow: View {
                 .overlay(Circle().stroke(Color.primary.opacity(0.25), lineWidth: 0.5))
               Text(course.code)
             }
+            if overdue { Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Color.textRed) }
             dueText
-              .foregroundStyle(overdue ? Color.red : Color.secondary)
+              .foregroundStyle(overdue ? Color.textRed : Color.secondary)
           }
           .font(.caption)
           .foregroundStyle(.secondary)
@@ -233,13 +234,13 @@ struct DeadlineEditor: View {
       Text("No reminders: this deadline stays silent.", tableName: "Calendar")
     } else if !preferences.deadlinesEnabled {
       Text("Reminders about deadlines are turned off in Settings > Reminders.", tableName: "Calendar")
-        .foregroundStyle(.red)
+        .foregroundStyle(Color.textRed)
     } else if !preferences.deadlineKinds.contains(deadline.kind) {
       Text("Reminders for this kind of deadline are turned off in Settings > Reminders.", tableName: "Calendar")
-        .foregroundStyle(.red)
+        .foregroundStyle(Color.textRed)
     } else if access == .denied {
       Text("Notifications are turned off for Kitbag in iOS Settings, so these cannot be shown.", tableName: "Calendar")
-        .foregroundStyle(.red)
+        .foregroundStyle(Color.textRed)
     }
   }
 

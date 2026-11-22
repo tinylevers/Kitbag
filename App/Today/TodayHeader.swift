@@ -36,7 +36,7 @@ struct TodayHeader: View {
         .foregroundStyle(palette.heading)
       HStack(alignment: .firstTextBaseline, spacing: 8) {
         Text(now, format: .dateTime.month(.wide).day())
-          .font(.system(size: 40, weight: .semibold, design: design))
+          .scaledFont(40, weight: .semibold, design: design)
           .minimumScaleFactor(0.7)
           .lineLimit(1)
         Image(systemName: "chevron.right")
@@ -61,7 +61,7 @@ struct TodayHeader: View {
           .foregroundStyle(palette.heading)
       }
       Text(now, format: .dateTime.month(.wide).day())
-        .font(.system(size: 44, weight: .regular, design: .serif))
+        .scaledFont(44, weight: .regular, design: .serif)
         .minimumScaleFactor(0.7)
         .lineLimit(1)
       Rectangle().fill(palette.accent).frame(height: 2)
@@ -72,7 +72,7 @@ struct TodayHeader: View {
   private func compact(now: Date) -> some View {
     HStack(spacing: 6) {
       Text(now, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day())
-        .font(.system(size: 22, weight: .semibold, design: design))
+        .scaledFont(22, weight: .semibold, design: design)
         .lineLimit(1)
       Image(systemName: "chevron.right")
         .font(.caption.weight(.bold))

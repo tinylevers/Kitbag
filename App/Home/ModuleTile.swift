@@ -142,7 +142,7 @@ struct SymbolIcon: View {
 
   var body: some View {
     Image(systemName: name)
-      .font(.system(size: size * 0.46, weight: .medium))
+      .scaledFont(size * 0.46, weight: .medium)
       .foregroundStyle(.white)
       .frame(width: size, height: size)
       .background(LinearGradient(colors: [color.opacity(0.85), color], startPoint: .top, endPoint: .bottom))
