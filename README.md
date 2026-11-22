@@ -43,8 +43,8 @@ Apple ID and the way the author installs it are under [Install in detail](#insta
 ## Privacy
 
 No account, no analytics, no advertising and no server of its own: nothing about you or your phone is sent to the author.
-Your timetable, deadlines, notes and grades stay on the phone. The weather, the place search and the calendars you
-subscribe to by address use the network. [`PRIVACY.md`](PRIVACY.md) lists every address.
+Your timetable, deadlines, notes and grades stay on the phone. The weather forecast, the place search (made by iOS with Apple Maps) and the calendars you
+subscribe to by address use the network. Kitbag never asks where your phone is. [`PRIVACY.md`](PRIVACY.md) lists every address.
 
 ## About
 
@@ -79,7 +79,7 @@ This app was built with the help of Claude (Anthropic) through Claude Code; desi
   search, an optional course, and a pin that shows the note on the Today screen.
 - Weather: everything on one screen, with no scrolling: now, a strip of days from a week back to ten ahead, a chart and
   an hourly table (temperature, feels like, rain chance and amount, wind and gusts, humidity, cloud, UV, pressure) for
-  the day you pick, and the day's totals; for a place you search for, or your location. Data by
+  the day you pick, and the day's totals; for a place you search for. Data by
   [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 - Backup: Settings > Data exports everything (timetable, deadlines, notes with photos and files, settings) as one `.kitbag`
   file to send by AirDrop or keep in Files, and restores one (after asking, and after saving what was there). It is also the

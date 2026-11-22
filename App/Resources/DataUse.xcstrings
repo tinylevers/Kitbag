@@ -117,16 +117,6 @@
         }
       }
     },
-    "Counted by Kitbag from what the network reports, headers included. iOS Settings > Cellular shows a little more and covers every app.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ネットワークが報告した量を，ヘッダーも含めて Kitbag が数えています．iOS の「設定」>「モバイル通信」にはやや多く，すべてのアプリ分が表示されます．"
-          }
-        }
-      }
-    },
     "Data usage": {
       "comment": "Title of the screen about how much Kitbag downloads.",
       "localizations": {
@@ -478,6 +468,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi-Fi %@ ・ モバイル %@"
+          }
+        }
+      }
+    },
+    "Counted by Kitbag from what the network reports, headers included. iOS Settings > Cellular shows a little more and covers every app. Searching for a place is done by iOS and is not counted.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ネットワークが報告した量を，ヘッダーも含めて Kitbag が数えています．iOS の「設定」>「モバイル通信」にはやや多く，すべてのアプリ分が表示されます．場所の検索は iOS が行うので，数えません．"
           }
         }
       }

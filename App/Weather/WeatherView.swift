@@ -22,7 +22,7 @@ struct WeatherView: View {
       Group {
         if let forecast = store.forecast {
           content(forecast)
-        } else if store.place == nil && !store.followsLocation {
+        } else if store.place == nil {
           ContentUnavailableView {
             Label {
               Text("Choose a place for the weather", tableName: "Weather")
@@ -31,7 +31,7 @@ struct WeatherView: View {
             }
           } description: {
             Text(
-              "Search for a city, or use where your phone is. Kitbag keeps only the place you choose.",
+              "Search for a city. Kitbag keeps only the place you choose and never asks where your phone is.",
               tableName: "Weather"
             )
           } actions: {
@@ -144,12 +144,6 @@ struct WeatherView: View {
     if store.phase == .failed {
       banner(Text("Could not refresh. Showing the last forecast.", tableName: "Weather"))
     }
-    if store.locationFailed {
-      banner(
-        Text(
-          "Your location is not available. Turn on location access in Settings, or choose a place.",
-          tableName: "Weather"))
-    }
   }
 
   private func banner(_ message: Text) -> some View {
@@ -187,7 +181,6 @@ struct WeatherView: View {
       } label: {
         VStack(alignment: .trailing, spacing: 1) {
           HStack(spacing: 4) {
-            if store.followsLocation { Image(systemName: "location.fill").font(.caption2) }
             Text(forecast.place.name).font(.subheadline.weight(.semibold)).lineLimit(1)
             Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
           }
@@ -337,18 +330,9 @@ struct WeatherView: View {
         showingPlaces = true
       } label: {
         Label {
-          Text("Change location…", tableName: "Weather")
+          Text("Change place…", tableName: "Weather")
         } icon: {
           Image(systemName: "mappin.and.ellipse")
-        }
-      }
-      Button {
-        Task { await store.followLocation() }
-      } label: {
-        Label {
-          Text("Use my location", tableName: "Weather")
-        } icon: {
-          Image(systemName: "location")
         }
       }
       Picker(selection: $unitsRaw) {

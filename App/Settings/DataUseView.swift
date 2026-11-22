@@ -170,7 +170,14 @@ struct DataUseView: View {
     let usage = store.usage
     let lastMonth = calendar.date(byAdding: .month, value: -1, to: now) ?? now
     return Section {
-      ForEach(DataSource.allCases, id: \.self) { source in
+      // A search for a place is made by iOS now (Apple Maps), so there is nothing to count; the row stays only for a month
+      // that still holds what the earlier place search (Open-Meteo) cost.
+      ForEach(
+        DataSource.allCases.filter {
+          $0 != .places || usage.tally($0, inMonthOf: now, calendar: calendar).requests > 0
+        }, id: \.self
+      ) {
+        source in
         row(source.title, usage.tally(source, inMonthOf: now, calendar: calendar))
       }
       row(L10n.string("Total", table: "DataUse"), usage.tally(inMonthOf: now, calendar: calendar), bold: true)
@@ -189,7 +196,7 @@ struct DataUseView: View {
           "Since \(usage.since.formattedInLanguage(date: .abbreviated, time: .omitted)): Wi-Fi \(Self.size(all.wifi)) · mobile \(Self.size(all.mobile))",
           tableName: "DataUse")
         Text(
-          "Counted by Kitbag from what the network reports, headers included. iOS Settings > Cellular shows a little more and covers every app.",
+          "Counted by Kitbag from what the network reports, headers included. iOS Settings > Cellular shows a little more and covers every app. Searching for a place is done by iOS and is not counted.",
           tableName: "DataUse")
       }
     }

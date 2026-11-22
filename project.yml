@@ -112,8 +112,6 @@ targets:
         CFBundleLocalizations:
           - en
           - ja
-        # The weather is shown for a place that the person can set to where they are; it is the only thing location is used for.
-        NSLocationWhenInUseUsageDescription: Kitbag uses your location to show the weather where you are.
     entitlements:
       path: App/Kitbag.entitlements
       properties:

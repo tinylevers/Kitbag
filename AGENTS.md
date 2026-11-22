@@ -27,8 +27,9 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
 - The university timetable, deadlines and notes are the author's personal data: they never go into the repository or
   the tests.
 - Data sources and what they send: the weather comes from Open-Meteo, a third-party service (free for non-commercial
-  use, data under CC BY 4.0, credit shown in the app, see `THIRD_PARTY.md`). A request carries the place's coordinates
-  and, when the place follows the phone, that means the phone's approximate location. A calendar subscription fetches the
+  use, data under CC BY 4.0, credit shown in the app, see `THIRD_PARTY.md`). A request carries the coordinates of the place the person chose (Kitbag never asks where the phone is: no location
+  permission, since 0.8.0). A place is found by name with Apple's `MKLocalSearch` (`PlaceSearch`, rules in
+  `KitbagCore/PlaceCandidate`); that search is made by iOS, so Data usage cannot count it. A calendar subscription fetches the
   address the person typed (a Canvas or Google "secret address") and sends nothing else; the address is a secret, so it
   is kept in the keychain, never in a file, and the feed goes through an ephemeral session that caches nothing on disk.
   Nothing else leaves the phone.
@@ -130,7 +131,7 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
     is a dot and a faint dashed line in the theme's accent (no red), the dashed line is the "feels like" temperature and
     the legend says so. The forecast now asks Open-Meteo also for daylight and sunshine time, hours and snowfall, "feels like"
     highs and lows, the dominant wind direction and the dew point, so the cache file is `weather-v3.json`.
-  - `App/Weather/`: `WeatherStore` (fetch, cache in `weather-v3.json`, chosen place or the phone's location),
+  - `App/Weather/`: `WeatherStore` (fetch, cache in `weather-v3.json`, the chosen place), `PlaceSearch` (MapKit),
     `WeatherView` (header and now figures, `DayStrip`, `HourChart` with Swift Charts, `HourlyTable` with the measures as
     rows and hours as columns, day totals, credit), `PlacePicker` and `WeatherCard` (the Today card), `WeatherFormat`
     (units for text and for numbers, condition names, symbol colours).

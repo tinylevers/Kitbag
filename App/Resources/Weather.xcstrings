@@ -67,16 +67,6 @@
         }
       }
     },
-    "Change location…": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "場所を変更…"
-          }
-        }
-      }
-    },
     "Chart of the day's temperature and chance of rain": {
       "localizations": {
         "ja": {
@@ -175,17 +165,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "検索できませんでした．接続を確認して，もう一度お試しください．"
-          }
-        }
-      }
-    },
-    "Current location": {
-      "comment": "Name of a place when its name could not be found.",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現在地"
           }
         }
       }
@@ -518,16 +497,6 @@
         }
       }
     },
-    "Location": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "場所"
-          }
-        }
-      }
-    },
     "Low": {
       "comment": "Weather screen.",
       "localizations": {
@@ -734,16 +703,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "都市を検索"
-          }
-        }
-      }
-    },
-    "Search for a city, or use where your phone is. Kitbag keeps only the place you choose.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "都市を検索するか，iPhone のいる場所を使います．Kitbag が保存するのは選んだ地点だけです．"
           }
         }
       }
@@ -1086,16 +1045,6 @@
         }
       }
     },
-    "Use my location": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現在地を使う"
-          }
-        }
-      }
-    },
     "UV": {
       "localizations": {
         "ja": {
@@ -1181,12 +1130,32 @@
         }
       }
     },
-    "Your location is not available. Turn on location access in Settings, or choose a place.": {
+    "Change place…": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在地を使えません．設定で位置情報を許可するか，場所を選んでください．"
+            "value": "場所を変更…"
+          }
+        }
+      }
+    },
+    "Place": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所"
+          }
+        }
+      }
+    },
+    "Search for a city. Kitbag keeps only the place you choose and never asks where your phone is.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "都市を検索します．Kitbag が保存するのは選んだ場所だけで，iPhone のいる場所は尋ねません．"
           }
         }
       }

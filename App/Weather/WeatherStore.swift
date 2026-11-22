@@ -1,4 +1,3 @@
-import CoreLocation
 import KitbagCore
 import OSLog
 import Observation
@@ -6,7 +5,8 @@ import SwiftUI
 
 private let log = Logger(subsystem: "dev.kosuke.kitbag", category: "weather")
 
-/// The weather for one place, fetched from Open-Meteo and kept in a file so that the last forecast shows at once.
+/// The weather for one place that the person chose, fetched from Open-Meteo and kept in a file so that the last forecast
+/// shows at once. Kitbag never asks where the phone is.
 @MainActor
 @Observable
 final class WeatherStore {
@@ -18,16 +18,11 @@ final class WeatherStore {
 
   private(set) var forecast: Forecast?
   private(set) var phase: Phase = .idle
-  /// The place that was chosen (or found from the phone's location); nil until one is.
+  /// The place that was chosen; nil until one is.
   private(set) var place: Place?
-  /// True when the place follows the phone's location rather than a place that was chosen.
-  private(set) var followsLocation: Bool
-  /// Set when the phone's location could not be used (access off, or no fix).
-  private(set) var locationFailed = false
 
   private let cacheURL = AppFiles.url("weather-v3.json")
   private let defaults: UserDefaults
-  private let location = LocationProvider()
   private let session: URLSession
   private let dataUse: DataUseStore
 
@@ -59,7 +54,8 @@ final class WeatherStore {
     // The first versions started with a fixed place and kept the last forecast: a phone that never chose a place keeps showing
     // the place of that forecast, instead of asking.
     place = saved ?? cached?.place
-    followsLocation = defaults.bool(forKey: "weather.followsLocation")
+    // Before 0.8.0 a place could follow the phone's location; the last place it found is the one kept (`weather.place`).
+    defaults.removeObject(forKey: "weather.followsLocation")
     if let cached, cached.place == place { forecast = cached }
   }
 
@@ -68,7 +64,6 @@ final class WeatherStore {
   /// Fetches the forecast when the choices about data say it is time (see `DataUsePolicy`), or when asked (`force`: pulling
   /// the screen down, a button, a new place). A failure keeps the old forecast.
   func refresh(force: Bool = false) async {
-    if followsLocation && (force || forecast == nil) { await updateLocation() }
     guard let place else { return }
     let last = forecast.flatMap { $0.place == place ? $0.fetchedAt : nil }
     switch dataUse.decide(.weather, byRequest: force, lastFetched: last) {
@@ -114,134 +109,29 @@ final class WeatherStore {
 
   func choose(_ chosen: Place) async {
     place = chosen
-    followsLocation = false
-    locationFailed = false
     forecast = nil
     persist()
     await refresh(force: true)
   }
 
-  func followLocation() async {
-    followsLocation = true
-    persist()
-    await refresh(force: true)
-  }
-
-  private func updateLocation() async {
-    do {
-      let found = try await location.currentPlace()
-      locationFailed = false
-      if found != place {
-        place = found
-        forecast = nil
-        persist()
-      }
-    } catch {
-      locationFailed = true
-    }
-  }
-
+  /// The places that match `query` (Apple's search, see `PlaceSearch`). The choices about data still apply: with "not on
+  /// mobile data" a search waits for Wi-Fi. The search is made by the system, so what it costs is not counted.
   func search(_ query: String) async -> [Place] {
-    let language = Locale.current.language.languageCode?.identifier ?? "en"
     if case .blocked(let reason) = dataUse.decide(.places, byRequest: true, lastFetched: nil) {
       searchBlocked = reason
       return []
     }
     searchBlocked = nil
     searchFailed = false
-    guard let url = OpenMeteo.searchURL(query: query, language: language) else { return [] }
-    guard let (data, _) = try? await dataUse.fetch(URLRequest(url: url), source: .places, session: session) else {
-      searchFailed = true
+    do {
+      return try await PlaceSearch.search(query)
+    } catch {
+      searchFailed = !(error is CancellationError)
       return []
     }
-    return (try? OpenMeteo.decodePlaces(data)) ?? []
   }
 
   private func persist() {
     if let place, let data = try? JSONEncoder().encode(place) { defaults.set(data, forKey: "weather.place") }
-    defaults.set(followsLocation, forKey: "weather.followsLocation")
-  }
-}
-
-enum LocationError: Error {
-  case denied
-  case noFix
-}
-
-/// The phone's location as a `Place`, asked for once, with the place's name from reverse geocoding.
-@MainActor
-final class LocationProvider: NSObject, CLLocationManagerDelegate {
-  private let manager = CLLocationManager()
-  private var authorization: CheckedContinuation<Void, Never>?
-  private var fix: CheckedContinuation<CLLocation, Error>?
-
-  override init() {
-    super.init()
-    manager.delegate = self
-    manager.desiredAccuracy = kCLLocationAccuracyKilometer
-  }
-
-  /// One request at a time: a second caller waits for the first one's answer (two requests would each replace the other's
-  /// continuation, and one of the callers would wait for ever). A fix that is not there yet is asked for once more after a
-  /// moment, as the system advises, so that a passing "unknown" is not taken for a phone with no location.
-  private var inFlight: Task<Place, Error>?
-
-  func currentPlace() async throws -> Place {
-    if let inFlight { return try await inFlight.value }
-    let task = Task {
-      do {
-        return try await locate()
-      } catch LocationError.noFix {
-        try await Task.sleep(for: .seconds(2))
-        return try await locate()
-      }
-    }
-    inFlight = task
-    defer { inFlight = nil }
-    return try await task.value
-  }
-
-  private func locate() async throws -> Place {
-    if manager.authorizationStatus == .notDetermined {
-      manager.requestWhenInUseAuthorization()
-      await withCheckedContinuation { authorization = $0 }
-    }
-    guard manager.authorizationStatus == .authorizedWhenInUse || manager.authorizationStatus == .authorizedAlways else {
-      throw LocationError.denied
-    }
-    let location = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<CLLocation, Error>) in
-      fix = continuation
-      manager.requestLocation()
-    }
-    let marks = try? await CLGeocoder().reverseGeocodeLocation(location)
-    let mark = marks?.first
-    let name = mark?.locality ?? mark?.name ?? L10n.string("Current location", table: "Weather")
-    let detail = [mark?.administrativeArea, mark?.country].compactMap { $0 }.joined(separator: ", ")
-    return Place(
-      name: name, detail: detail, latitude: location.coordinate.latitude, longitude: location.coordinate.longitude)
-  }
-
-  nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-    Task { @MainActor in
-      if manager.authorizationStatus != .notDetermined {
-        authorization?.resume()
-        authorization = nil
-      }
-    }
-  }
-
-  nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-    Task { @MainActor in
-      guard let last = locations.last else { return }
-      fix?.resume(returning: last)
-      fix = nil
-    }
-  }
-
-  nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-    Task { @MainActor in
-      fix?.resume(throwing: LocationError.noFix)
-      fix = nil
-    }
   }
 }

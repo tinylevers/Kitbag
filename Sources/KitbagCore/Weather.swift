@@ -258,17 +258,6 @@ public enum OpenMeteo {
     return components.url!
   }
 
-  public static func searchURL(query: String, language: String, count: Int = 6) -> URL? {
-    var components = URLComponents(string: "https://geocoding-api.open-meteo.com/v1/search")
-    components?.queryItems = [
-      URLQueryItem(name: "name", value: query),
-      URLQueryItem(name: "count", value: String(count)),
-      URLQueryItem(name: "language", value: language),
-      URLQueryItem(name: "format", value: "json"),
-    ]
-    return components?.url
-  }
-
   // MARK: Answers
 
   private struct ErrorAnswer: Decodable {
@@ -448,27 +437,6 @@ public enum OpenMeteo {
     guard !hours.isEmpty, !days.isEmpty else { throw OpenMeteoError.missingData }
     return Forecast(
       place: place, fetchedAt: fetchedAt, timeZoneID: answer.timezone, current: current, hourly: hours, daily: days)
-  }
-
-  private struct PlacesAnswer: Decodable {
-    struct Result: Decodable {
-      let name: String
-      let latitude: Double
-      let longitude: Double
-      let admin1: String?
-      let country: String?
-    }
-    let results: [Result]?
-  }
-
-  /// The places that a search found, best match first. No match gives an empty list.
-  public static func decodePlaces(_ data: Data) throws -> [Place] {
-    let answer = try JSONDecoder().decode(PlacesAnswer.self, from: data)
-    return (answer.results ?? []).map {
-      Place(
-        name: $0.name, detail: [$0.admin1, $0.country].compactMap { $0 }.joined(separator: ", "), latitude: $0.latitude,
-        longitude: $0.longitude)
-    }
   }
 
   /// Reads the service's local times (`2026-10-18T14:00`) in the place's time zone.

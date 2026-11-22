@@ -1,7 +1,7 @@
 import KitbagCore
 import SwiftUI
 
-/// Chooses the place to show the weather for: the phone's location, or a place found by name.
+/// Chooses the place to show the weather for, by searching for it by name.
 struct PlacePicker: View {
   @Environment(WeatherStore.self) private var store
   @Environment(\.dismiss) private var dismiss
@@ -14,20 +14,6 @@ struct PlacePicker: View {
   var body: some View {
     NavigationStack {
       List {
-        Section {
-          Button {
-            Task {
-              await store.followLocation()
-              dismiss()
-            }
-          } label: {
-            Label {
-              Text("Use my location", tableName: "Weather")
-            } icon: {
-              Image(systemName: "location.fill")
-            }
-          }
-        }
         if searching {
           ProgressView().frame(maxWidth: .infinity)
         } else if let reason = store.searchBlocked {
@@ -62,7 +48,7 @@ struct PlacePicker: View {
           searching = false
         }
       }
-      .navigationTitle(Text("Location", tableName: "Weather"))
+      .navigationTitle(Text("Place", tableName: "Weather"))
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .confirmationAction) {

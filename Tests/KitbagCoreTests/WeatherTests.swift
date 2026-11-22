@@ -91,13 +91,6 @@ struct WeatherTests {
     #expect(items["hourly"]?.contains("wind_gusts_10m") == true)
   }
 
-  @Test func buildsThePlaceSearchRequest() throws {
-    let url = try #require(OpenMeteo.searchURL(query: "São Paulo", language: "ja"))
-    #expect(url.host == "geocoding-api.open-meteo.com")
-    #expect(url.absoluteString.contains("name=S%C3%A3o%20Paulo") || url.absoluteString.contains("name=S%C3%A3o+Paulo"))
-    #expect(url.absoluteString.contains("language=ja"))
-  }
-
   @Test func decodesAForecast() throws {
     let fetched = moment("2026-10-18T14:16")
     let forecast = try OpenMeteo.decodeForecast(Data(forecastJSON.utf8), place: .sample, fetchedAt: fetched)
@@ -183,20 +176,6 @@ struct WeatherTests {
     #expect(throws: OpenMeteoError.missingData) {
       try OpenMeteo.decodeForecast(Data(json.utf8), place: .sample, fetchedAt: .now)
     }
-  }
-
-  @Test func decodesPlaces() throws {
-    let json = """
-      { "results": [
-        { "id": 1, "name": "Springfield", "latitude": 39.78, "longitude": -89.65, "country": "United States", "admin1": "Illinois", "timezone": "America/Chicago" },
-        { "id": 2, "name": "Springfield", "latitude": 37.2, "longitude": -93.3, "country": "United States" }
-      ], "generationtime_ms": 0.5 }
-      """
-    let places = try OpenMeteo.decodePlaces(Data(json.utf8))
-    #expect(places.map(\.name) == ["Springfield", "Springfield"])
-    #expect(places[0].detail == "Illinois, United States")
-    #expect(places[1].detail == "United States")
-    #expect(try OpenMeteo.decodePlaces(Data(#"{"generationtime_ms": 0.2}"#.utf8)).isEmpty)
   }
 
   @Test func roundTripsAForecastThroughJSON() throws {

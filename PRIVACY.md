@@ -10,9 +10,8 @@ below).
   stored in the app's own storage on the phone. They are part of an iCloud or computer backup of the phone if you make
   one, and nowhere else. Kitbag does not use iCloud itself.
 - **Your settings** (language, theme, which tools are shown, reminder choices, weather place, units).
-- **Your location**, only if you allow it ("While Using the App") and only when you ask the weather to follow your
-  position. It is read with a coarse accuracy (about a kilometre), used to find the weather, and not stored beyond the
-  place you chose or the last place the weather was fetched for.
+- **Your location:** Kitbag never asks for it and has no permission to read it. The weather is for a place you choose by
+  name; only that place is kept.
 - **The addresses of calendars you subscribe to** (a Canvas or Google "secret address" lets anyone who has it read that
   calendar). They are kept in the iOS keychain, never in a file, and are left out of backups made by Kitbag.
 - **Notifications** (deadline and class reminders, the warning before the signature runs out) are scheduled on the phone
@@ -25,11 +24,11 @@ below).
 
 | To | What | Why |
 |---|---|---|
-| `api.open-meteo.com` ([Open-Meteo](https://open-meteo.com/)) | the latitude and longitude of the weather place (the place you chose, or your approximate position), and the measures wanted | the weather forecast and past weather |
-| `geocoding-api.open-meteo.com` ([Open-Meteo](https://open-meteo.com/)) | the text you type when you search for a place, and the app language | finding a place by name |
+| `api.open-meteo.com` ([Open-Meteo](https://open-meteo.com/)) | the latitude and longitude of the place you chose for the weather (never your position), and the measures wanted | the weather forecast and past weather |
+| Apple's search for places (Apple Maps, through the system's MapKit) | the text you type when you search for a place, sent by iOS to Apple, not to the author | finding a place by name; Apple's privacy policy covers it |
 | the address of each calendar you subscribe to | an ordinary web request for that file, with no account and no identifier from Kitbag | showing that calendar's events |
 
-Kitbag counts what these requests cost (bytes, by Wi-Fi or mobile data, by month) and keeps the count on the phone only, in
+Kitbag counts what its own requests cost (bytes, by Wi-Fi or mobile data, by month) and keeps the count on the phone only, in
 the app's settings; a backup leaves it out. Settings > Data usage shows it and lets you choose how often the weather and your
 calendars are updated on each kind of connection.
 
@@ -39,7 +38,7 @@ Kitbag sends the weather and calendar requests through a session that keeps noth
 
 ## Permissions
 
-- **Location (While Using the App):** described above. Without it, everything works except "my location" for the weather.
+- **Location:** none. Kitbag does not ask for it.
 - **Notifications** (optional, asked for the first time a reminder is scheduled): reminders and the signature warning.
 - **Photos:** none. Photos are chosen with the system picker, which gives Kitbag only the pictures you pick.
 - **Files:** Kitbag reads only the files you pick (to import a timetable, a calendar file, a backup, or to attach).
