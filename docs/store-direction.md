@@ -430,7 +430,7 @@ dimmed numbers of the days outside the month, the placeholder dashes of the weat
   line, the three menu symbols of the GPA screen, the weather figures under the chart); between 8 and 2,500 pixels per screen out of
   3.2 million; no line moved, no other text or colour changed. The two dark-only screens in the light run: 0 pixels. **Dark:** no
   text changed (0 to 430 pixels per screen, which are the home-indicator bar at the very bottom, the glass edge of the round buttons
-  and the three menu symbols of the GPA screen, whose hierarchical grey differs by a shade from the system label). A first dark run
+  and the three menu symbols of the GPA screen, which differ in a shade; a likely cause, not checked, is that a symbol's hierarchical grey is not exactly the system label). A first dark run
   was thrown away: the first capture after switching appearance was black.
 - Evidence: before and after images of Today, the GPA screen and Settings, a capture with Increase Contrast on, red-marked diffs of every
   screen and the changed-pixel counts were made and are kept outside the repository.
