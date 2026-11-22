@@ -385,3 +385,28 @@ the author.
   and a note attachment is measured by size (`.fileSizeKey`, not a timestamp): so 3B52.1 is not needed on what the code does. Not
   checked by Xcode's report.
 - Drafts of the store listing and the review notes are in `docs/store-listing.md` and `docs/app-review-notes.md`.
+
+### 2026-11-22 (night), regression check of the 43 font replacements, the dark sweep, Reduce Motion
+
+**Regression check of the font rewrite (the master thread asked for this to be on record).** The tag `v0.8.1` (before the rewrite) and the
+build of the day (after it) were built for the same iPhone simulator and captured with `tools/capture_screens.sh` (fourteen screens:
+the five Today styles, Today Bento in dark, Timetable in light and dark, Calendar, Notes list and editor, Weather, GPA, Settings), at
+the default text size, light appearance, nothing else using the machine, then compared pixel by pixel with `tools/compare_screens.sh`.
+Result: three screens identical (Settings, Today Compact, Today Editorial); on the other eleven between 8 and 270 pixels differ out of
+about 2.9 million (under 0.01 %), all in two kinds of place: the system's round toolbar buttons, whose glass edge differs a little
+from one capture to the next (the compare tool's own note says so), and the marks whose colour was changed on purpose that
+afternoon (the orange pin in Notes, the cyan rain figure of the weather card). No line moved, no text size changed at the default
+size. `swift test` (252) and the lint were run on the same tree. The images are kept outside the repository. Two earlier attempts at this
+comparison are not evidence: simulator work done in parallel delayed the app's launch and some screenshots show the
+phone's own Home Screen; they were discarded and the run was repeated alone.
+
+**Dark sweep.** Added to the earlier list, on the iPad 13-inch simulator in dark: the Glass, Editorial and Compact Today styles,
+Settings > Data usage and Settings > Reminders. All read well. Still not looked at in dark: the course, term and alert editors and
+the widgets.
+
+**Reduce Motion.** Run once, in the iPad simulator with Reduce Motion on: Calendar, Notes and Weather open, no crash, nothing different.
+The code has no animation beyond a divider's fade and one disclosure.
+
+**Contrast, the rest of the calculation.** The system secondary label (the grey of the 121 `.secondary` texts) is 3.2 to 3.4:1 on the light
+themes' surfaces, so small secondary text in light mode is below 4.5:1; on the dark themes it is 4.3 to 5.9:1. The Sufficient Contrast
+label therefore cannot be claimed yet (`docs/accessibility.md` says what would fix it).

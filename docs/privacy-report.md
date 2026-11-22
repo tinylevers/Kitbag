@@ -13,7 +13,7 @@ from the repositories that day and are re-read before the run.
 4. Put a line with the date and the result in the app's own log (Kitbag: `Results` of `docs/store-direction.md`).
 
 Where the archive ends up: Xcode keeps it in `~/Library/Developer/Xcode/Archives/<date>/` and lists it in the Organizer. A candidate made
-on the command line instead (unsigned, for a first look) was built on 2026-11-22 from the parent of tag `v0.8.2` (36 MB) and is kept outside the repository; it is **not** the submission archive, which is signed by the paid team.
+on the command line instead (unsigned, for a first look) was built on 2026-11-22 from commit bf95477 (version string 0.8.1 build 16, one commit before tag `v0.8.2`, 36 MB) and is kept outside the repository; it is **not** the submission archive, which is signed by the paid team.
 
 ## What each app declares today (to compare with its report)
 
