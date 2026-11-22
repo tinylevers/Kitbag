@@ -372,3 +372,16 @@ the author.
 - Differentiate Without Color: run in the simulator with the setting on; the month page shows symbols.
 - Dark: the deadline editor and the weather metric sheet were looked at in dark; the rest is listed in `docs/accessibility.md`.
 - Not done: VoiceOver, Voice Control, and the screens listed as not looked at.
+
+### 2026-11-22 (evening), the Privacy Report and 3B52.1
+
+- An unsigned Release archive of 0.8.1 (build 16) was made, and is kept outside the repository
+  (36 MB with the debug symbols; its app holds `PrivacyInfo.xcprivacy` with CA92.1 and C617.1). Xcode's Privacy Report can only be
+  made in the Organizer window (Window > Organizer > Archives > Generate Privacy Report; there is no command-line tool for it, and
+  an IDE is click-only for the computer-use tool), so **the report itself has not been run**. Opening the archive (double-click) puts
+  it in the Organizer; the person who runs it should compare its list with the two declarations above.
+- 3B52.1 (timestamps of files the person picks): the only timestamp read in the code is `ShareSheet`'s on its own temporary folder
+  (C617.1). The backup folder is pruned by file name (`BackupNaming`), an imported calendar or timetable file is read for its bytes,
+  and a note attachment is measured by size (`.fileSizeKey`, not a timestamp): so 3B52.1 is not needed on what the code does. Not
+  checked by Xcode's report.
+- Drafts of the store listing and the review notes are in `docs/store-listing.md` and `docs/app-review-notes.md`.
