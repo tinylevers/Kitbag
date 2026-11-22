@@ -4,9 +4,6 @@ import UserNotifications
 
 @main
 struct KitbagApp: App {
-  /// The guests start with Kitbag, not when their tile is tapped: some of them register background tasks, and iOS only
-  /// accepts that before the app has finished launching.
-  @State private var guests: GuestRuntimes
   @State private var timetable: TimetableStore
   @State private var deadlines: DeadlineStore
   @State private var notes = NoteStore()
@@ -22,13 +19,8 @@ struct KitbagApp: App {
 
   /// Wires up what a notification button needs. iOS can start Kitbag in the background only to carry out a button of a
   /// reminder (Done, Snooze), without any screen, so this cannot wait for a view to appear: the handler has to be in
-  /// place, and the deadlines must know the terms and the preferences, before the app has finished launching. The guests
-  /// are made here, before the handler is set, because Headway installs its own handler when it starts and the last one
-  /// wins; `@State` would make them later, when the first view is drawn, and Headway's would replace Kitbag's.
+  /// place, and the deadlines must know the terms and the preferences, before the app has finished launching.
   init() {
-    // Before the guests start, so that whatever they post when they start is already branded (see GuestShims).
-    GuestShims.install()
-    let guests = GuestRuntimes()
     // What is downloaded is counted and decided by one store, which watches the connection from the start.
     let dataUse = DataUseStore()
     let timetable = TimetableStore()
@@ -42,14 +34,12 @@ struct KitbagApp: App {
     gradeScales.terms = { [timetable] in timetable.terms }
     gradeScales.adoptInUse()
     _gradeScales = State(initialValue: gradeScales)
-    _guests = State(initialValue: guests)
     _dataUse = State(initialValue: dataUse)
     _weather = State(initialValue: WeatherStore(dataUse: dataUse))
     _subscriptions = State(initialValue: SubscriptionStore(dataUse: dataUse))
     _timetable = State(initialValue: timetable)
     _deadlines = State(initialValue: deadlines)
     _notificationPreferences = State(initialValue: preferences)
-    // Kitbag's own handler comes after the guests', which set theirs when they start (just above).
     UNUserNotificationCenter.current().delegate = KitbagNotificationDelegate.shared
   }
 
@@ -60,7 +50,6 @@ struct KitbagApp: App {
           KitbagRoot()
         }
       }
-      .environment(guests)
       .environment(timetable)
       .environment(deadlines)
       .environment(notes)
@@ -72,6 +61,7 @@ struct KitbagApp: App {
       .environment(dataUse)
       .environment(gradeScales)
       .environment(backupFolder)
+      .task { await LegacyGuestCleanup.removeOnce() }
       .task { deadlines.syncReminders() }
       .task { await weather.refresh() }
       .task { await subscriptions.refreshStale() }
@@ -80,7 +70,6 @@ struct KitbagApp: App {
         .task { backupIfAsked() }
         .task { importTimetableIfAsked() }
         .task { await backupFolderIfAsked() }
-        .task { await fakeHeadwayReminderIfAsked() }
         .task { await weatherManualIfAsked() }
         .task { await weatherCancelTestIfAsked() }
         .task { await snoozeTestIfAsked() }
@@ -104,15 +93,6 @@ struct KitbagApp: App {
         }
         // The automatic backup into the chosen folder, at most once a day (see BackupNaming.isDue).
         if phase == .active || phase == .background { Task { await backupFolder.backUpIfDue() } }
-        // A reminder set in Headway just before leaving gets its icon while the app is still allowed to run.
-        if phase == .inactive || phase == .background {
-          var task = UIBackgroundTaskIdentifier.invalid
-          task = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(task) }
-          Task {
-            await deadlines.decorateGuestNotifications()
-            UIApplication.shared.endBackgroundTask(task)
-          }
-        }
       }
     }
   }
@@ -126,66 +106,6 @@ struct KitbagApp: App {
       guard let name = UserDefaults.standard.string(forKey: "kitbagImportTimetable") else { return }
       _ = try? timetable.importFile(at: URL.documentsDirectory.appending(path: name))
       WidgetBridge.sync(theme: themes.themeID)
-    }
-
-    /// For checking the icon on Headway's notifications without setting a reminder in Headway: launch with
-    /// `-kitbagFakeHeadwayReminder YES` and a notification named like Headway's comes in 25 seconds, after Kitbag has given it
-    /// Headway's icon, and another at once, with no trigger. Only in debug builds.
-    @MainActor fileprivate func fakeHeadwayReminderIfAsked() async {
-      guard UserDefaults.standard.bool(forKey: "kitbagFakeHeadwayReminder") else { return }
-      // A simulator that has never been asked has not allowed notifications yet.
-      _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
-      let content = UNMutableNotificationContent()
-      content.title = "Time to leave"
-      content.body = "The 80 leaves in 10 minutes"
-      content.sound = .default
-      content.interruptionLevel = .timeSensitive
-      let request = UNNotificationRequest(
-        identifier: "headway.reminder.test", content: content,
-        trigger: UNTimeIntervalNotificationTrigger(timeInterval: 25, repeats: false))
-      try? await UNUserNotificationCenter.current().add(request)
-      // One posted at once, as Headway does for a route that runs late: it has no trigger, so it can only be branded on its way in.
-      let now = UNMutableNotificationContent()
-      now.title = "Route D is running late"
-      now.body = "Posted at once, with no trigger"
-      now.sound = .default
-      try? await UNUserNotificationCenter.current().add(
-        UNNotificationRequest(identifier: "headway.watch.test", content: now, trigger: nil))
-      // And one that carries a picture of its own, as Headway's late and early notifications do since 0.7: it must be left as
-      // it is, not given Headway's icon in its place.
-      let withBadge = UNMutableNotificationContent()
-      withBadge.title = "D2 · 13 min late"
-      withBadge.body = "Its own picture is left alone"
-      let side: CGFloat = 40
-      let badge = UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { context in
-        UIColor.systemRed.setFill()
-        context.fill(CGRect(x: 0, y: 0, width: side, height: side))
-      }
-      let badgeURL = FileManager.default.temporaryDirectory.appending(path: "badge-\(UUID().uuidString).png")
-      if let data = badge.pngData(), (try? data.write(to: badgeURL)) != nil,
-        let attachment = try? UNNotificationAttachment(identifier: "badge", url: badgeURL)
-      {
-        withBadge.attachments = [attachment]
-      }
-      try? await UNUserNotificationCenter.current().add(
-        UNNotificationRequest(identifier: "headway.watch.test.badge", content: withBadge, trigger: nil))
-      let delivered = await UNUserNotificationCenter.current().deliveredNotifications()
-      for note in delivered where note.request.identifier.hasPrefix("headway.watch.test") {
-        let content = note.request.content
-        NSLog(
-          "kitbag-test: delivered %@ subtitle=%@ attachments=%@", note.request.identifier, content.subtitle,
-          content.attachments.map(\.identifier).joined(separator: ","))
-      }
-      // And one of Kitbag's own, with the calendar's icon, to compare how an attached picture is drawn.
-      let own = UNMutableNotificationContent()
-      own.title = "Calendar icon test"
-      own.body = "A deadline reminder looks like this"
-      own.sound = .default
-      own.attachments = [NotificationIcon.attachment(for: .calendar)].compactMap { $0 }
-      try? await UNUserNotificationCenter.current().add(
-        UNNotificationRequest(
-          identifier: "kitbag.test.icon", content: own,
-          trigger: UNTimeIntervalNotificationTrigger(timeInterval: 25, repeats: false)))
     }
 
     /// For trying the weather in manual mode without the settings screens: launch with `-kitbagWeatherManual YES` and the

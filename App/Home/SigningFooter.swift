@@ -1,7 +1,7 @@
 import KitbagCore
 import SwiftUI
 
-/// A small line at the bottom of the home screen: when this build's signature runs out and how long is left, down to the
+/// A small line at the bottom of Today: when this build's signature runs out and how long is left, down to the
 /// minute. A free Apple ID's builds stop opening after seven days, so this is worth a glance, but it stays quiet until it
 /// is close. Tapping it opens the details in Settings. Nothing is shown in the simulator or for a build without a profile.
 struct SigningFooter: View {

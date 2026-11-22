@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The language Kitbag speaks right now, and what comes from it: the translation bundle and the locale for formatting.
 ///
-/// The choice is Kitbag-wide (Settings > Language) and is passed on to the guests, which have their own language setting.
+/// The choice is Kitbag-wide (Settings > Language).
 /// Reading a property inside a SwiftUI body registers the body for redraw, so a change shows at once, without restarting.
 /// The language is kept apart from the region: the locale pairs the chosen language with the phone's region, so 12 or 24
 /// hours and units still follow the phone.

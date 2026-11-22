@@ -3,10 +3,9 @@ import SwiftUI
 import UIKit
 import UserNotifications
 
-/// Settings: the theme and appearance, the app icon, and what the home screen shows and in what order.
+/// Settings: the theme and appearance, the app icon, and what Today and the list of tools show and in what order.
 struct SettingsView: View {
   @Environment(ThemeStore.self) private var themes
-  @Environment(GuestRuntimes.self) private var guests
   @Environment(DeadlineStore.self) private var deadlines
   @Environment(DataUseStore.self) private var dataUse
   @Environment(\.palette) private var palette
@@ -32,7 +31,7 @@ struct SettingsView: View {
         } header: {
           Text("Language", tableName: "Settings")
         } footer: {
-          Text("Applies to Kitbag, its tools and the apps inside it.", tableName: "Settings")
+          Text("Applies to all of Kitbag.", tableName: "Settings")
         }
         .listRowBackground(palette.card)
 
@@ -96,7 +95,7 @@ struct SettingsView: View {
             }
           }
         } header: {
-          Text("Home screen", tableName: "Settings")
+          Text("Today and tools", tableName: "Settings")
         }
         .listRowBackground(palette.card)
 
@@ -137,14 +136,11 @@ struct SettingsView: View {
             Text("Version", tableName: "Settings")
           }
 
-          ForEach([ModuleID.headway, .mantissa]) { module in
-            if let name = module.guestName, let guest = GuestVersionShim.version(of: name) {
-              LabeledContent {
-                Text("\(guest.version) (\(guest.build))")
-              } label: {
-                Text(module.title)
-              }
-            }
+          if let url = AppLinks.privacyPolicy {
+            Link(destination: url) { Text("Privacy policy", tableName: "Settings") }
+          }
+          if let url = AppLinks.support {
+            Link(destination: url) { Text("Support", tableName: "Settings") }
           }
 
           NavigationLink {
@@ -156,6 +152,9 @@ struct SettingsView: View {
           Text("About", tableName: "Settings")
         }
         .listRowBackground(palette.card)
+
+        AuthorAppsSection()
+          .listRowBackground(palette.card)
       }
       .scrollContentBackground(.hidden)
       .themedScreen()
@@ -164,14 +163,13 @@ struct SettingsView: View {
     }
   }
 
-  /// The language chosen for the whole of Kitbag. Changing it redraws at once, tells the guests, and plans the reminders
-  /// again (their text is in the chosen language) and the widgets.
+  /// The language chosen for the whole of Kitbag. Changing it redraws at once, and plans the reminders again (their text
+  /// is in the chosen language) and the widgets.
   private var languageBinding: Binding<LanguageChoice> {
     Binding(
       get: { LanguageStore.shared.choice },
       set: { choice in
         LanguageStore.shared.apply(choice)
-        guests.applyLanguage(choice)
         deadlines.syncReminders()
         WidgetBridge.sync(theme: themes.themeID)
       })
@@ -182,6 +180,39 @@ struct SettingsView: View {
     let version = info?["CFBundleShortVersionString"] as? String ?? "?"
     let build = info?["CFBundleVersion"] as? String ?? "?"
     return "\(version) (\(build))"
+  }
+}
+
+/// Links to the author's other apps, one row for each that is on the App Store (see `AuthorApp`). A link and nothing more:
+/// no tile and nothing of theirs inside Kitbag. Until one is live the section is not there at all.
+private struct AuthorAppsSection: View {
+  private let apps = AuthorApp.live(in: AuthorApp.all)
+
+  var body: some View {
+    if !apps.isEmpty {
+      Section {
+        ForEach(apps) { app in
+          if let url = app.storeURL {
+            Link(destination: url) {
+              VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: app.name).foregroundStyle(.primary)
+                Text(LocalizedStringKey(tagline(of: app)), tableName: "Settings").font(.footnote).foregroundStyle(
+                  .secondary)
+              }
+            }
+          }
+        }
+      } header: {
+        Text("More from the author", tableName: "Settings")
+      }
+    }
+  }
+
+  private func tagline(of app: AuthorApp) -> String {
+    switch app.id {
+    case "routeline": "A live bus map for Madison"
+    default: "An exact scientific and graphing calculator"
+    }
   }
 }
 
@@ -489,7 +520,7 @@ private struct ToolsLayoutView: View {
         .listRowBackground(palette.card)
       } footer: {
         Text(
-          "Drag to reorder. Turn a tool off to hide it from the home screen. Settings always stays.",
+          "Drag to reorder. Turn a tool off to hide it from the list of tools. Settings always stays.",
           tableName: "Settings")
       }
     }
@@ -500,11 +531,8 @@ private struct ToolsLayoutView: View {
     .navigationBarTitleDisplayMode(.inline)
   }
 
-  @ViewBuilder private func toolIcon(_ tool: ModuleID) -> some View {
-    switch tool.icon {
-    case .guest(let name): AppIconImage(image: GuestIcon.load(name), size: 30)
-    case .symbol(let name, let color): SymbolIcon(name: name, color: color, size: 30)
-    }
+  private func toolIcon(_ tool: ModuleID) -> some View {
+    SymbolIcon(name: tool.icon.symbol, color: tool.icon.color, size: 30)
   }
 }
 

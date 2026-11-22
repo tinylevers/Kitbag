@@ -13,53 +13,15 @@ private struct Credit: Identifiable {
   let link: URL?
 }
 
-/// Settings > About > Licences: the licence of everything Kitbag contains, and the data credits. Kitbag and the apps inside
-/// it are MIT; the libraries and data under them carry their own terms, which these texts have to come with the app.
+/// Settings > About > Licences: the licence of everything Kitbag contains, and the data credits. Kitbag has no third-party
+/// code; a library or a data source that is added carries its own terms, which these texts have to come with the app.
 struct LicensesView: View {
   @Environment(\.palette) private var palette
 
   private static let credits: [Credit] = [
     Credit(
       id: "kitbag", name: "Kitbag", purpose: LocalizedStringResource("This app", table: "Licenses"), licence: "MIT",
-      copyright: "Copyright (c) 2026 Kosuke Satake", file: ("LICENSE", nil), link: nil),
-    Credit(
-      id: "headway", name: "Headway",
-      purpose: LocalizedStringResource("Live Madison bus map, inside Kitbag", table: "Licenses"),
-      licence: "MIT", copyright: "Copyright (c) 2026 Kosuke Satake", file: ("LICENSE", nil), link: nil),
-    Credit(
-      id: "mantissa", name: "Mantissa",
-      purpose: LocalizedStringResource("Exact calculator, inside Kitbag", table: "Licenses"), licence: "MIT",
-      copyright: "Copyright (c) 2026 Kosuke Satake", file: ("LICENSE", nil), link: nil),
-    Credit(
-      id: "maplibre", name: "MapLibre Native",
-      purpose: LocalizedStringResource("Draws the map in Headway", table: "Licenses"),
-      licence: "BSD 2-Clause",
-      copyright: "Copyright (c) 2021 MapLibre contributors, 2018-2021 MapTiler.com, 2014-2020 Mapbox",
-      file: ("maplibre-native", "txt"), link: nil),
-    Credit(
-      id: "protobuf", name: "SwiftProtobuf",
-      purpose: LocalizedStringResource("Reads Headway's live feeds", table: "Licenses"),
-      licence: "Apache License 2.0", copyright: "Copyright Apple Inc. and the Swift Project authors",
-      file: ("apache-2.0", "txt"), link: nil),
-    Credit(
-      id: "gtfs-realtime", name: "GTFS Realtime",
-      purpose: LocalizedStringResource("The definition of Headway's live feeds", table: "Licenses"),
-      licence: "Apache License 2.0", copyright: "Copyright 2015 The GTFS Specifications Authors",
-      file: ("apache-2.0", "txt"), link: nil),
-    Credit(
-      id: "zipfoundation", name: "ZIPFoundation",
-      purpose: LocalizedStringResource("Opens Headway's timetable archive", table: "Licenses"), licence: "MIT",
-      copyright: "Copyright (c) 2017-2025 Thomas Zoechling", file: ("zipfoundation", "txt"), link: nil),
-    Credit(
-      id: "noto", name: "Noto Sans", purpose: LocalizedStringResource("Map labels in Headway", table: "Licenses"),
-      licence: "SIL Open Font License 1.1", copyright: "Copyright 2022 The Noto Project Authors",
-      file: ("noto-sans", "txt"), link: nil),
-    Credit(
-      id: "protomaps", name: "Protomaps basemaps",
-      purpose: LocalizedStringResource("Colours and layers of Headway's map", table: "Licenses"),
-      licence: "BSD 3-Clause, with CC0 and MIT parts",
-      copyright: "Copyright 2019-2023 Protomaps LLC, Kelso Cartography",
-      file: ("protomaps-basemaps", "txt"), link: nil),
+      copyright: "Copyright (c) 2026 Kosuke Satake", file: ("LICENSE", nil), link: nil)
   ]
 
   var body: some View {
@@ -76,23 +38,6 @@ struct LicensesView: View {
         }
         Link(destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!) {
           Text("Creative Commons Attribution 4.0", tableName: "Licenses")
-        }
-        Link(destination: URL(string: "https://www.openstreetmap.org/copyright")!) {
-          VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: "OpenStreetMap").foregroundStyle(.primary)
-            Text(
-              "Map data © OpenStreetMap contributors, Open Database Licence 1.0 (in Headway).", tableName: "Licenses"
-            )
-            .font(.footnote).foregroundStyle(.secondary)
-          }
-        }
-        VStack(alignment: .leading, spacing: 2) {
-          Text(verbatim: "City of Madison, Metro Transit")
-          Text(
-            "Bus timetables and live positions in Headway: data provided under license granted by City of Madison, WI, Metro Transit. Headway and Kitbag are independent of the City and Metro Transit.",
-            tableName: "Licenses"
-          )
-          .font(.footnote).foregroundStyle(.secondary)
         }
       } header: {
         Text("Data", tableName: "Licenses")
@@ -115,7 +60,7 @@ struct LicensesView: View {
         Text("Software", tableName: "Licenses")
       } footer: {
         Text(
-          "Kitbag and the apps inside it are free software under the MIT licence. They were built with AI assistance. Everything stays on your phone; see PRIVACY.md in the source.",
+          "Kitbag is free software under the MIT licence. It was built with AI assistance. What it sends over the network is listed in the privacy policy.",
           tableName: "Licenses")
       }
       .listRowBackground(palette.card)

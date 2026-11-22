@@ -10,11 +10,10 @@ private let log = Logger(subsystem: "dev.kosuke.kitbag", category: "reminders")
 /// buttons (done, snooze, tomorrow) that work without opening Kitbag.
 @MainActor
 struct ReminderScheduler {
-  /// iOS keeps at most 64 pending notifications per app, and the guests' own (Headway's departure reminders) count too, so
-  /// Kitbag keeps to part of them: the signature's three, up to `classLimit` for classes, and what is left of
-  /// `ownLimit` for deadlines. The soonest of each kind come first, and the rest are scheduled as time passes (the app
-  /// plans again whenever it runs).
-  static let ownLimit = 54
+  /// iOS keeps at most 64 pending notifications per app. Kitbag keeps to all of them: the signature's three, up to
+  /// `classLimit` for classes, and what is left of `ownLimit` for deadlines. The soonest of each kind come first, and the
+  /// rest are scheduled as time passes (the app plans again whenever it runs).
+  static let ownLimit = 64
   static let classLimit = 28
   static let horizonDays = 7
 
@@ -44,7 +43,7 @@ struct ReminderScheduler {
 
   /// Makes the pending notifications match what is wanted now (the deadlines, the classes, the signature, all by the
   /// person's preferences): reminders that are no longer wanted are removed, the others are added again (an existing
-  /// request with the same id is replaced). Only notifications that Kitbag made are touched; a guest's own are left alone.
+  /// request with the same id is replaced). Only notifications that Kitbag made are touched.
   func sync(
     deadlines: DeadlineBook, library: TimetableLibrary, preferences: NotificationPreferences,
     courseCode: (UUID) -> String?, signatureExpiry: Date?, now: Date = Date(), calendar: Calendar = .current
@@ -107,44 +106,8 @@ struct ReminderScheduler {
         || $0.hasPrefix(Self.classPrefix)
     }
     center.removePendingNotificationRequests(withIdentifiers: ours.filter { !wantedIDs.contains($0) })
-    guard !wanted.isEmpty, await authorize() else {
-      await decorateGuestNotifications()
-      return
-    }
+    guard !wanted.isEmpty, await authorize() else { return }
     for request in wanted { try? await center.add(request) }
-    await decorateGuestNotifications()
-  }
-
-  // MARK: Notifications of the apps inside Kitbag
-
-  /// Puts the icon of the app on the notifications that Headway scheduled before Kitbag could brand them on their way in
-  /// (`GuestNotificationBranding`, which does the same for every new one). Headway's code, which Kitbag does not change,
-  /// makes them with no picture; Kitbag finds the waiting ones by the `headway.` its identifiers start with and sets each
-  /// one again with the same identifier, the same text and sound, and the same moment (a trigger of "in so many seconds" is
-  /// worked out again from when it would have come), with Headway's icon attached. One that is
-  /// already done is left alone. If Headway changes how it names them, this quietly does nothing.
-  func decorateGuestNotifications() async {
-    let marker = GuestNotificationBranding.decoratedKey
-    for request in await center.pendingNotificationRequests()
-    where GuestNotificationRule.shouldAddHeadwayIcon(
-      identifier: request.identifier, attachmentCount: request.content.attachments.count,
-      alreadyBranded: request.content.userInfo[marker] != nil)
-    {
-      guard let content = request.content.mutableCopy() as? UNMutableNotificationContent,
-        let icon = NotificationIcon.attachment(for: .headway)
-      else { continue }
-      content.attachments = [icon]
-      var info = content.userInfo
-      info[marker] = true
-      content.userInfo = info
-      var trigger = request.trigger
-      if let interval = trigger as? UNTimeIntervalNotificationTrigger, let next = interval.nextTriggerDate() {
-        trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, next.timeIntervalSinceNow), repeats: false)
-      }
-      try? await center.add(UNNotificationRequest(identifier: request.identifier, content: content, trigger: trigger))
-      let after = await center.pendingNotificationRequests().first { $0.identifier == request.identifier }
-      log.info("decorated a guest notification, attachments now: \(after?.content.attachments.count ?? -1)")
-    }
   }
 
   // MARK: Actions on a notification
@@ -205,10 +168,9 @@ struct ReminderScheduler {
     center.removePendingNotificationRequests(withIdentifiers: pending)
   }
 
-  /// What is waiting on this phone to be shown, by what Kitbag scheduled and what the guests did (those only counted).
-  func pendingSummary() async -> (kitbag: [PendingReminder], others: Int) {
+  /// What Kitbag has waiting on this phone to be shown, soonest first.
+  func pendingSummary() async -> [PendingReminder] {
     var mine: [PendingReminder] = []
-    var others = 0
     for request in await center.pendingNotificationRequests() {
       let id = request.identifier
       let kind: PendingReminder.Kind
@@ -221,7 +183,6 @@ struct ReminderScheduler {
       } else if id.hasPrefix(Self.signingPrefix) {
         kind = .signature
       } else {
-        others += 1
         continue
       }
       let date =
@@ -232,7 +193,7 @@ struct ReminderScheduler {
           id: id, title: request.content.title, subtitle: request.content.subtitle, body: request.content.body,
           date: date, kind: kind))
     }
-    return (mine.sorted { ($0.date ?? .distantFuture) < ($1.date ?? .distantFuture) }, others)
+    return mine.sorted { ($0.date ?? .distantFuture) < ($1.date ?? .distantFuture) }
   }
 
   /// A notification in five seconds, to see that they arrive. False when they are not allowed.

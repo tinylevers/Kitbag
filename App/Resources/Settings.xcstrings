@@ -150,17 +150,6 @@
         }
       }
     },
-    "Applies to Kitbag, its tools and the apps inside it.": {
-      "comment": "Footer under the language picker.",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kitbag，各ツール，中で動くアプリに適用されます．"
-          }
-        }
-      }
-    },
     "Back up now": {
       "comment": "Button that makes an automatic backup now.",
       "localizations": {
@@ -357,16 +346,6 @@
         }
       }
     },
-    "Drag to reorder. Turn a tool off to hide it from the home screen. Settings always stays.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ドラッグで並べ替えます．オフにするとホーム画面に表示されません．設定は常に表示されます．"
-          }
-        }
-      }
-    },
     "Due soon": {
       "localizations": {
         "ja": {
@@ -463,16 +442,6 @@
         }
       }
     },
-    "From Headway": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Headway の通知"
-          }
-        }
-      }
-    },
     "Frosted, rounder cards that let the colours behind them show through.": {
       "localizations": {
         "ja": {
@@ -490,16 +459,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ガラス"
-          }
-        }
-      }
-    },
-    "Home screen": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ホーム画面"
           }
         }
       }
@@ -1125,7 +1084,7 @@
       }
     },
     "Signature expired %@": {
-      "comment": "Footer on the home screen; the placeholder is a relative time such as '2 hours ago'.",
+      "comment": "Footer on Today; the placeholder is a relative time such as '2 hours ago'.",
       "localizations": {
         "ja": {
           "stringUnit": {
@@ -1147,7 +1106,7 @@
       }
     },
     "Signature expires %@": {
-      "comment": "Footer on the home screen; the placeholder is a relative time such as 'in 6 days'.",
+      "comment": "Footer on Today; the placeholder is a relative time such as 'in 6 days'.",
       "localizations": {
         "ja": {
           "stringUnit": {
@@ -1459,6 +1418,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "新しい締め切りの初期設定"
+          }
+        }
+      }
+    },
+    "Applies to all of Kitbag.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitbag 全体に適用されます．"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシーポリシー"
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サポート"
+          }
+        }
+      }
+    },
+    "More from the author": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作者の他のアプリ"
+          }
+        }
+      }
+    },
+    "A live bus map for Madison": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マディソンのバスのリアルタイム地図"
+          }
+        }
+      }
+    },
+    "An exact scientific and graphing calculator": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "厳密な関数電卓とグラフ電卓"
+          }
+        }
+      }
+    },
+    "Today and tools": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today とツール"
+          }
+        }
+      }
+    },
+    "Drag to reorder. Turn a tool off to hide it from the list of tools. Settings always stays.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドラッグで並べ替えます．オフにするとツールの一覧に表示されません．設定は常に表示されます．"
           }
         }
       }

@@ -17,14 +17,14 @@ enum StyleID: String, CaseIterable, Identifiable {
   var id: String { rawValue }
 }
 
-/// How the Today part of the home screen is arranged.
+/// How Today is arranged.
 enum TodayLayout {
   case stack, bento, editorial, compact
 }
 
 /// How the tools below it are listed.
 enum ToolsLayout {
-  /// App icons with a name underneath, as on the iPhone's home screen.
+  /// Icons with a name underneath.
   case icons
   /// The same, smaller and four to a row.
   case smallIcons
@@ -34,7 +34,7 @@ enum ToolsLayout {
   case list
 }
 
-/// How the date at the top of the home screen is drawn.
+/// How the date at the top of Today is drawn.
 enum DateHeaderStyle {
   case large, editorial, compact
 }

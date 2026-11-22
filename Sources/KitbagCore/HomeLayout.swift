@@ -1,6 +1,6 @@
 import Foundation
 
-/// Which items of a list are shown and in what order, for the tools on the home screen and for the parts of the Today
+/// Which items of a list are shown and in what order, for the tools and for the parts of the Today
 /// section. The saved order may be out of date (a tool was added, or one was removed), so it is merged with the items
 /// that exist now: new ones are appended, unknown ones dropped.
 public struct HomeLayout: Hashable, Codable, Sendable {

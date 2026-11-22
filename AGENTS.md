@@ -1,28 +1,29 @@
 # Kitbag
 
-One iPhone app that holds a student's everyday tools behind a Today screen, and runs other apps inside itself, so that a
-free Apple ID's limit of three installed apps costs one slot. Workspace rules are in `~/Developer/AGENTS.md`; this file
-adds what is specific to this project.
+One iPhone and iPad app with a student's everyday tools (timetable, deadlines and calendar, notes, GPA, weather) and a Today
+screen that brings them together. Workspace rules are in `~/Developer/AGENTS.md`; this file adds what is specific to this
+project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `docs/store-direction.md`.
 
 ## Product
 
 - Purpose: gather what a university student needs every day in one app: a Today screen (weather, next class, pinned
-  notes, deadlines), tools written for Kitbag (timetable, deadlines and calendar, notes, weather) and the author's
-  other apps (Headway now, Mantissa later) running inside it as full-screen "guests". A free Apple ID allows three
-  apps on a device and expires each after 7 days, so fewer installs also means fewer reinstalls.
-- Intended users: any student, at any school (the author first, who built it for the everyday use of a student); anyone who builds the project themselves. Nothing in the app is tied to a school or a city: the grading scales are named by their grades, the weather place is the person's own, and the apps inside it (Headway, Mantissa) are the only things that are specific, each by its own purpose.
-- Core user journey: open Kitbag, see the Today screen, tap an app icon below it, the tool opens full screen inside
-  Kitbag, tap the house button at the top right to come back.
-- Status: a trial prototype. Working: the home screen with a Today section (date that opens the calendar, weather,
+  notes, deadlines) and the tools themselves (timetable, GPA, deadlines and calendar, notes, weather). One app, so a free
+  Apple ID's limit of three installed apps costs one slot (each is signed for 7 days, see below). Until 0.7.0 the author's
+  Headway and Mantissa also ran inside it as guests; they are separate apps now (`docs/store-direction.md`).
+  Wording rule (App Review 2.5.8): in the app, the README and the review notes, say "Today" and "the tools", never
+  "home screen" or "launcher" for Kitbag's own screens (iOS's Home Screen, where the widgets live, is the system's).
+- Intended users: any student, at any school (the author first, who built it for the everyday use of a student); anyone who builds the project themselves. Nothing in the app is tied to a school or a city: the grading scales are named by their grades and the weather place is the person's own.
+- Core user journey: open Kitbag, see the Today screen, tap a tool below it (on a phone it opens full screen and the house
+  button at the top right comes back to Today; on an iPad or a wide window the tools are in a sidebar and open beside it).
+- Status: a trial prototype. Working: Today (date that opens the calendar, weather,
   the class that is on or comes next, today's classes, what is due soon, pinned notes), Settings (theme and appearance, app
   icon, which tools and which parts of Today are shown and in what order), the tools Timetable (grid in the
   look of a printed school timetable as an A4 page, a PDF export, terms with dates, credits and course details), GPA
   (grades, term and cumulative GPA, what-if and target calculators), Calendar (deadlines with reminders,
-  month page and list, import and export of calendar files, subscription to Canvas or Google calendars), Notes (Markdown with live formatting, photos and files, search, course, pin) and Weather (one dense screen: now, a strip of days from a week back to ten ahead, a chart and an hourly table with twelve measures, the day's totals; Open-Meteo), and Headway and Mantissa as
-  guests.  Nothing in it is a placeholder for an
-  unbuilt feature.
-- Out of scope for now: features that cross tools (for example bus times for the next class), accounts, the App Store
-  (it needs the paid Developer Program), anything that needs a paid account (WeatherKit, remote push, iCloud: the weather comes from the free Open-Meteo service instead).
+  month page and list, import and export of calendar files, subscription to Canvas or Google calendars), Notes (Markdown with live formatting, photos and files, search, course, pin) and Weather (one dense screen: now, a strip of days from a week back to ten ahead, a chart and an hourly table with twelve measures, the day's totals; Open-Meteo). Nothing in it is a placeholder for an unbuilt feature.
+- Out of scope for now: features that cross tools, accounts, anything that needs a paid account (WeatherKit, CloudKit
+  sync, the App Store: the weather comes from the free Open-Meteo service until the paid membership exists; the plan and its
+  order are in `docs/store-direction.md`).
 - The university timetable, deadlines and notes are the author's personal data: they never go into the repository or
   the tests.
 - Data sources and what they send: the weather comes from Open-Meteo, a third-party service (free for non-commercial
@@ -37,14 +38,13 @@ adds what is specific to this project.
 - The author's iPhone runs iOS 18.6.2, so the deployment target stays iOS 17 and anything newer needs
   `#available`. Liquid Glass does not exist there: the look is built from materials, gradients and type.
 - Stack: SwiftUI, iOS 17+, XcodeGen (`project.yml`; the `.xcodeproj` is not committed). The app is in Swift 5 mode and
-  the logic package `KitbagCore` in Swift 6, as in Mantissa and Headway. Kitbag itself has no third-party dependency;
-  the guests bring theirs (Headway: MapLibre, SwiftProtobuf, ZIPFoundation).
+  the logic package `KitbagCore` in Swift 6, as in Mantissa and Headway. Kitbag has no third-party dependency.
 - Versions: SemVer `0.MINOR.PATCH`. After a batch of commits raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `project.yml`
   (a feature or visible change: the next minor; fixes only: the next patch), commit that, and make an annotated `vX.Y.Z` tag
   that says what changed. Tags stay local until the repository is pushed to `kosuke-apps`. 1.0.0 is the author's to decide.
 - Bundle identifier `dev.kosuke.kitbag`. Free Apple ID: `Config/Local.xcconfig` holds the team (not committed).
 - A free Apple ID's signature lasts seven days. The app reads the expiry from `embedded.mobileprovision`
-  (`ProvisioningProfile` in KitbagCore, `SigningStatus` in the app), shows it quietly at the bottom of the home screen
+  (`ProvisioningProfile` in KitbagCore, `SigningStatus` in the app), shows it quietly at the bottom of Today
   and warns by notification. `tools/refresh_device.sh` renews it over Wi-Fi or a USB cable from the Mac (`devicectl` picks the transport; an iPhone or an iPad, chosen with `--device`/`KITBAG_DEVICE`, or all of them with `--all`, when more than one is paired; never guessed) (it moves the app's provisioning
   profile aside, because Xcode only asks Apple for a new one when the old one is gone), and
   `tools/install_refresh_agent.sh` runs that from launchd. Checked: a rebuilt app gets a new profile with seven fresh days
@@ -52,15 +52,6 @@ adds what is specific to this project.
   each after waiting for the device to be unlocked; before that every renewal failed because Xcode refuses a locked device
   (the script used to give up after 75 s). Not checked: two devices contending for the build lock in a real run (the lock was
   only tested on its own), and whether the macOS notification is actually shown to the person.
-- How a guest runs inside Kitbag (details and the upgrade steps are in `docs/guests.md`):
-  - `tools/guests.txt` pins each guest to a release tag of its own repository (a sibling folder).
-    `tools/sync_guests.sh` copies that tagged snapshot (`git archive`, so the guest's repository is only read) into
-    `Guests/<Name>/`, which is not committed.
-  - `project.yml` compiles the guest's `App/` Swift sources, unchanged, into a framework `<Name>Guest`, with
-    `ENABLE_TESTABILITY` on so that Kitbag can `@testable import` the guest's internal types. The guest's resources go
-    into Kitbag's own bundle, because the guests look them up in the main bundle.
-  - `App/Guests/<Name>Guest.swift` is the adapter: what the guest's `@main` does at launch, and its window content as a
-    view. It is the only code that knows the guest's internals.
 - Layout:
   - `Package.swift`, `Sources/KitbagCore/`: the logic, tested on the Mac with `swift test` and linked into the app.
     `Weekday` (ISO numbering, written as names), `TimeOfDay` (minutes, written as `"13:20"`), `Course` and `Meeting`
@@ -82,33 +73,25 @@ adds what is specific to this project.
     becomes a single event), `ICSWriter` (deadlines with an alarm, a term's classes as weekly events with an end date)
     and `DeadlineImport` (what an imported file adds or updates, matched by `Deadline.sourceUID`). Every user file has a
     `version`. `Tests/KitbagCoreTests/` uses invented data only (209 tests).
-  - `App/KitbagApp.swift`: entry point; creates `GuestRuntimes` and the stores (`TimetableStore`, `DeadlineStore`,
-    `NoteStore`, `WeatherStore`, `SubscriptionStore`) at launch, and refreshes the weather and the stale subscriptions when
-    the app becomes active.
+  - `App/KitbagApp.swift`: entry point; creates the stores (`TimetableStore`, `DeadlineStore`, `NoteStore`, `WeatherStore`,
+    `SubscriptionStore`) at launch, removes what the guests left behind once (`LegacyGuestCleanup`, with the names in
+    `KitbagCore/LegacyGuestData`: Headway's cached timetable and settings and its pending notifications; Mantissa's
+    `history.json` is the person's own and stays), and refreshes the weather and the stale subscriptions when the app
+    becomes active.
   - `App/Theme/`: `Theme` (five themes: Ivory, Slate, Midnight, Forest, System; each has a light and a dark palette,
     a title typeface and may force dark; `themedScreen()`, `themedCard()`, `SectionHeading`), `ThemeStore` (choice and
     appearance in UserDefaults, `ThemeRoot` hands the palette and tint down).
   - `App/Settings/SettingsView.swift`: theme and appearance, the app icon (alternate icons made by
     `tools/make_icons.swift`, shown from `IconPreviews.xcassets`), and the lists that order and hide tools and Today's parts.
   - `App/Home/LayoutStore.swift`: the tool order and the Today parts, kept in UserDefaults.
-  - `App/Support/GuestShims.swift`: two runtime adjustments for the guests, which are built unchanged: Headway's
-    notifications get its icon and name as they are added (`GuestNotificationBranding`), and `Bundle.main`'s version
-    is the guest's own while that guest is open (`GuestVersionShim`, fed by `Guests/GuestVersions.json`, written by
-    `tools/guest_versions.py` from `tools/sync_guests.sh`; `HomeView` says which guest is open). Details in `docs/guests.md`.
-    The `Bundle.infoDictionary` replacement runs for every bundle, so it must return an `NSDictionary?` and hand back the
-    system's own object unless a guest's version is to show (`Sources/KitbagCore/GuestVersionRule.swift`). A Swift
-    `[String: Any]` return type reaches the system as a read-only wrapper and crashed the app (0.5.0, 0.5.1) when the
-    keyboard came up, because UIKit's accessibility loader writes to that dictionary.
   - `App/Support/AppFiles.swift`: where data files live (Application Support/Kitbag) and how an unreadable one is set
     aside. A file written by hand is rewritten once on load so that every id stays the same.
-  - `App/Guests/`: `GuestRuntimes.swift` (one runtime per guest, created at launch because background-task
-    registration must happen before the app has finished launching), `HeadwayGuest.swift` (the adapter).
-  - `App/Modules/ModuleID.swift`: the tools on the home screen: title, icon, content.
+  - `App/Modules/ModuleID.swift`: the tools: title, icon (a symbol on a colour), content.
   - `App/Home/`: `HomeView` (the date pinned at the top through `safeAreaInset` so that everything else scrolls under it, a
     material bar that gets an edge once something has passed beneath; then Today, the tools, the signature footer; the
-    full-screen cover), `ModuleTile` (an icon and name, a tile card, or a list row, by the style; `ToolsView` chooses; a
-    guest's icon image or an SF Symbol square), `ModuleScreen` (the container with the house button at the top right: a tool
-    keeps the top-right corner free, so its own toolbar uses the leading side).
+    full-screen cover), `ModuleTile` (an icon and name, a tile card, or a list row, by the style; `ToolsView` chooses),
+    `ModuleScreen` (the container with the house button at the top right: a tool keeps the top-right corner free, so its
+    own toolbar uses the leading side).
   - Styles (`App/Theme/Style.swift`): a style is the look apart from the colours, chosen in Settings > Theme > Style
     (`StylePicker`, `ThemeStore.styleID`, stored as `kitbag.style` so that a backup carries it; no value means Classic).
     `KitbagStyle` is put in the environment (`\.kitbagStyle`) and carries scales for card radius, padding and shadow, whether
@@ -188,11 +171,10 @@ adds what is specific to this project.
     (pull to refresh, a button, a new place or calendar) skips the rhythm and the limit but not "not on mobile data".
     `WeatherStore` and `SubscriptionStore` take the store; a new network call must too. The settings are in UserDefaults
     (`kitbag.dataUse.settings`, in a backup); the count is device-only (`kitbag.dataUse.usage`, listed in
-    `BackupManager.deviceOnlyKeys`). `DataUseView` (Settings > Data usage) shows and changes it, and reads Headway's own meter
-    through `HeadwayRuntime.dataUsed()`; Headway keeps its own choices. Both weather and calendars use ephemeral sessions.
+    `BackupManager.deviceOnlyKeys`). `DataUseView` (Settings > Data usage) shows and changes it. Both weather and calendars use ephemeral sessions.
   - Reminders: `NotificationPreferences` and `NotificationPlanner` (KitbagCore) decide what is scheduled; `ReminderScheduler`
-    makes the requests and keeps to a budget, because iOS holds at most 64 per app and the guests' own count too (the
-    signature's three, up to 28 class reminders for the next week, the rest of 54 for deadlines, soonest first). A deadline
+    makes the requests and keeps to a budget, because iOS holds at most 64 per app (the signature's three, up to 28 class
+    reminders for the next week, the rest of 64 for deadlines, soonest first). A deadline
     has any number of alerts (`Deadline.alerts`, edited in `DeadlineEditor` through `AlertList` and `AlertEditor` in
     `AlertViews.swift`; each row shows when it will fire, whether it has passed, whether quiet hours move it). A deadline
     with no time is reminded on the day it counts back to at the morning time (`allDayTime`, 9:00 unless changed) or the
@@ -212,9 +194,8 @@ adds what is specific to this project.
     morning time). `KitbagNotificationDelegate.didReceive` hands them to `DeadlineStore.perform`, which marks done and cancels
     that deadline's pending notifications, or schedules `kitbag.snooze.<id>` from the same content. iOS starts Kitbag in the
     background just for a button, with no screen, so `KitbagApp.init` (not a `.task`) makes the stores, wires the deadlines
-    to the terms and the preferences, and sets the delegate. It makes `GuestRuntimes` first because Headway installs its own
-    delegate when it starts and the last one wins: with `@State` the guests were made later and Headway's replaced Kitbag's,
-    so no button ever arrived. Test with `xcrun simctl push <udid> dev.kosuke.kitbag file.apns` (an `aps` alert with
+    to the terms and the preferences, and sets the delegate (in a `@State` initial value the handler came too late once, when
+    Headway installed its own after Kitbag's, and no button ever arrived). Test with `xcrun simctl push <udid> dev.kosuke.kitbag file.apns` (an `aps` alert with
     `"category": "kitbag.deadline"` and top-level `deadlineID` and `morning`), long-press the banner, and read the app's
     log (`log show --info --predicate 'subsystem == "dev.kosuke.kitbag"'`). An unsigned simulator build has no App Group, so
     the widget copy is not written there.
@@ -222,12 +203,10 @@ adds what is specific to this project.
     the choice for the whole of Kitbag, set in Settings > Language. SwiftUI text follows it through the environment locale
     (`LanguageRoot`); text built in code goes through `L10n.string` and dates through `formattedInLanguage` or a style with
     `.locale(...)`, because `String(localized:)` and `formatted(date:time:)` would follow the phone. The choice is passed to
-    the guests (`GuestRuntimes.applyLanguage` writes it into Headway's and Mantissa's own language settings, so the two
-    never disagree) and to the widgets (through `WidgetSettings`). Never use `String(localized:)` in Kitbag's own sources.
+    the widgets (through `WidgetSettings`). Never use `String(localized:)` in Kitbag's own sources.
   - Licensing and privacy: `LICENSE` (MIT, Copyright (c) 2026 Kosuke Satake) is copied into the app and shown in Settings >
-    About > Licences (`App/Licenses/LicensesView.swift`: Kitbag, the guests, and every library and font the guests carry,
-    each with its text from the bundle, plus the data credits). That screen, `LICENSE`, `THIRD_PARTY.md` and the guests' own
-    lists must change together. `PRIVACY.md` says what stays on the phone and lists every network address in Kitbag's own
+    About > Licences (`App/Licenses/LicensesView.swift`: Kitbag with its text from the bundle, plus the data credits). That screen, `LICENSE`,
+    `THIRD_PARTY.md` and the README must change together. `PRIVACY.md` says what stays on the phone and lists every network address in Kitbag's own
     code; `App/Resources/PrivacyInfo.xcprivacy` declares no tracking and the one required-reason API used (UserDefaults,
     CA92.1). Pre-publication checks (all done 2026-10-18, nothing published): gitleaks clean over the history, only the
     noreply address in commits, no `.label.toml` tracked, no local path in a tracked file, personal data kept in `Local/`.
@@ -240,7 +219,7 @@ adds what is specific to this project.
     device-only keys that a backup leaves out and a restore leaves alone.
   - `App/Backup/`: `BackupManager` writes everything into one `.kitbag` file (timetable, deadlines, notes with their
     attachments, and the `kitbag.*` and `weather.*` settings from UserDefaults; not the weather cache, not the calendar
-    subscriptions or their secret addresses, not the guests' own data) using `BackupArchive` from KitbagCore (a header, a
+    subscriptions or their secret addresses) using `BackupArchive` from KitbagCore (a header, a
     JSON list, then the bytes of each file one after the other, read and written in chunks, names checked so that none can
     leave the folder). A restore unpacks first, saves what is there now as `Backups/Before restore <time>.kitbag` (never
     deleted), then replaces the files and settings and has the stores `reload()`. `.kitbag` is a registered file type, so
@@ -261,20 +240,16 @@ adds what is specific to this project.
     phone); the extension gets its own App ID and provisioning profile.
   - `App/Resources/`: String Catalogs `Shell`, `Today`, `Timetable`, `Calendar`, `Notes` and `Weather` (add strings
     with `tools/add_strings.py <table>`; Kitbag's own strings, always
-    `Text("…", tableName: "…")`; the default table "Localizable" belongs to Headway's catalog, which is copied into the
-    same bundle), `en.lproj`/`ja.lproj/InfoPlist.strings`, `Assets.xcassets` (the app icon, drawn by
+    `Text("…", tableName: "…")`), `en.lproj`/`ja.lproj/InfoPlist.strings`, `Assets.xcassets` (the app icon, drawn by
     `tools/make_icon.swift`).
   - `Local/` (not committed): the author's own files, for example `timetable-2026-fall.json`, the author's real
     timetable. Put it on a device through Timetable > menu > Import a file; into a simulator with the command below.
-  - `tools/`: `sync_guests.sh`, `guests.txt`, `merge_guest_strings.py`, `guest_versions.py`, `make_icons.swift`, `add_strings.py`.
-- Constraints: never edit anything under `Guests/` and never write to a guest's repository. Strings are localized
-  (English base, Japanese); Kitbag's own strings live in the "Shell" table. The guest Headway keeps its own in-app
-  language setting; a Kitbag-wide language choice is not built yet.
+  - `tools/`: `make_icons.swift`, `add_strings.py`, `capture_screens.sh` and `compare_screens.sh` (the same screens from two builds, compared pixel by pixel), `demo_data.py` (invented data for them), `refresh_device.sh` and `install_refresh_agent.sh` (the signature), `make_unsigned_ipa.sh` (the release file).
+- Constraints: strings are localized (English base, Japanese), always through a named table, never `String(localized:)`.
+  A `Guests/` folder may still be on a machine from before 0.7.0: it is ignored by Git and nothing uses it.
 
 ## Commands
 
-- Sync the guests: `tools/sync_guests.sh` (needs the guest's checkout next to this folder and, for Headway, its
-  downloaded data; see Headway's README).
 - Generate and build for the simulator:
   `xcodegen generate`, then
   `xcodebuild -project Kitbag.xcodeproj -scheme Kitbag -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build/DerivedData build CODE_SIGNING_ALLOWED=NO`
@@ -291,13 +266,12 @@ adds what is specific to this project.
 - If a command fails because `xcode-select` points at the Command Line Tools, prefix it with
   `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
 - On an iPhone: copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig`, then build and run from Xcode
-  (Headway's `docs/run-on-iphone.md` explains the free-account steps).
+  (Xcode > Settings > Accounts: sign in with an Apple ID, then choose that team for the app and its widget).
 
 ## Definition of done
 
 - The requested behaviour is complete, including edge and error states.
 - Formatting and linting pass, `swift test` passes and the app builds; logic that is added gets Swift Testing tests.
 - UI is checked in the iOS Simulator at representative sizes, in light and dark mode, with Dynamic Type and VoiceOver.
-- Guests are checked after every sync: the guest opens, shows its map or data, and the house button returns home.
-- The Headway repository is unchanged afterwards (`git status` clean there).
+- A tool is opened on an iPhone and on an iPad simulator, and the house button (iPhone) returns to Today.
 - Documentation matches what was delivered.

@@ -4,13 +4,13 @@ import SwiftUI
 
 /// What is open in Kitbag, kept outside both layouts so that it survives the window changing between them (an iPad turned,
 /// or put into Split View). The compact layout (`HomeView`) shows a tool as a full-screen cover; the regular layout
-/// (`PadShell`) shows it in the detail of a split view and keeps the cover for the apps inside Kitbag.
+/// (`PadShell`) shows it in the detail of a split view.
 @MainActor
 @Observable
 final class Shell {
-  /// The last tool of Kitbag that was opened, shown in the detail of the regular layout; nil means Today.
+  /// The last tool that was opened, shown in the detail of the regular layout; nil means Today.
   var detail: ModuleRoute?
-  /// What is shown full screen: any tool in the compact layout, a guest app in the regular one.
+  /// What is shown full screen: the open tool, in the compact layout only.
   var route: ModuleRoute?
   /// A backup file that was opened in Kitbag (AirDrop, Files); the person is asked before it is restored.
   var backupToRestore: URL?
@@ -19,15 +19,10 @@ final class Shell {
   /// Whether the window is wide enough for the regular layout (set from the size class by `KitbagRoot`).
   private(set) var isRegular = false
 
-  /// Opens a tool. A tool of Kitbag becomes the detail (and, in a compact window, also covers the screen); a guest always
-  /// covers the screen.
+  /// Opens a tool. It becomes the detail and, in a compact window, also covers the screen.
   func open(_ route: ModuleRoute) {
-    if route.module.isKitbagTool {
-      detail = route
-      if !isRegular { self.route = route }
-    } else {
-      self.route = route
-    }
+    detail = route
+    if !isRegular { self.route = route }
   }
 
   func showToday() { detail = nil }
@@ -39,7 +34,7 @@ final class Shell {
     guard regular != isRegular else { return }
     isRegular = regular
     if regular {
-      if let route, route.module.isKitbagTool { self.route = nil }
+      route = nil
     } else if route == nil, let detail {
       // The cover is shown a moment after the compact layout has taken the window: presenting it in the same update that
       // swaps the layouts is dropped by the system.

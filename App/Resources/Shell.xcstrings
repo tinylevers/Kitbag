@@ -2,7 +2,7 @@
   "sourceLanguage": "en",
   "strings": {
     "Calendar": {
-      "comment": "Name of the calendar tool on the home screen.",
+      "comment": "Name of the calendar tool in the list of tools.",
       "localizations": {
         "ja": {
           "stringUnit": {
@@ -13,7 +13,7 @@
       }
     },
     "GPA": {
-      "comment": "Name of the GPA tool on the home screen.",
+      "comment": "Name of the GPA tool in the list of tools.",
       "localizations": {
         "ja": {
           "stringUnit": {
@@ -23,41 +23,8 @@
         }
       }
     },
-    "Headway": {
-      "comment": "Name of the bus app on the home screen. A proper noun, the same in every language.",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Headway"
-          }
-        }
-      }
-    },
-    "Home": {
-      "comment": "Accessibility label of the house button that closes a tool and returns to the home screen.",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ホーム"
-          }
-        }
-      }
-    },
-    "Mantissa": {
-      "comment": "Name of the calculator app on the home screen. A proper noun, the same in every language.",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantissa"
-          }
-        }
-      }
-    },
     "Notes": {
-      "comment": "Name of the notes tool on the home screen.",
+      "comment": "Name of the notes tool in the list of tools.",
       "localizations": {
         "ja": {
           "stringUnit": {
@@ -67,19 +34,8 @@
         }
       }
     },
-    "Opens full screen": {
-      "comment": "Accessibility label of the glyph on a sidebar row that covers the whole window (an app inside Kitbag).",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全画面で開きます"
-          }
-        }
-      }
-    },
     "Settings": {
-      "comment": "Name of the settings tool on the home screen.",
+      "comment": "Name of the settings tool in the list of tools.",
       "localizations": {
         "ja": {
           "stringUnit": {
@@ -90,7 +46,7 @@
       }
     },
     "Timetable": {
-      "comment": "Name of the timetable tool on the home screen.",
+      "comment": "Name of the timetable tool in the list of tools.",
       "localizations": {
         "ja": {
           "stringUnit": {
@@ -101,12 +57,23 @@
       }
     },
     "Weather": {
-      "comment": "Name of the weather tool on the home screen.",
+      "comment": "Name of the weather tool in the list of tools.",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "天気"
+          }
+        }
+      }
+    },
+    "Today": {
+      "comment": "Accessibility label of the house button that closes a tool and returns to Today.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
           }
         }
       }

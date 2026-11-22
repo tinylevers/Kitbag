@@ -17,60 +17,7 @@ packages:
   # Kitbag's own logic (timetable model and queries), tested on the Mac with `swift test`.
   Kitbag:
     path: .
-  # The guest apps are read from the pinned snapshots that tools/sync_guests.sh makes. See docs/guests.md.
-  Headway:
-    path: Guests/Headway
-  Mantissa:
-    path: Guests/Mantissa
-  # The same version and source as Headway's own project.yml (keep them equal when Headway changes it).
-  MapLibre:
-    url: https://github.com/maplibre/maplibre-gl-native-distribution
-    from: 6.31.0
 targets:
-  # Headway's Swift sources, compiled unchanged into their own module. Its resources stay out of this target: Headway
-  # looks them up in the main bundle, so the app carries them (see the Kitbag target).
-  HeadwayGuest:
-    type: framework
-    platform: iOS
-    sources:
-      - path: Guests/Headway/App
-        excludes:
-          - HeadwayApp.swift
-          - Info.plist
-          - Resources/**
-    dependencies:
-      - package: Headway
-        product: HeadwayCore
-      - package: MapLibre
-        product: MapLibre
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.kosuke.kitbag.headwayguest
-        PRODUCT_MODULE_NAME: HeadwayGuest
-        GENERATE_INFOPLIST_FILE: YES
-        # Lets App/Guests/HeadwayGuest.swift `@testable import` the guest's internal types, in Release too.
-        ENABLE_TESTABILITY: YES
-        DEFINES_MODULE: YES
-  # Mantissa's Swift sources, the same way (its engine is the MantissaCore package).
-  MantissaGuest:
-    type: framework
-    platform: iOS
-    sources:
-      - path: Guests/Mantissa/App
-        excludes:
-          - MantissaApp.swift
-          - Info.plist
-          - Resources/**
-    dependencies:
-      - package: Mantissa
-        product: MantissaCore
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.kosuke.kitbag.mantissaguest
-        PRODUCT_MODULE_NAME: MantissaGuest
-        GENERATE_INFOPLIST_FILE: YES
-        ENABLE_TESTABILITY: YES
-        DEFINES_MODULE: YES
   # The widgets (home screen and lock screen). They read a copy of the data that the app keeps in the App Group folder
   # (App/Support/WidgetBridge.swift), so they share no code with the app except the few files listed here.
   KitbagWidgets:
@@ -117,44 +64,13 @@ targets:
     sources:
       - path: App
       - path: Shared
-      # Headway's resources. Not its Assets.xcassets (only an app icon, which would clash with Kitbag's), not its
-      # InfoPlist.strings (they would rename Kitbag to Headway; App/Resources/*.lproj carries the equivalents) and not its
-      # Localizable.xcstrings: every guest's strings are merged into Guests/Merged (tools/merge_guest_strings.py).
-      - path: Guests/Headway/App/Resources
-        excludes:
-          - glyphs
-          - Assets.xcassets
-          - en.lproj
-          - ja.lproj
-          - Localizable.xcstrings
-      - path: Guests/Merged
-      - path: Guests/Headway/App/Resources/glyphs
-        type: folder
-        buildPhase: resources
-      - path: Guests/Headway/data/maps/madison.pmtiles
-        buildPhase: resources
-      - path: Guests/Headway/data/punctuality/punctuality.json
-        buildPhase: resources
-      - path: Guests/Headway/data/seed/mmt_gtfs.zip
-        buildPhase: resources
-      # The guests' icons, shown as tiles on the home screen.
-      - path: Guests/GuestIcons
-        type: folder
-        buildPhase: resources
-      # The version of each guest, for its own settings screen (written by tools/sync_guests.sh).
-      - path: Guests/GuestVersions.json
-        buildPhase: resources
-      # The licence of Kitbag and the guests (all MIT, the same text), shown in Settings > Licences.
+      # The licence of Kitbag, shown in Settings > About > Licences.
       - path: LICENSE
         buildPhase: resources
     dependencies:
       - package: Kitbag
         product: KitbagCore
-      - target: HeadwayGuest
-      - target: MantissaGuest
       - target: KitbagWidgets
-      - package: MapLibre
-        product: MapLibre
     info:
       path: App/Info.plist
       properties:
@@ -196,12 +112,8 @@ targets:
         CFBundleLocalizations:
           - en
           - ja
-        # What the guests ask of the host (docs/guests.md): Headway shows the rider's position and watches routes.
-        NSLocationWhenInUseUsageDescription: Kitbag uses your location to show nearby bus stops and the weather where you are.
-        UIBackgroundModes:
-          - fetch
-        BGTaskSchedulerPermittedIdentifiers:
-          - dev.kosuke.headway.watch
+        # The weather is shown for a place that the person can set to where they are; it is the only thing location is used for.
+        NSLocationWhenInUseUsageDescription: Kitbag uses your location to show the weather where you are.
     entitlements:
       path: App/Kitbag.entitlements
       properties:

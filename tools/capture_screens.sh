@@ -48,7 +48,6 @@ notes-editor|-kitbagOpen notes -kitbagOpenNote YES
 weather|-kitbagOpen weather
 gpa|-kitbagOpen gpa
 settings|-kitbagOpen settings
-mantissa|-kitbagOpen mantissa
 today-bento-dark|-kitbag.style bento -kitbag.appearance dark
 timetable-dark|-kitbagOpen timetable -kitbag.appearance dark
 "

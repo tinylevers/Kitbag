@@ -3,10 +3,9 @@ import SwiftUI
 
 /// Settings > Data usage: how much Kitbag downloads and how to make it download less. Kitbag fetches the weather forecast
 /// (the place search with it) and the calendars you subscribe to; this screen shows what that cost this month on Wi-Fi and on
-/// mobile data, and chooses how often each is brought up to date on each. Headway counts and chooses for itself.
+/// mobile data, and chooses how often each is brought up to date on each.
 struct DataUseView: View {
   @Environment(DataUseStore.self) private var store
-  @Environment(GuestRuntimes.self) private var guests
   @Environment(\.palette) private var palette
   @State private var confirmingReset = false
 
@@ -34,7 +33,6 @@ struct DataUseView: View {
         onWiFi: $store.settings.calendarsOnWiFi, onMobile: $store.settings.calendarsOnMobile)
       usageSection
       resetSection
-      headwaySection
     }
     .scrollContentBackground(.hidden)
     .themedScreen()
@@ -223,32 +221,6 @@ struct DataUseView: View {
         .monospacedDigit()
     }
     .accessibilityElement(children: .combine)
-  }
-
-  // MARK: Headway
-
-  private var headwaySection: some View {
-    let headway = guests.headway.dataUsed()
-    return Section {
-      LabeledContent {
-        Text(Self.size(headway.wifi + headway.mobile)).monospacedDigit()
-      } label: {
-        Text("Headway", tableName: "DataUse")
-      }
-      Text(
-        "Wi-Fi \(Self.size(headway.wifi)) · mobile \(Self.size(headway.mobile)) since \(headway.since.formattedInLanguage(date: .abbreviated, time: .omitted))",
-        tableName: "DataUse"
-      )
-      .font(.caption)
-      .foregroundStyle(.secondary)
-    } header: {
-      Text("Apps inside Kitbag", tableName: "DataUse")
-    } footer: {
-      Text(
-        "Headway keeps its own meter and its own choices: open Headway, then Settings > Live buses > Mobile data. Mantissa uses no network.",
-        tableName: "DataUse")
-    }
-    .listRowBackground(palette.card)
   }
 
   // MARK: Formatting

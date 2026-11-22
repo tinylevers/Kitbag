@@ -196,7 +196,6 @@ private struct RestoreBackupModifier: ViewModifier {
   @Environment(NotificationPreferencesStore.self) private var notifications
   @Environment(DataUseStore.self) private var dataUse
   @Environment(GradeScaleStore.self) private var gradeScales
-  @Environment(GuestRuntimes.self) private var guests
 
   @State private var summary: BackupSummary?
   @State private var accessing: URL?
@@ -294,7 +293,6 @@ private struct RestoreBackupModifier: ViewModifier {
       dataUse.reload()
       gradeScales.reload()
       LanguageStore.shared.reload()
-      guests.applyLanguage(LanguageStore.shared.choice)
       WidgetBridge.sync(theme: themes.themeID)
       outcome = .restored
     } catch {

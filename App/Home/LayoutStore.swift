@@ -71,7 +71,7 @@ final class LayoutStore {
     tools.ordered(known: toolIDs).compactMap(ModuleID.init(rawValue:))
   }
 
-  /// The tools on the home screen. Settings is always there, so that it can always be reached.
+  /// The tools in the list of tools. Settings is always there, so that it can always be reached.
   var visibleTools: [ModuleID] {
     var visible = tools.visible(known: toolIDs).compactMap(ModuleID.init(rawValue:))
     if !visible.contains(.settings) { visible.append(.settings) }

@@ -1,8 +1,8 @@
 # Privacy
 
 Kitbag has no account, no analytics, no advertising and no server of its own. Nothing about you or your phone is sent to
-the author. This was checked against the source on 2026-10-19 (every network address in Kitbag's own code is listed
-below). The apps that run inside Kitbag, Headway and Mantissa, are covered at the end.
+the author. This was checked against the source on 2026-11-22 (every network address in Kitbag's own code is listed
+below).
 
 ## What stays on your phone
 
@@ -43,12 +43,6 @@ Kitbag sends the weather and calendar requests through a session that keeps noth
 - **Notifications** (optional, asked for the first time a reminder is scheduled): reminders and the signature warning.
 - **Photos:** none. Photos are chosen with the system picker, which gives Kitbag only the pictures you pick.
 - **Files:** Kitbag reads only the files you pick (to import a timetable, a calendar file, a backup, or to attach).
-
-## Apps inside Kitbag
-
-Headway and Mantissa run inside Kitbag unchanged. Headway's own `PRIVACY.md` applies to it: it talks to the City of Madison's
-public transit feeds and to Apple Maps for place search, and asks for location and notifications. Mantissa has no
-network access and no permissions. Both keep their data in the same app storage as Kitbag's, on the phone.
 
 ## Contact
 

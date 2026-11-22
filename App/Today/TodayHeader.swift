@@ -1,7 +1,7 @@
 import KitbagCore
 import SwiftUI
 
-/// Today's date, the face of the home screen. It stays at the top while everything else scrolls under it (`HomeView`), and
+/// Today's date, the face of Today. It stays at the top while everything else scrolls under it (`HomeView`), and
 /// opens the calendar on today. How it is drawn depends on the style.
 struct TodayHeader: View {
   @Environment(\.palette) private var palette

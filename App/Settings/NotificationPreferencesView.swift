@@ -310,7 +310,6 @@ private struct PendingRemindersView: View {
   @Environment(\.palette) private var palette
   @Environment(\.scenePhase) private var scenePhase
   @State private var mine: [PendingReminder] = []
-  @State private var others = 0
   @State private var loaded = false
   @State private var status: UNAuthorizationStatus = .authorized
 
@@ -323,13 +322,6 @@ private struct PendingRemindersView: View {
           Text("\(mine.count) of 64", tableName: "Settings")
         } label: {
           Text("Kitbag's reminders", tableName: "Settings")
-        }
-        if others > 0 {
-          LabeledContent {
-            Text(others, format: .number)
-          } label: {
-            Text("From Headway", tableName: "Settings")
-          }
         }
         if status == .denied {
           Text(
@@ -378,7 +370,7 @@ private struct PendingRemindersView: View {
   }
 
   private func load() async {
-    (mine, others) = await scheduler.pendingSummary()
+    mine = await scheduler.pendingSummary()
     status = await scheduler.status()
     loaded = true
   }

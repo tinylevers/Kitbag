@@ -1,9 +1,7 @@
 import KitbagCore
 import SwiftUI
 
-/// The layout of a window that is wide: a sidebar with Today and the tools, and the tool you chose beside it. The apps inside
-/// Kitbag (Headway, Mantissa) are not shown in the detail; choosing one covers the whole window, as on the iPhone, because
-/// each has a layout of its own that needs all of it.
+/// The layout of a window that is wide: a sidebar with Today and the tools, and the tool you chose beside it.
 struct PadShell: View {
   @Environment(Shell.self) private var shell
   @State private var visibility: NavigationSplitViewVisibility = .automatic
@@ -26,8 +24,7 @@ private struct PadSidebar: View {
   @Environment(LayoutStore.self) private var layout
   @Environment(\.palette) private var palette
 
-  /// The row that is selected is the tool in the detail. Choosing a guest does not select it (it covers the window), so
-  /// the highlight stays where the detail is.
+  /// The row that is selected is the tool in the detail.
   private var selection: Binding<SidebarItem?> {
     Binding(
       get: { shell.detail.map { .tool($0.module) } ?? .today },
@@ -62,13 +59,6 @@ private struct PadSidebar: View {
         HStack(spacing: 12) {
           ToolIconView(module: module, size: 28)
           Text(module.title)
-          if !module.isKitbagTool {
-            Spacer(minLength: 0)
-            Image(systemName: "arrow.up.left.and.arrow.down.right")
-              .font(.caption)
-              .foregroundStyle(.secondary)
-              .accessibilityLabel(Text("Opens full screen", tableName: "Shell"))
-          }
         }
         .tag(SidebarItem.tool(module))
         .listRowBackground(rowBackground(for: .tool(module)))
@@ -91,13 +81,12 @@ private struct PadSidebar: View {
 /// The tool that is chosen, or Today.
 private struct PadDetail: View {
   @Environment(Shell.self) private var shell
-  @Environment(GuestRuntimes.self) private var guests
 
   var body: some View {
     Group {
       if let route = shell.detail {
         // A route that carries a day or a note is a different screen, so the tool starts again for it.
-        route.module.content(guests: guests, route: route).id(route.id)
+        route.module.content(route: route).id(route.id)
       } else {
         PadToday()
       }
@@ -106,7 +95,7 @@ private struct PadDetail: View {
   }
 }
 
-/// Today in the detail: the same parts as on the iPhone's home screen, with the date pinned above them.
+/// Today in the detail: the same parts as on the iPhone's Today, with the date pinned above them.
 private struct PadToday: View {
   @Environment(Shell.self) private var shell
   /// Today is not stretched across a very wide window; its columns stay a comfortable size and the rest is margin.

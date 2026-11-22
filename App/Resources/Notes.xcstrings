@@ -376,12 +376,12 @@
         }
       }
     },
-    "Write down what you want to keep. Pin a note to show it on the home screen.": {
+    "Write down what you want to keep. Pin a note to show it on Today.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "残したいことを書き留めましょう．ピン留めすると，ホーム画面に表示されます．"
+            "value": "残したいことを書き留めましょう．ピン留めすると，Today に表示されます．"
           }
         }
       }

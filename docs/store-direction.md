@@ -1,8 +1,8 @@
 # Kitbag toward the App Store: design (2026-11-21)
 
-Status: a proposal for the author's go. Nothing in it is built. The direction (three changes and four limits) comes from the
-Mac app master thread, which reported on 2026-11-21 that the author approved it; this note turns it into steps that can be
-decided one at a time. Facts about this repository were read from the source on 2026-11-21 and carry a file name. Facts
+Status: **approved on 2026-11-21 (the five decisions below, all as recommended).** Steps 0, 1, 2a and 4 are being built; 2b and 3
+wait for the paid membership. Each step's result is under `Results` at the end. The direction (three changes and four
+limits) comes from the Mac app master thread; this note turns it into steps that can be decided one at a time. Facts about this repository were read from the source on 2026-11-21 and carry a file name. Facts
 about Apple's services that were not read from Apple's own pages are marked **unverified** and have a check attached.
 
 ## The direction
@@ -219,6 +219,28 @@ conflict edges; (f) two-device test on an iPhone and an iPad, then a TestFlight 
 | Licence | The workspace now says GPL-3.0 per repository; `LICENSE`, `Info.plist` and README still say MIT. Handled with the licence change the author announced for the apps, not here. |
 | Repository | Fourteen local commits (iPad work, renewal script) are not pushed; pushing and the release gate go through the GitHub management thread. |
 
+## Added to step 4 by the Mac app master thread (2026-11-21, after it read guidelines 2, 4 and 5 again)
+
+1. **2.5.8 (no alternative home screen).** In the app, the README, the review notes and the store text Kitbag's own screens are
+   "Today" and "the tools", never "home screen" or "launcher". Kitbag is not a place for other apps or for links the
+   person adds. The "More from the author" rows stay a notice, nothing more.
+2. **5.1.1(i) and 1.5.** A privacy-policy link and a support link in Settings > About, as constants in one place
+   (`AppLinks`); the addresses are known once the author has decided where the support page lives. A row appears only when its
+   address is set.
+3. **Licence wording.** `LICENSE`, the README, `Info.plist` (`NSHumanReadableCopyright` in `project.yml`) and the Licences screen
+   say MIT; the switch to GPL-3.0 is made with the GitHub management thread so the wording is the same everywhere. (Done so
+   far: nothing says "Kitbag and the apps inside it" any more.)
+4. **2.5.19.** The test launch arguments (`-kitbagFakeExpiry` and the rest) are inside `#if DEBUG`; the check is that a Release
+   binary has none of them.
+5. **Privacy manifest for the widget extension** (it shares the App Group, so any required-reason API it uses needs a
+   declaration there: App Group UserDefaults 1C8F.1, file dates inside the container C617.1, user-chosen files 3B52.1). The
+   archive's Privacy Report is the reference.
+6. **Accessibility labels in App Store Connect** (VoiceOver, Voice Control, Larger Text, Dark Interface, Differentiate Without
+   Color Alone, Sufficient Contrast, Reduced Motion): "supported" may be claimed only if every main task can be done with
+   the feature. A list of what was checked, per feature, is kept in `docs/accessibility.md`.
+7. **Screenshots (2.3.9)** use invented data only (`tools/demo_data.py`); the author's own timetable and grades are never in
+   one.
+
 ## Order, versions and gates
 
 | # | Work | Needs the membership | Version (local until released) |
@@ -234,7 +256,7 @@ conflict edges; (f) two-device test on an iPhone and an iPad, then a TestFlight 
 Each step ends in a runnable, checkable app; none leaves the app half-converted. Steps 1 and 2 shrink the app and remove
 risk, so they go first and can be released as free-signed builds while the membership is pending.
 
-## Decisions for the author
+## Decisions for the author (decided 2026-11-21: all five as recommended)
 
 1. **Drop "follow my location"** (recommended: yes). It removes the last permission and the weather becomes the campus.
 2. **Sync is asked once, not switched on** (recommended), and starts per device from Settings.
@@ -261,3 +283,39 @@ CloudKit production-schema rules and the need for query indexes (CloudKit Dashbo
 
 Each check is run when its step is reached, and its result is written here, under a heading `Results` with the date,
 what was run and what came of it, so that this list becomes a record.
+
+## Results
+
+Dated records of the checks. Each says what was run and what came of it; "not run" stays "not run".
+
+### 2026-11-21, step 0 (iPad), tag `v0.6.0` (`a8a4dd7`)
+
+- `swift test`: 248 tests passed. `swift-format lint --strict`: clean after the formatter's pass over four files
+  (`DetailWidth`, `KitbagRoot`, `TodayParts`, `ReminderScheduler`).
+- Debug build for the iPad Pro 13-inch and the iPad mini simulators (dedicated ones, not shared). Screens captured with
+  `tools/capture_screens.sh`: the five Today styles, Timetable, Calendar, Notes (list and editor), Weather, GPA and Settings in
+  light on both; the 13-inch in dark for eight of them; the mini also in dark for Today and Timetable. All laid out as designed
+  (looked at: the 13-inch light set, the 13-inch dark set, the mini light set).
+- The iPad has the app (renewed by the hourly agent at 15:48 the same day, 0.5.2 plus the iPad work). **Not checked:** a launch
+  of 0.6.0 on the real iPad (it and the iPhone were away from the Mac when asked), Split View on a real device, a hardware
+  keyboard, landscape and large text on the mini.
+
+### 2026-11-22, step 1 (guests out), version 0.7.0
+
+What changed: `Guests/`, the two guest framework targets and the MapLibre package are out of `project.yml`; `App/Guests/*`,
+`GuestShims.swift`, `GuestNotifications.swift`, `GuestVersionRule.swift` and their tests, `docs/guests.md` and the five guest
+tools are deleted; `ModuleID` has the six tools only; `Info.plist` lost `UIBackgroundModes: fetch` and the Headway task
+identifier; the location purpose string now names the weather only; the notification budget is the whole 64; Settings > About
+has no guest versions, and gains the privacy-policy, support and "More from the author" rows (each shown only when its address
+or store number is set; none is today). Added: `LegacyGuestData` (KitbagCore) and `LegacyGuestCleanup` (app), run once.
+
+- Checked: `swift test` passes; `swift-format lint --strict` clean; debug build for the simulators with no warnings of
+  Kitbag's own; the iPhone and iPad simulators show Today (three styles), Timetable, Notes, Settings in English and Japanese
+  with six tools, no guest tile, no "Opens full screen" arrow, and About with Version and Licences only.
+- Checked: the cleanup, on a simulator that really held Headway's leftovers (a 7.3 MB `mmt_gtfs.zip`, `angleUnit`,
+  `dataUsage.v1`): after one launch the file and the keys are gone and `kitbag.legacyGuestCleanup.v1` is set. The identifier and
+  key lists are unit-tested to contain nothing Kitbag owns.
+- **Not checked:** the removal of pending and delivered notifications that start with `headway.` (no such notification existed
+  to remove; only the prefix test is run); a Release build and the Release binary (step 4); the widgets in the simulator;
+  the real devices. Mantissa's `history.json` is left in Application Support on purpose (the person's own history; Kitbag
+  never reads it). The ignored `Guests/` folder (34 MB) is still on this machine; deleting it is the author's to do.

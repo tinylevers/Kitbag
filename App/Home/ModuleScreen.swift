@@ -1,45 +1,18 @@
 import SwiftUI
 
-/// Where a tool's house button sits.
-enum HomeButtonPlacement {
-  /// Floating at the top right, over the tool's own screen.
-  case corner
-  /// In a slim bar above the tool, for a tool that uses the top right for itself.
-  case topBar
-}
-
-/// A tool shown full screen, with the house button that returns to the home screen.
+/// A tool shown full screen, with the house button that returns to Today. The button floats at the top right,
+/// over the tool's own screen, so a tool keeps that corner free and puts its own buttons on the leading side.
 struct ModuleScreen<Content: View>: View {
-  let placement: HomeButtonPlacement
-  /// The name of the tool, written at the left of the slim bar (in a wide window, where the guest's own bar is not the only one).
-  var title: LocalizedStringResource?
   let close: () -> Void
   @ViewBuilder var content: Content
 
   var body: some View {
-    switch placement {
-    case .corner:
-      content
-        .overlay(alignment: .topTrailing) {
-          HomeButton(action: close)
-            .padding(.trailing, 14)
-            .padding(.top, 1)
-        }
-    case .topBar:
-      content
-        .safeAreaInset(edge: .top, spacing: 0) {
-          HStack {
-            if let title {
-              Text(title).font(.headline).foregroundStyle(.secondary)
-            }
-            Spacer()
-            HomeButton(action: close)
-          }
-          .padding(.horizontal, 14)
-          .padding(.vertical, 2)
-          .background(Color(uiColor: .systemBackground))
-        }
-    }
+    content
+      .overlay(alignment: .topTrailing) {
+        HomeButton(action: close)
+          .padding(.trailing, 14)
+          .padding(.top, 1)
+      }
   }
 }
 
@@ -58,6 +31,6 @@ struct HomeButton: View {
         .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
         .contentShape(Circle())
     }
-    .accessibilityLabel(Text("Home", tableName: "Shell"))
+    .accessibilityLabel(Text("Today", tableName: "Shell"))
   }
 }

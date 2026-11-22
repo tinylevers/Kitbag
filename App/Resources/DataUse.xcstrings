@@ -67,16 +67,6 @@
         }
       }
     },
-    "Apps inside Kitbag": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kitbag の中のアプリ"
-          }
-        }
-      }
-    },
     "Automatic": {
       "localizations": {
         "ja": {
@@ -194,26 +184,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "1時間ごと"
-          }
-        }
-      }
-    },
-    "Headway": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Headway"
-          }
-        }
-      }
-    },
-    "Headway keeps its own meter and its own choices: open Headway, then Settings > Live buses > Mobile data. Mantissa uses no network.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Headway は独自のメーターと設定を持っています．Headway を開き，設定 > Live buses > モバイルデータ で確認・変更できます．Mantissa は通信しません．"
           }
         }
       }
@@ -508,16 +478,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi-Fi %@ ・ モバイル %@"
-          }
-        }
-      }
-    },
-    "Wi-Fi %@ · mobile %@ since %@": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wi-Fi %@ ・ モバイル %@（%@ から）"
           }
         }
       }

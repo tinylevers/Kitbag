@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The home screen of a narrow window: the date pinned at the top, then today below it and the tools as app icons (or tiles,
-/// or a list, by the style). Tapping a tool opens it inside Kitbag. Only the part under the date scrolls: it slides beneath the
+/// Today and the tools in a narrow window: the date pinned at the top, then today below it and the tools as icons (or tiles,
+/// or a list, by the style). Tapping a tool opens it. Only the part under the date scrolls: it slides beneath the
 /// date, which keeps its place. A wide window shows `PadShell` instead; what is open is kept in `Shell` (`KitbagRoot` covers
 /// the screen with a tool).
 struct HomeView: View {

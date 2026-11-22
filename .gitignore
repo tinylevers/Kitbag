@@ -12,7 +12,7 @@ xcuserdata/
 *.xcodeproj
 build/
 
-# Snapshots of the guest apps, made by tools/sync_guests.sh (never edited, always reproducible)
+# Snapshots of the guest apps that Kitbag carried before 0.7.0 (the folder may still be on a machine; nothing uses it)
 /Guests/
 
 # Machine-specific build settings

@@ -4,7 +4,7 @@
 
 <h1 align="center">Kitbag</h1>
 
-<p align="center"><b>One iPhone app that holds a student's everyday tools behind a Today screen, and runs other apps inside itself.</b></p>
+<p align="center"><b>A student's everyday tools in one iPhone and iPad app: timetable, deadlines, notes, GPA and weather, brought together on a Today screen.</b></p>
 
 <p align="center">
   <a href="https://github.com/kosuke-apps/Kitbag/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
@@ -27,8 +27,8 @@
 - Follow your GPA term by term, with grading systems you can change and what-if calculators.
 - Keep track of deadlines with reminders you choose for each one, and Done and Snooze buttons right on the notification.
 - Write notes in Markdown with photos and files, and read the weather on one screen.
-- Open two more apps inside it, full screen, in a single install slot: Headway (a live bus map of Madison) and Mantissa
-  (an offline exact calculator).
+- Use it on an iPhone or an iPad: on a wide window the tools sit beside a sidebar, and Today, the timetable, the calendar and
+  the notes use the width.
 
 ## Install
 
@@ -44,14 +44,13 @@ Apple ID and the way the author installs it are under [Install in detail](#insta
 
 No account, no analytics, no advertising and no server of its own: nothing about you or your phone is sent to the author.
 Your timetable, deadlines, notes and grades stay on the phone. The weather, the place search and the calendars you
-subscribe to by address use the network. [`PRIVACY.md`](PRIVACY.md) lists every address, and covers Headway and Mantissa.
+subscribe to by address use the network. [`PRIVACY.md`](PRIVACY.md) lists every address.
 
 ## About
 
 With a free Apple ID, an app you sideload is widely reported to stop launching after 7 days, and a device to hold only
 three such apps at a time (that comes from the sideloading tools' pages and community reports, not from Apple's
-documentation). Kitbag takes one of those slots: tap an app icon on its home screen and the app opens full screen inside
-Kitbag; tap the house button at the top right to come back.
+documentation). Kitbag keeps the tools of a student's day in one app, so it takes one of those slots, not several.
 
 Kitbag began as the author's own everyday tool as a student, and is meant for any student, at any school.
 
@@ -59,8 +58,9 @@ This app was built with the help of Claude (Anthropic) through Claude Code; desi
 
 ## Features
 
-- A home screen with today's date, the class that is on or comes next, and the day's classes, above a grid of app icons;
-  each tool opens inside Kitbag.
+- Today: the date, the class that is on or comes next, the day's classes, what is due soon and pinned notes, with the
+  tools below. On a phone a tool opens full screen (the house button at the top right goes back to Today); on an iPad or
+  any wide window the tools are in a sidebar and open beside it.
 - Timetable: terms (semesters) with their dates, the week as an A4 page in the look of a printed school timetable (pastel
   blocks as tall as the class), a PDF export of that page, course cards with credits, course details with grade, deadlines
   and notes, and import and export as a readable JSON file.
@@ -87,15 +87,10 @@ This app was built with the help of Claude (Anthropic) through Claude Code; desi
   a backup folder you pick (in iCloud Drive, for example) takes a dated backup once a day, for another iPhone or iPad to
   restore.
 - Widgets: the class on now or next, the day's list and the whole week as a timetable, and what is due next (tap a circle
-  to mark one done), on the home screen and the lock screen.
-- Settings: a language (system, English, 日本語) for Kitbag, its tools and the apps inside it, five colour themes and five styles (Classic, Glass, Bento, Editorial, Compact: the shapes and layout of Today and of every
+  to mark one done), as widgets on the iOS Home Screen and Lock Screen.
+- Settings: a language (system, English, 日本語), five colour themes and five styles (Classic, Glass, Bento, Editorial, Compact: the shapes and layout of Today and of every
   card, apart from the colours), light or dark, five app icons, and which tools and which parts of Today are shown and in what
   order.
-- Headway (live Madison bus map) and Mantissa (offline exact calculator) run inside it as guests, from their own
-  repositories, unchanged.
-  The punctuality percentages in Headway are statistics of the City's live feeds that Headway recorded itself, so they are
-  rough until many days are recorded; the notes of each Release say how many days and which dates the bundled file covers.
-
 
 ## Install in detail
 
@@ -114,20 +109,10 @@ has not tried this route; the file is checked only as far as its contents (unsig
 data).
 
 **Build it yourself (how the author installs it).** You need a Mac with Xcode 27 and
-[XcodeGen](https://github.com/yonaskolb/XcodeGen), and, for Headway's data, [pmtiles](https://github.com/protomaps/go-pmtiles)
-and Node (`brew install xcodegen pmtiles node`).
+[XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). Kitbag has no other dependency.
 
-1. `tools/fetch_guests.sh` checks out [Headway](https://github.com/kosuke-apps/Headway) and
-   [Mantissa](https://github.com/kosuke-apps/Mantissa) next to this folder, at the release tags that `tools/guests.txt`
-   pins. A checkout that already exists is left alone.
-2. Build Headway's data once, with Headway's own tools (see its README):
-   `cd ../Headway && tools/fetch_basemap.sh && tools/fetch_timetable.sh && tools/build_punctuality.sh`. It is the map of
-   Madison (OpenStreetMap data, a Protomaps build) and the City of Madison's transit timetable. Neither repository contains
-   that data: the City's terms apply to its feeds and to anything derived from them, so you fetch it yourself (Headway's
-   `docs/data-sources.md` summarises the terms).
-3. `tools/sync_guests.sh`
-4. `xcodegen generate`
-5. Open `Kitbag.xcodeproj`, or:
+1. `xcodegen generate`
+2. Open `Kitbag.xcodeproj`, or:
    `xcodebuild -project Kitbag.xcodeproj -scheme Kitbag -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build/DerivedData build CODE_SIGNING_ALLOWED=NO`
 
 To run on an iPhone with a free Apple ID, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and put your team
@@ -136,7 +121,7 @@ in it. `tools/make_unsigned_ipa.sh` builds the release file (`build/release/Kitb
 ## Keeping it installed (free Apple ID)
 
 A build signed with a free Apple ID stops opening after seven days, and the signature only gets a new seven days when
-Xcode asks Apple for a new provisioning profile. Kitbag shows what is left at the bottom of the home screen (and in
+Xcode asks Apple for a new provisioning profile. Kitbag shows what is left at the bottom of Today (and in
 Settings) and warns with a notification two days before, the evening before and on the day.
 
 `tools/refresh_device.sh` renews it from the Mac without opening Xcode (an iPhone or an iPad: it uses the only one that is paired; with several it does nothing but say which they are, and you name the one to renew with `--device <name or id>` or `KITBAG_DEVICE`, or take them all with `--all`; each device has its own signature and its own date): it moves this app's provisioning profile aside so
@@ -155,8 +140,9 @@ closes it; the app's data stays.
 
 ## Architecture
 
-Guests are pinned release tags of other repositories, built as separate modules inside Kitbag without changing them.
-`docs/guests.md` explains how, what a guest needs from the host, and how to upgrade one.
+A SwiftUI app (iOS 17 and later, iPhone and iPad) and a widget extension, over `KitbagCore`, a Swift package with the
+logic (timetable, GPA, deadlines, calendar files, notes, weather decoding, backups), which is tested on the Mac without
+a simulator. `AGENTS.md` has the file-by-file map. `docs/ipad-design.md` explains the wide layouts.
 
 ## Quality checks
 
@@ -164,7 +150,7 @@ Guests are pinned release tags of other repositories, built as separate modules 
 - Format: `xcrun swift-format format -i -r App Sources Tests Package.swift`
 - Lint: `xcrun swift-format lint --strict -r App Sources Tests Package.swift`
 - Build: the `xcodebuild` command above
-- Visual: run in the iOS Simulator, open each guest, tap the house button
+- Visual: run in the iOS Simulator (an iPhone and an iPad), open each tool, in light and dark
 
 ## Licence
 

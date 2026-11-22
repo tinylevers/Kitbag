@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// An app icon with its name below, like on the iPhone's home screen.
+/// A tool's icon with its name below.
 struct ModuleTile: View {
   let module: ModuleID
   var iconSize: CGFloat = 64
@@ -70,22 +70,17 @@ struct ModuleRow: View {
   }
 }
 
-/// A tool's icon at a size: an image taken from a guest app, or a symbol on a coloured square.
+/// A tool's icon at a size: its symbol on a coloured square.
 struct ToolIconView: View {
   let module: ModuleID
   let size: CGFloat
 
   var body: some View {
-    switch module.icon {
-    case .guest(let name):
-      AppIconImage(image: GuestIcon.load(name), size: size)
-    case .symbol(let name, let color):
-      SymbolIcon(name: name, color: color, size: size)
-    }
+    SymbolIcon(name: module.icon.symbol, color: module.icon.color, size: size)
   }
 }
 
-/// The tools on the home screen, laid out the way the style says.
+/// The list of tools, laid out the way the style says.
 struct ToolsView: View {
   @Environment(LayoutStore.self) private var layout
   @Environment(\.kitbagStyle) private var style
@@ -120,7 +115,7 @@ private func iconShape(_ size: CGFloat) -> RoundedRectangle {
   RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous)
 }
 
-/// A guest app's icon image.
+/// A picture of an app icon at a size, with the rounded corners iOS gives it (the choices in Settings > App icon).
 struct AppIconImage: View {
   let image: UIImage?
   let size: CGFloat
@@ -139,7 +134,7 @@ struct AppIconImage: View {
   }
 }
 
-/// The icon of a tool made for Kitbag: a white symbol on a coloured square.
+/// The icon of a tool: a white symbol on a coloured square.
 struct SymbolIcon: View {
   let name: String
   let color: Color
@@ -153,15 +148,5 @@ struct SymbolIcon: View {
       .background(LinearGradient(colors: [color.opacity(0.85), color], startPoint: .top, endPoint: .bottom))
       .clipShape(iconShape(size))
       .overlay(iconShape(size).strokeBorder(.black.opacity(0.08), lineWidth: 0.5))
-  }
-}
-
-enum GuestIcon {
-  /// The icon that tools/sync_guests.sh copied from a guest into the bundle's GuestIcons folder.
-  static func load(_ name: String) -> UIImage? {
-    guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "GuestIcons") else {
-      return nil
-    }
-    return UIImage(contentsOfFile: url.path)
   }
 }

@@ -3,10 +3,9 @@ import UserNotifications
 
 /// The picture on the right of a notification, which shows which tool it came from.
 ///
-/// iOS puts the icon of the app on the left of every notification and does not let an app change it, so for a notification
-/// from Headway or from the calendar the app icon is always Kitbag's. What can differ is a picture attached to the
-/// notification: it is drawn as a small thumbnail at the right of the banner. Kitbag attaches the icon of the tool, the same
-/// one that tool has on the home screen.
+/// iOS puts the icon of the app on the left of every notification and does not let an app change it, so the app icon is
+/// always Kitbag's. What can differ is a picture attached to the notification: it is drawn as a small thumbnail at the right
+/// of the banner. Kitbag attaches the icon of the tool, the same one that tool has in the list of tools.
 @MainActor
 enum NotificationIcon {
   /// The PNGs, made once per run.
@@ -23,15 +22,10 @@ enum NotificationIcon {
 
   private static func png(for module: ModuleID) -> Data? {
     if let cached = cache[module] { return cached }
-    let data: Data?
-    switch module.icon {
-    case .guest(let name):
-      data = GuestIcon.load(name)?.pngData()
-    case .symbol(let symbol, let color):
-      let renderer = ImageRenderer(content: SymbolIcon(name: symbol, color: color, size: 96))
-      renderer.scale = 3
-      data = renderer.uiImage?.pngData()
-    }
+    let renderer = ImageRenderer(
+      content: SymbolIcon(name: module.icon.symbol, color: module.icon.color, size: 96))
+    renderer.scale = 3
+    let data = renderer.uiImage?.pngData()
     cache[module] = data
     return data
   }

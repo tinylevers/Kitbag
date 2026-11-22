@@ -166,7 +166,7 @@ struct NotesView: View {
           Image(systemName: "note.text")
         }
       } description: {
-        Text("Write down what you want to keep. Pin a note to show it on the home screen.", tableName: "Notes")
+        Text("Write down what you want to keep. Pin a note to show it on Today.", tableName: "Notes")
       }
     } else {
       ContentUnavailableView.search(text: query)

@@ -413,7 +413,7 @@
       }
     },
     "H %@  L %@": {
-      "comment": "Today's high and low on the home screen card.",
+      "comment": "Today's high and low on Today card.",
       "localizations": {
         "ja": {
           "stringUnit": {

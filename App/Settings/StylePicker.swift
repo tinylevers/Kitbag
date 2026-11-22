@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The styles as small drawings of what the home screen would look like, in the colours of the theme in use: any style
+/// The styles as small drawings of what Today and the tools would look like, in the colours of the theme in use: any style
 /// goes with any theme, so the drawing follows the theme rather than showing a fixed one.
 struct StylePicker: View {
   @Environment(ThemeStore.self) private var themes
@@ -36,7 +36,7 @@ struct StylePicker: View {
   }
 }
 
-/// A drawing of the home screen in one style: the date, then the parts of the day.
+/// A drawing of Today in one style: the date, then the parts of the day.
 private struct StyleThumbnail: View {
   @Environment(\.palette) private var palette
   let style: StyleID

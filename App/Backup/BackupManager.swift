@@ -24,7 +24,7 @@ enum BackupError: Error {
 /// Writes everything Kitbag keeps into one file, and puts a file like that back. The backup holds the timetable, the
 /// deadlines, the notes with their photos and files, and the settings (theme, layout, grade scale, weather place). It
 /// leaves out what can be fetched again (weather, subscribed calendars) and the subscriptions' addresses, which are
-/// secrets that should not sit in a file. The guests (Headway, Mantissa) keep their own data and are not included.
+/// secrets that should not sit in a file.
 struct BackupManager {
   private static let dataFiles = ["timetables.json", "deadlines.json", "notes.json"]
   private static let settingsPrefixes = ["kitbag.", "weather."]
@@ -32,7 +32,7 @@ struct BackupManager {
   /// Settings that mean something only on this device (the chosen backup folder is a bookmark into this phone's files).
   private static let deviceOnlyKeys: Set<String> = [
     BackupFolderStore.bookmarkKey, BackupFolderStore.lastBackupKey, BackupFolderStore.nameKey,
-    DataUseStore.usageKey,
+    DataUseStore.usageKey, LegacyGuestCleanup.doneKey,
   ]
 
   private let fileManager = FileManager.default

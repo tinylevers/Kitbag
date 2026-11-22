@@ -1,7 +1,7 @@
 import KitbagCore
 import SwiftUI
 
-/// The top of the home screen: the parts the person chose to show, in the order they chose: the weather, the class that
+/// The top of Today: the parts the person chose to show, in the order they chose: the weather, the class that
 /// is on or comes next, today's classes, what is due soon, pinned notes. The date above them is `TodayHeader`, which stays
 /// in place while this scrolls. How the parts are arranged depends on the style (`KitbagStyle.todayLayout`): the data
 /// is worked out once here (`TodayModel`) and each layout only draws it.
