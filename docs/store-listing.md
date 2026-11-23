@@ -87,6 +87,6 @@ not assumed here.
 
 - iPhone, the largest size Apple asks for: Today, Timetable, GPA with the what-if, a deadline with its reminders, Notes, Weather.
 - iPad 13-inch: Today in two columns, the Timetable board with the course list, Notes with the list and the open note, Weather.
-- No status text that says "home screen" or "launcher", no other developer's app name or icon in any frame (the "More from the author" row shows the author's own two apps and may appear), light appearance, 9:41 clock.
+- No status text that says "home screen" or "launcher", no other developer's app name or icon in any frame (the row under the tools shows the author's own Routeline and Mantissa and may appear), light appearance, 9:41 clock.
 - Taken from simulators with `tools/capture_screens.sh` (an iPhone and an iPad Pro 13-inch); the exact device names are decided at
   submission, because Apple changes the required sizes.

@@ -29,14 +29,15 @@ enum AuthorApps {
   static func icon(_ app: AuthorApp) -> UIImage? { UIImage(named: "AuthorIcon\(app.name)") }
 }
 
-/// The row on Today's screen of a narrow window: a heading, and the icons with their names.
+/// The row on Today's screen of a narrow window: the icons with their names, apart from the tools by a rule. It has no heading of
+/// its own: it is two apps named by their names, not a list of "other apps".
 struct AuthorAppsRow: View {
   private let apps = AuthorApps.visible
 
   var body: some View {
     if !apps.isEmpty {
-      VStack(alignment: .leading, spacing: 12) {
-        SectionHeading(Text("Apps", tableName: "Shell"))
+      VStack(alignment: .leading, spacing: 18) {
+        Divider()
         HStack(alignment: .top, spacing: 24) {
           ForEach(apps) { app in
             Button {

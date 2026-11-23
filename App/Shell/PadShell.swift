@@ -79,8 +79,6 @@ private struct PadSidebar: View {
             .listRowBackground(Color.clear)
             .accessibilityHint(Text("Opens the app, or its App Store page if it is not installed", tableName: "Shell"))
           }
-        } header: {
-          Text("Apps", tableName: "Shell")
         }
       }
     }

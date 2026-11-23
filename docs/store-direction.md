@@ -61,13 +61,13 @@ and `guestName`; the full-screen cover with a house button stays only if a Kitba
 
 **Keep:** the widgets, the App Group, the backup file format (`BackupManager` already leaves guests out).
 
-**Promote from About (changed by the author's decision of 2026-11-22):** not a section in Settings > About but a fixed row "Apps"
+**Promote from About (changed by the author's decision of 2026-11-22):** not a section in Settings > About but a fixed row
 under the tools (on Today in a narrow window, a section of the sidebar in a wide one), with the real icon and name of Routeline and
 Mantissa, separate from the tools and with nothing a person can add. A tap opens the app if it is installed, else its App Store
 page; whether it is installed is asked of iOS on the device (`canOpenURL`, `LSApplicationQueriesSchemes` holds only
 `dev.kosuke.routeline` and `dev.kosuke.mantissa`), and nothing is sent. A row exists only once its app is live (the identifier is a
 constant that is `nil` until then), so nothing points at a page that does not exist. No tile among the tools, no embedded
-content, no use of their data (App Review 2.5.8 and 5.1.2). The listing and the review notes call it "More from the author".
+content, no use of their data (App Review 2.5.8 and 5.1.2). The listing and the review notes name the two apps and do not call the row a list of other apps (the master thread corrected the wording the same day; the row has no heading).
 
 **Data of the guests:** Headway wrote its own files into Kitbag's storage. Proposal: no migration (Routeline is a different
 app with a different bundle identifier and cannot read them) and one line in the release notes. The files are listed before
@@ -451,7 +451,7 @@ not attempted). `docs/accessibility.md` is brought up to date.
 
 ### 2026-11-22 (evening), the "Apps" row (the author's decision, relayed by the master thread)
 
-A fixed row "Apps" under the tools (Today in a narrow window; a sidebar section in a wide one) with the real icon and name of Routeline and
+A fixed row under the tools, without a heading (Today in a narrow window; a sidebar section in a wide one), with the real icon and name of Routeline and
 Mantissa (`AuthorAppsView`, `KitbagCore/AuthorApp`, icons in `Assets.xcassets/AuthorIcon*`, copied from the two apps' own `AppIcon` at
 Mantissa `60fabdc` (branch `fix/store-readiness`) and Routeline `92c17a2` (branch `improve/stopped-buses-and-footer`): refresh when an icon
 changes). It replaces the "More from the author" section of Settings > About (removed). A tap: the installed app if `canOpenURL`
