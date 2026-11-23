@@ -277,7 +277,10 @@ struct TimetableView: View {
         Image(systemName: "tablecells")
       }
     } description: {
-      Text("Add a term and its courses, or import a timetable file.", tableName: "Timetable")
+      Group {
+        Text("Add a term and its courses, or import a timetable file.", tableName: "Timetable")
+      }
+      .foregroundStyle(Color.secondaryText)
     } actions: {
       Button {
         sheet = .term(newTerm(), isNew: true)

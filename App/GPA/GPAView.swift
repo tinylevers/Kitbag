@@ -427,7 +427,8 @@ struct GPAView: View {
         }
       }
       HStack {
-        TextField(text: $newCreditsText, prompt: Text("Credits", tableName: "GPA")) {
+        TextField(text: $newCreditsText, prompt: Text("Credits", tableName: "GPA").foregroundStyle(Color.secondaryText))
+        {
           Text("Credits", tableName: "GPA")
         }
         .keyboardType(.decimalPad)
@@ -549,13 +550,13 @@ struct GPAView: View {
       SectionHeading(Text("Target", tableName: "GPA"))
       Stepper(value: $target, in: 0...scale.top, step: 0.05) {
         LabeledContent {
-          Text(format(target)).font(.title3.weight(.semibold))
+          Text(format(target)).font(.title3.weight(.semibold)).foregroundStyle(Color.secondaryText)
         } label: {
           Text("Target GPA", tableName: "GPA")
         }
       }
       LabeledContent {
-        TextField(text: $plannedText, prompt: Text(format(openCredits))) {
+        TextField(text: $plannedText, prompt: Text(format(openCredits)).foregroundStyle(Color.secondaryText)) {
           Text("Credits still to earn", tableName: "GPA")
         }
         .multilineTextAlignment(.trailing)

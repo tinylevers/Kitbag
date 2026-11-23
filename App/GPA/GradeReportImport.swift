@@ -85,9 +85,12 @@ struct GradeReportPreview: View {
           )
           .font(.subheadline)
         } footer: {
-          Text(
-            "The terms are named by year and semester and graded on the AA, A, B, C, D scale. The student's name and number in the report are not kept.",
-            tableName: "GPA")
+          Group {
+            Text(
+              "The terms are named by year and semester and graded on the AA, A, B, C, D scale. The student's name and number in the report are not kept.",
+              tableName: "GPA")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
         ForEach(terms, id: \.self) { term in
@@ -102,7 +105,10 @@ struct GradeReportPreview: View {
               }
             }
           } header: {
-            Text(term.title)
+            Group {
+              Text(term.title)
+            }
+            .foregroundStyle(Color.secondaryText)
           }
           .listRowBackground(palette.card)
         }

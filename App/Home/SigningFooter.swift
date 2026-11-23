@@ -48,9 +48,9 @@ struct SigningFooter: View {
 
   private func color(for level: SignatureRemaining.Level) -> Color {
     switch level {
-    case .ok: Color.secondary.opacity(0.7)
-    case .soon: .orange
-    case .urgent: .red
+    case .ok: Color.secondaryText
+    case .soon: Color.textOrange
+    case .urgent: Color.textRed
     }
   }
 }

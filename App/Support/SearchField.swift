@@ -9,7 +9,7 @@ struct SearchField: View {
   var body: some View {
     HStack(spacing: 8) {
       Image(systemName: "magnifyingglass").foregroundStyle(Color.secondaryText)
-      TextField(text: $text) {
+      TextField(text: $text, prompt: prompt.foregroundStyle(Color.secondaryText)) {
         prompt
       }
       .textFieldStyle(.plain)

@@ -100,7 +100,10 @@ struct DeadlineEditor: View {
     NavigationStack {
       Form {
         Section {
-          TextField(text: $deadline.title, prompt: Text("Problem set 3", tableName: "Calendar")) {
+          TextField(
+            text: $deadline.title,
+            prompt: Text("Problem set 3", tableName: "Calendar").foregroundStyle(Color.secondaryText)
+          ) {
             Text("Title", tableName: "Calendar")
           }
           Picker(selection: $deadline.kind) {
@@ -143,12 +146,21 @@ struct DeadlineEditor: View {
             fireDate: { fireDate(of: $0) }, due: deadline.dueInstant(calendar: .current),
             changed: { alertsEdited = true })
         } header: {
-          Text("Reminders", tableName: "Calendar")
+          Group {
+            Text("Reminders", tableName: "Calendar")
+          }
+          .foregroundStyle(Color.secondaryText)
         } footer: {
-          reminderNotice
+          Group {
+            reminderNotice
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         Section {
-          TextField(text: $deadline.note, axis: .vertical) {
+          TextField(
+            text: $deadline.note, prompt: Text("Notes", tableName: "Calendar").foregroundStyle(Color.secondaryText),
+            axis: .vertical
+          ) {
             Text("Notes", tableName: "Calendar")
           }
           .lineLimit(2...6)

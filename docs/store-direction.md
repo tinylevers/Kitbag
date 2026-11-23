@@ -422,7 +422,8 @@ vibrancy), six conditions that choose a secondary colour for text (done and over
 status, the weather day strip) and the headings of the System theme. Light mode: grey `5C5C61`, 4.9:1 or better on every light
 surface of the app (white, the two cream backgrounds, the slate and grouped greys, the sticky note); Increase Contrast on: `3D3D42`
 (7.9:1 or better); dark mode: the system's own secondary label, unchanged. Left as they were: translucent fills and rules, the
-dimmed numbers of the days outside the month, the placeholder dashes of the weather table, the note editor's dimmed marks.
+dimmed numbers of the days outside the month, the placeholder dashes of the weather table, the note editor's dimmed marks (all of
+these were done afterwards, see "text the system styles, and faint text found while counting" below).
 
 - Measured: in the real screenshot of Today, the due-soon dates had a darkest pixel of (136,136,138) on (250,248,246): **3.34:1** before;
   **6.27:1** after; **10.19:1** with Increase Contrast on (simulator setting).
@@ -438,9 +439,64 @@ dimmed numbers of the days outside the month, the placeholder dashes of the weat
 - Evidence: before and after images of Today, the GPA screen and Settings, a capture with Increase Contrast on, red-marked diffs of every
   screen and the changed-pixel counts were made and are kept outside the repository.
 - `swift test` (252) and the lint were run on the same tree.
-- Not changed, and still the system's grey (about 3.4:1 in light mode): the 34 section footers, 17 labelled values and the 21 text
-  field placeholders that the system styles, and the dimmed marks of the note editor. They are the rest of the "Sufficient Contrast"
-  claim (`docs/accessibility.md`).
+- Not changed in this step, and still the system's grey (about 3.4:1 in light mode): the 34 section footers, 17 labelled values and the
+  21 text field placeholders that the system styles, and the dimmed marks of the note editor (done in the entry below).
+
+### 2026-11-22 (night), text the system styles, and faint text found while counting, version 0.8.5 (the master thread's plan)
+
+The system draws a section's header and footer, a labelled value, an empty-state description and a placeholder in its secondary grey
+(3.3:1 on the light surfaces). Kitbag now colours each of them with `Color.secondaryText`, as it does its own text: a `Section`'s `header:`
+and `footer:` closure, a `LabeledContent` value, a `ContentUnavailableView` description and a text field's `prompt:` are wrapped in
+`Group { … }.foregroundStyle(Color.secondaryText)` (or the `Text` is styled directly), and the chart axis labels take it too. The count,
+from `tools/check_text_colours.py` (new; it fails when one of these has no `secondaryText`, or when text uses `.secondary`, `.tertiary`,
+`UIColor.tertiaryLabel` or a primary colour faded below 70 %): **35 headers, 34 footers, 17 labelled values, 7 descriptions, 24 prompts
+(text fields and search fields), 0 left.** It is a script run by hand, not part of `swift test`; AGENTS.md says a new one must follow.
+
+- **(1) Informational text, light.** Measured in the real screenshots: section header 3.35 to **6.16**, footer 3.32 to **6.01**; labelled
+  values 6.4 (they were the system's grey, now `secondaryText`); with Increase Contrast the footer is 9.76. Dark is the system's own
+  colour already, 6.0.
+- **(2) Placeholders.** A `TextField`'s `prompt:` takes the style: 6.65:1 measured. **The system search bar does not**: `.searchable`
+  ignores the style of its prompt (the placeholder of "Search notes" is still the system's, **2.92:1**, in the place picker too). That
+  is the one thing left, see the decision below.
+- **(3) The note editor.** The marks (`#`, `-`, `**`, the done item's strikethrough, the quote) were `tertiaryLabel` (1.71:1 in light,
+  2.49:1 in dark). The rendering (bold, italic, heading size) carries the meaning, so they could have been called decoration, but a
+  mark is text that the person types and has to read to edit, so they are **included**: `UIColor.kitbagSecondaryText`, **6.1:1** in
+  light, 6.0 in dark.
+- **Found while counting** (not system-styled; Kitbag had made them faint itself, so the earlier "116 uses" did not see them, because it
+  searched for `.secondary`): the note list's date and course line (`.tertiary`, **1.85:1** light, 2.28 dark, now 6.54 and 5.37), the
+  numbers of the days outside the month (1.82 and 2.76, now 5.82 and 5.92), the hint above the weather chart (1.74, now 6.26), the units
+  and the dashes of the hourly table, the size of an attachment, the signature footer's three colours (below), and the dot of a day with
+  only done deadlines (1.53, now 3.79) and the ring of an external calendar's day (changed, not measured: the demo data has none). Also, in dark, the text on the next-class card was
+  white at 60 to 75 %: on the periwinkle block it is 4.55 (measured), but on the lightest dark course colour (butter) it is 3.72 for
+  the "Next" label and 4.41 for the 70 % text, by arithmetic that gives 4.54 for periwinkle where 4.55 was measured. All of it is
+  now 80 % (butter 5.22, periwinkle 6.9 measured).
+- **(4) Regression check, same form as before:** the build of the commit before (`cf121f6`, version 0.8.4, a worktree; the commit after it only removes the Apps row's heading, and that row is hidden in these captures) against the build after, the same
+  iPhone simulator, default text size, fourteen screens, light and dark, captured alone, a pixel comparison at 6 % tolerance with the
+  changes marked in red; then a second run of the five screens that the last edits touched. **Light:** only text and marks changed (the
+  settings footers and headers, the note list's date line, the weather hint and axis labels, the editor's marks, the days outside
+  the month); 0 pixels on the timetable and the five Today styles, 4.6 on GPA, 24 on the dark-only timetable (the noise of the earlier
+  runs: the home indicator and the glass edge of the round buttons). **Dark:** the same places; **0 changed pixels
+  on every Today screen** except the next-class card's text in the second run (107 pixels), and 0 on Settings and GPA. The earlier dark
+  run, which showed 100,000+ changed pixels on Today because the weather card had not loaded in the `before` capture, was thrown away.
+  Evidence (before and after images, red-marked sheets, counts) is kept outside the repository.
+- **The signature footer** (`SigningFooter`, the line at the bottom of Today that says when this build's signature runs out; it is hidden
+  in the simulator unless `-kitbagFakeExpiry` is given, so it had never been looked at) used `Color.secondary.opacity(0.7)`, the bright
+  system orange and the bright system red. Measured on the iPhone simulator with a faked expiry (5 days, 30 hours, 5 hours), light:
+  **2.15, 1.95, 3.02:1**; now `secondaryText`, `textOrange`, `textRed`: **5.62, 5.29, 5.52** (dark 5.86, 9.27, 7.16). This is the line
+  the author reads every day on the real phone to know when to reinstall, so it mattered.
+- `swift test` (256), the lint and `tools/check_text_colours.py` are clean. A Release build (generic iOS Simulator) succeeds and is
+  0.8.5 (20); none of the debug launch arguments (`kitbagShowApps`, `kitbagFakeExpiry`, `kitbagOpen`, `kitbagOpenNote`,
+  `kitbagNoNotificationPrompt`, `kitbagSnoozeTest`, `kitbagExportPDF`, `kitbagImportTimetable`, `kitbagWeatherManual`) is in its binary
+  (`strings`: 0 each; the debug build has them).
+
+**What this means for "Sufficient Contrast" (the master thread's rule: zero left, or a justified exclusion list):** not zero. One item
+cannot be coloured and is not decoration: the system search bar's placeholder (2 places, 2.92:1). The exclusions that are justified:
+the disclosure chevrons (decorative), the tinted values of pickers and menus (the accent colour, measured 8.0:1), system alerts and
+sheets. Not checked, so not claimed: the widgets in dark (not seen), and the weather symbol colours. **So the row stays "No, not
+yet".** To pass it, the iPhone's search would have to use Kitbag's own `SearchField` instead of `.searchable` (the iPad and Mac already
+do): **recommendation: do not**; the system search bar is a standard control, a copy of it is a workaround of the kind the author does
+not want, and the claim is optional. If the author wants the claim before 1.0, it is a small change that can be checked with a
+screenshot. `docs/accessibility.md` has the row.
 
 ### 2026-11-22 (evening), the rest of the dark sweep
 
@@ -461,8 +517,9 @@ made on the device and nothing is sent. The support and privacy-policy addresses
 where the pages live (the author's decision: on the apps' own website, not on GitHub).
 
 - Checked: `swift test` (256, with the action rules and the scheme checks), lint clean. In the simulators (iPhone and iPad Pro 13-inch),
-  with the debug flag `-kitbagShowApps YES`: the row is under the tools, separate, with a heading, real icons, in the sidebar as a
-  section on the iPad. **Opening an installed app, run on the iPhone simulator with a stand-in**: an older Mantissa simulator build
+  with the debug flag `-kitbagShowApps YES`: the row is under the tools, separate, real icons, in the sidebar as a section on the
+  iPad. The first look was at a version with a heading; the heading was then removed, and the build of 0.8.5 was looked at again on the
+  iPhone simulator: a divider, then the Routeline and Mantissa icons with their names, no heading. **Opening an installed app, run on the iPhone simulator with a stand-in**: an older Mantissa simulator build
   from the scratch folder, patched to register `dev.kosuke.mantissa` (a copy; no repository was touched). A tap on the Mantissa icon opened
   it, with iOS's "back to Kitbag" link; the stand-in was uninstalled afterwards. This shows the mechanism (query schemes, `canOpenURL`,
   `open`); **Not run:** the same with the real current Mantissa and with Routeline (Routeline's thread has still to register its scheme;

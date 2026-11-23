@@ -385,6 +385,28 @@
           }
         }
       }
+    },
+    "No notes found": {
+      "comment": "Title of the empty search result in Notes.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモが見つかりません"
+          }
+        }
+      }
+    },
+    "Nothing matches “%@”. Try another word.": {
+      "comment": "Description of the empty search result in Notes; %@ is the search text.",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」に一致するメモはありません．別の言葉をお試しください．"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

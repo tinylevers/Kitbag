@@ -210,7 +210,7 @@ struct TermEditor: View {
         Section {
           Stepper(value: yearBinding, in: 2000...2100) {
             LabeledContent {
-              Text(String(yearBinding.wrappedValue))
+              Text(String(yearBinding.wrappedValue)).foregroundStyle(Color.secondaryText)
             } label: {
               Text("Year", tableName: "Timetable")
             }
@@ -222,7 +222,7 @@ struct TermEditor: View {
           } label: {
             Text("Season", tableName: "Timetable")
           }
-          TextField(text: $term.title, prompt: Text(term.pageHeading)) {
+          TextField(text: $term.title, prompt: Text(term.pageHeading).foregroundStyle(Color.secondaryText)) {
             Text("Heading of the page", tableName: "Timetable")
           }
         }
@@ -243,9 +243,12 @@ struct TermEditor: View {
             }
           }
         } footer: {
-          Text(
-            "The dates decide which term is current, the week number, and when classes stop showing.",
-            tableName: "Timetable")
+          Group {
+            Text(
+              "The dates decide which term is current, the week number, and when classes stop showing.",
+              tableName: "Timetable")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         if isNew && !store.terms.isEmpty {
           Section {
@@ -258,7 +261,10 @@ struct TermEditor: View {
               Text("Start with the courses of", tableName: "Timetable")
             }
           } footer: {
-            Text("The courses are copied without grades; change what differs.", tableName: "Timetable")
+            Group {
+              Text("The courses are copied without grades; change what differs.", tableName: "Timetable")
+            }
+            .foregroundStyle(Color.secondaryText)
           }
         }
         if !isNew {

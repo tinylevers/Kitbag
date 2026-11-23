@@ -153,21 +153,22 @@ struct CourseDetailView: View {
     Section {
       if let credits = course.credits {
         LabeledContent {
-          Text(creditsText(credits))
+          Text(creditsText(credits)).foregroundStyle(Color.secondaryText)
         } label: {
           Text("Credits", tableName: "Timetable")
         }
       }
       if !course.instructors.isEmpty {
         LabeledContent {
-          Text(course.instructors.joined(separator: "\n")).multilineTextAlignment(.trailing)
+          Text(course.instructors.joined(separator: "\n")).multilineTextAlignment(.trailing).foregroundStyle(
+            Color.secondaryText)
         } label: {
           Text("Instructors", tableName: "Timetable")
         }
       }
       if let term = store.term(id: termID) {
         LabeledContent {
-          Text(term.termName)
+          Text(term.termName).foregroundStyle(Color.secondaryText)
         } label: {
           Text("Term", tableName: "Timetable")
         }
@@ -196,7 +197,10 @@ struct CourseDetailView: View {
         .padding(.vertical, 2)
       }
     } header: {
-      Text("Schedule", tableName: "Timetable")
+      Group {
+        Text("Schedule", tableName: "Timetable")
+      }
+      .foregroundStyle(Color.secondaryText)
     }
     .listRowBackground(palette.card)
   }
@@ -219,9 +223,15 @@ struct CourseDetailView: View {
         Text("Grade", tableName: "Timetable")
       }
     } header: {
-      Text("Grade", tableName: "Timetable")
+      Group {
+        Text("Grade", tableName: "Timetable")
+      }
+      .foregroundStyle(Color.secondaryText)
     } footer: {
-      Text("Grades feed the GPA tool.", tableName: "Timetable")
+      Group {
+        Text("Grades feed the GPA tool.", tableName: "Timetable")
+      }
+      .foregroundStyle(Color.secondaryText)
     }
     .listRowBackground(palette.card)
   }
@@ -261,7 +271,10 @@ struct CourseDetailView: View {
         }
       }
     } header: {
-      Text("Deadlines", tableName: "Timetable")
+      Group {
+        Text("Deadlines", tableName: "Timetable")
+      }
+      .foregroundStyle(Color.secondaryText)
     }
     .listRowBackground(palette.card)
   }
@@ -295,7 +308,10 @@ struct CourseDetailView: View {
         }
       }
     } header: {
-      Text("Notes", tableName: "Timetable")
+      Group {
+        Text("Notes", tableName: "Timetable")
+      }
+      .foregroundStyle(Color.secondaryText)
     }
     .listRowBackground(palette.card)
   }
@@ -323,14 +339,19 @@ struct CourseEditor: View {
     NavigationStack {
       Form {
         Section {
-          TextField(text: $course.code, prompt: Text("A B 123", tableName: "Timetable")) {
+          TextField(
+            text: $course.code, prompt: Text("A B 123", tableName: "Timetable").foregroundStyle(Color.secondaryText)
+          ) {
             Text("Course code", tableName: "Timetable")
           }
           .autocorrectionDisabled()
-          TextField(text: $course.title) {
+          TextField(
+            text: $course.title, prompt: Text("Title", tableName: "Timetable").foregroundStyle(Color.secondaryText)
+          ) {
             Text("Title", tableName: "Timetable")
           }
-          TextField(text: $creditsText, prompt: Text("3", tableName: "Timetable")) {
+          TextField(text: $creditsText, prompt: Text("3", tableName: "Timetable").foregroundStyle(Color.secondaryText))
+          {
             Text("Credits", tableName: "Timetable")
           }
           .keyboardType(.decimalPad)
@@ -338,7 +359,10 @@ struct CourseEditor: View {
         Section {
           colorPicker
         } header: {
-          Text("Colour", tableName: "Timetable")
+          Group {
+            Text("Colour", tableName: "Timetable")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         ForEach($course.meetings) { $meeting in
           MeetingFields(meeting: $meeting) {
@@ -450,12 +474,15 @@ private struct MeetingFields: View {
   var body: some View {
     Section {
       HStack {
-        TextField(text: $meeting.kind, prompt: Text("LEC", tableName: "Timetable")) {
+        TextField(text: $meeting.kind, prompt: Text("LEC", tableName: "Timetable").foregroundStyle(Color.secondaryText))
+        {
           Text("Kind", tableName: "Timetable")
         }
         .textInputAutocapitalization(.characters)
         .autocorrectionDisabled()
-        TextField(text: $meeting.section, prompt: Text("001", tableName: "Timetable")) {
+        TextField(
+          text: $meeting.section, prompt: Text("001", tableName: "Timetable").foregroundStyle(Color.secondaryText)
+        ) {
           Text("Section", tableName: "Timetable")
         }
         .autocorrectionDisabled()
@@ -467,8 +494,13 @@ private struct MeetingFields: View {
       DatePicker(selection: date(for: $meeting.end), displayedComponents: .hourAndMinute) {
         Text("Ends", tableName: "Timetable")
       }
-      TextField(text: $meeting.location) { Text("Location", tableName: "Timetable") }
-      TextField(text: $meeting.instructor) { Text("Instructor", tableName: "Timetable") }
+      TextField(
+        text: $meeting.location, prompt: Text("Location", tableName: "Timetable").foregroundStyle(Color.secondaryText)
+      ) { Text("Location", tableName: "Timetable") }
+      TextField(
+        text: $meeting.instructor,
+        prompt: Text("Instructor", tableName: "Timetable").foregroundStyle(Color.secondaryText)
+      ) { Text("Instructor", tableName: "Timetable") }
       if meeting.days.isEmpty {
         Text("Choose at least one day.", tableName: "Timetable").font(.footnote).foregroundStyle(Color.textRed)
       }
@@ -479,7 +511,10 @@ private struct MeetingFields: View {
         Text("Delete this class", tableName: "Timetable")
       }
     } header: {
-      Text(meeting.label.isEmpty ? L10n.string("Class", table: "Timetable") : meeting.label)
+      Group {
+        Text(meeting.label.isEmpty ? L10n.string("Class", table: "Timetable") : meeting.label)
+      }
+      .foregroundStyle(Color.secondaryText)
     }
   }
 

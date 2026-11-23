@@ -31,10 +31,13 @@ struct WeatherView: View {
               Image(systemName: "mappin.and.ellipse")
             }
           } description: {
-            Text(
-              "Search for a city. Kitbag keeps only the place you choose and never asks where your phone is.",
-              tableName: "Weather"
-            )
+            Group {
+              Text(
+                "Search for a city. Kitbag keeps only the place you choose and never asks where your phone is.",
+                tableName: "Weather"
+              )
+            }
+            .foregroundStyle(Color.secondaryText)
           } actions: {
             Button {
               showingPlaces = true
@@ -51,7 +54,10 @@ struct WeatherView: View {
               Image(systemName: "cloud.slash")
             }
           } description: {
-            Text("Check your connection and try again.", tableName: "Weather")
+            Group {
+              Text("Check your connection and try again.", tableName: "Weather")
+            }
+            .foregroundStyle(Color.secondaryText)
           } actions: {
             Button {
               Task { await store.refresh(force: true) }
@@ -69,12 +75,15 @@ struct WeatherView: View {
               Image(systemName: "cloud")
             }
           } description: {
-            // "Pull down" would point at nothing here: there is no forecast to pull.
-            if reason == .manualOnly {
-              Text("The forecast is loaded only when you ask. Tap the button to load it.", tableName: "Weather")
-            } else {
-              Text(SubscriptionStore.describe(reason))
+            Group {
+              // "Pull down" would point at nothing here: there is no forecast to pull.
+              if reason == .manualOnly {
+                Text("The forecast is loaded only when you ask. Tap the button to load it.", tableName: "Weather")
+              } else {
+                Text(SubscriptionStore.describe(reason))
+              }
             }
+            .foregroundStyle(Color.secondaryText)
           } actions: {
             if reason != .notOnMobile {
               Button {
@@ -526,13 +535,14 @@ private struct HourChart: View {
       .chartXAxis {
         AxisMarks(values: .stride(by: .hour, count: 3)) { _ in
           AxisGridLine().foregroundStyle(Color.primary.opacity(0.08))
-          AxisValueLabel(format: Date.FormatStyle(timeZone: zone).hour(), centered: false)
+          AxisValueLabel(format: Date.FormatStyle(timeZone: zone).hour(), centered: false).foregroundStyle(
+            Color.secondaryText)
         }
       }
       .chartYAxis {
         AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
           AxisGridLine().foregroundStyle(Color.primary.opacity(0.08))
-          AxisValueLabel()
+          AxisValueLabel().foregroundStyle(Color.secondaryText)
         }
       }
       .font(.caption2)
@@ -556,7 +566,7 @@ private struct HourChart: View {
         }
         Text(format.wind(hour.windSpeed)).font(.caption2).foregroundStyle(Color.secondaryText)
         Spacer(minLength: 0)
-        Image(systemName: "xmark.circle.fill").font(.caption2).foregroundStyle(.tertiary)
+        Image(systemName: "xmark.circle.fill").font(.caption2).foregroundStyle(Color.secondaryText)
       }
       .lineLimit(1)
       .minimumScaleFactor(0.7)
@@ -566,7 +576,7 @@ private struct HourChart: View {
     } else {
       Text("Touch the chart to read an hour", tableName: "Weather")
         .font(.caption2)
-        .foregroundStyle(.tertiary)
+        .foregroundStyle(Color.secondaryText)
         .frame(height: 16, alignment: .leading)
     }
   }
@@ -644,7 +654,7 @@ private struct HourlyTable: View {
         ForEach(HourlyRow.allCases, id: \.self) { row in
           HStack(spacing: 2) {
             Text(row.title).scaledFont(10, weight: .medium)
-            if let unit = row.unit(format) { Text(unit).scaledFont(8).foregroundStyle(.tertiary) }
+            if let unit = row.unit(format) { Text(unit).scaledFont(8).foregroundStyle(Color.secondaryText) }
           }
           .lineLimit(1)
           .minimumScaleFactor(0.7)
@@ -736,7 +746,7 @@ private struct HourlyTable: View {
 
   private func text(_ value: String?) -> some View {
     Text(value ?? "–").scaledFont(11).foregroundStyle(
-      value == nil || value == "–" ? Color.secondary.opacity(0.5) : Color.primary)
+      value == nil || value == "–" ? Color.secondaryText : Color.primary)
   }
 
   /// A faint colour behind a cell that grows with the value, so that the table can be read at a glance.

@@ -160,7 +160,10 @@ struct CalendarView: View {
             Image(systemName: "checkmark.circle")
           }
         } description: {
-          Text("Add an exam or an assignment with the + button.", tableName: "Calendar")
+          Group {
+            Text("Add an exam or an assignment with the + button.", tableName: "Calendar")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(Color.clear)
       }
@@ -171,7 +174,10 @@ struct CalendarView: View {
               .swipeActions { deleteButton(item) }
           }
         } header: {
-          Text(group.bucket.title)
+          Group {
+            Text(group.bucket.title)
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
       }
@@ -184,15 +190,18 @@ struct CalendarView: View {
             }
           }
         } header: {
-          Button {
-            withAnimation { showingDone.toggle() }
-          } label: {
-            HStack {
-              Text("Done", tableName: "Calendar")
-              Image(systemName: showingDone ? "chevron.down" : "chevron.right").font(.caption2)
+          Group {
+            Button {
+              withAnimation { showingDone.toggle() }
+            } label: {
+              HStack {
+                Text("Done", tableName: "Calendar")
+                Image(systemName: showingDone ? "chevron.down" : "chevron.right").font(.caption2)
+              }
             }
+            .buttonStyle(.plain)
           }
-          .buttonStyle(.plain)
+          .foregroundStyle(Color.secondaryText)
         }
       }
     }

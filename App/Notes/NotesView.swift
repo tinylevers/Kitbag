@@ -43,7 +43,9 @@ struct NotesView: View {
       listContent
     }
     .modifier(ListChrome())
-    .kitbagSearchable(text: $query, prompt: Text("Search notes", tableName: "Notes"))
+    .kitbagSearchable(
+      text: $query, prompt: Text("Search notes", tableName: "Notes").foregroundStyle(Color.secondaryText)
+    )
     .overlay(alignment: .bottomTrailing) { newNoteButton }
   }
 
@@ -77,7 +79,7 @@ struct NotesView: View {
 
   /// A search field at the top of the list, where the bar is shared with the open note.
   private var searchField: some View {
-    SearchField(text: $query, prompt: Text("Search notes", tableName: "Notes"))
+    SearchField(text: $query, prompt: Text("Search notes", tableName: "Notes").foregroundStyle(Color.secondaryText))
   }
 
   /// The stack's path: the note that is pushed in a narrow pane. With two panes nothing is pushed; the note is shown beside the
@@ -97,13 +99,19 @@ struct NotesView: View {
       Section {
         ForEach(store.book.pinned) { row($0) }
       } header: {
-        Text("Pinned", tableName: "Notes")
+        Group {
+          Text("Pinned", tableName: "Notes")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
       Section {
         ForEach(results.filter { !$0.isPinned }) { row($0) }
       } header: {
-        Text("Notes", tableName: "Notes")
+        Group {
+          Text("Notes", tableName: "Notes")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
     } else {
@@ -166,10 +174,25 @@ struct NotesView: View {
           Image(systemName: "note.text")
         }
       } description: {
-        Text("Write down what you want to keep. Pin a note to show it on Today.", tableName: "Notes")
+        Group {
+          Text("Write down what you want to keep. Pin a note to show it on Today.", tableName: "Notes")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
     } else {
-      ContentUnavailableView.search(text: query)
+      // Not the system's search result view: its grey text is not Kitbag's secondary colour.
+      ContentUnavailableView {
+        Label {
+          Text("No notes found", tableName: "Notes")
+        } icon: {
+          Image(systemName: "magnifyingglass")
+        }
+      } description: {
+        Group {
+          Text("Nothing matches “\(query)”. Try another word.", tableName: "Notes")
+        }
+        .foregroundStyle(Color.secondaryText)
+      }
     }
   }
 
@@ -242,7 +265,7 @@ struct NoteRow: View {
         }
       }
       .font(.caption)
-      .foregroundStyle(.tertiary)
+      .foregroundStyle(Color.secondaryText)
     }
     .padding(.vertical, 2)
   }

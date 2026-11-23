@@ -52,16 +52,19 @@ struct ImportPreviewSheet: View {
             }
           }
         } header: {
-          HStack {
-            Text("Choose what to import as deadlines", tableName: "Calendar")
-            Spacer()
-            Button {
-              selected = selected.isEmpty ? Set(candidates.map(\.id)) : []
-            } label: {
-              selected.isEmpty ? Text("All", tableName: "Calendar") : Text("None", tableName: "Calendar")
+          Group {
+            HStack {
+              Text("Choose what to import as deadlines", tableName: "Calendar")
+              Spacer()
+              Button {
+                selected = selected.isEmpty ? Set(candidates.map(\.id)) : []
+              } label: {
+                selected.isEmpty ? Text("All", tableName: "Calendar") : Text("None", tableName: "Calendar")
+              }
+              .textCase(nil)
             }
-            .textCase(nil)
           }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
       }
@@ -233,10 +236,13 @@ struct AddSubscriptionView: View {
     NavigationStack {
       Form {
         Section {
-          TextField(text: $name, prompt: Text("Canvas", tableName: "Calendar")) {
+          TextField(text: $name, prompt: Text("Canvas", tableName: "Calendar").foregroundStyle(Color.secondaryText)) {
             Text("Name", tableName: "Calendar")
           }
-          TextField(text: $address, prompt: Text("https://…", tableName: "Calendar"), axis: .vertical) {
+          TextField(
+            text: $address, prompt: Text("https://…", tableName: "Calendar").foregroundStyle(Color.secondaryText),
+            axis: .vertical
+          ) {
             Text("Address", tableName: "Calendar")
           }
           .keyboardType(.URL)
@@ -244,11 +250,15 @@ struct AddSubscriptionView: View {
           .autocorrectionDisabled()
           .lineLimit(1...4)
         } footer: {
-          VStack(alignment: .leading, spacing: 6) {
-            Text("Canvas: Calendar, then Calendar Feed, and copy the address.", tableName: "Calendar")
-            Text("Google Calendar: the calendar's settings, then Secret address in iCal format.", tableName: "Calendar")
-            Text("The address works like a password, so Kitbag keeps it in the keychain.", tableName: "Calendar")
+          Group {
+            VStack(alignment: .leading, spacing: 6) {
+              Text("Canvas: Calendar, then Calendar Feed, and copy the address.", tableName: "Calendar")
+              Text(
+                "Google Calendar: the calendar's settings, then Secret address in iCal format.", tableName: "Calendar")
+              Text("The address works like a password, so Kitbag keeps it in the keychain.", tableName: "Calendar")
+            }
           }
+          .foregroundStyle(Color.secondaryText)
         }
         if let failure {
           Section { Text(failure).foregroundStyle(Color.textRed) }

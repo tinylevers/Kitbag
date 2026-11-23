@@ -258,12 +258,12 @@ struct NextClassCard: View {
           .font(.caption.weight(.bold))
           .textCase(.uppercase)
           .tracking(1.4)
-          .foregroundStyle(.primary.opacity(0.6))
+          .foregroundStyle(.primary.opacity(0.8))
         Spacer()
         if shape == .wide {
           timing
             .font(.footnote.weight(.medium))
-            .foregroundStyle(.primary.opacity(0.7))
+            .foregroundStyle(.primary.opacity(0.8))
         }
       }
       Text(slot.course.code)
@@ -293,7 +293,7 @@ struct NextClassCard: View {
         }
       }
       .font(.footnote)
-      .foregroundStyle(.primary.opacity(0.75))
+      .foregroundStyle(.primary.opacity(0.8))
       if inProgress {
         ProgressBar(
           fraction: now.timeIntervalSince(upcoming.start) / max(upcoming.end.timeIntervalSince(upcoming.start), 1))

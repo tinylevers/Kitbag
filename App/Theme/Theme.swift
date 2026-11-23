@@ -34,12 +34,16 @@ extension Color {
   /// backgrounds and cards, below the 4.5:1 that small text needs. In light mode this is darker (4.9:1 or better on every light
   /// surface); with Increase Contrast on it is darker still (7.9:1 or better); in dark mode it is the system's own colour,
   /// unchanged (4.3 to 5.9:1). Use it for text; the system grey stays for fills, rules and placeholders.
-  static let secondaryText = Color(
-    uiColor: UIColor { traits in
-      if traits.userInterfaceStyle == .dark { return UIColor.secondaryLabel.resolvedColor(with: traits) }
-      func grey(_ value: CGFloat) -> UIColor { UIColor(red: value, green: value, blue: value + 0.02, alpha: 1) }
-      return traits.accessibilityContrast == .high ? grey(0x3D / 255) : grey(0x5C / 255)
-    })
+  static let secondaryText = Color(uiColor: .kitbagSecondaryText)
+}
+
+extension UIColor {
+  /// `Color.secondaryText` for UIKit and for the text of the Markdown editor (see there).
+  static let kitbagSecondaryText = UIColor { traits in
+    if traits.userInterfaceStyle == .dark { return UIColor.secondaryLabel.resolvedColor(with: traits) }
+    func grey(_ value: CGFloat) -> UIColor { UIColor(red: value, green: value, blue: value + 0.02, alpha: 1) }
+    return traits.accessibilityContrast == .high ? grey(0x3D / 255) : grey(0x5C / 255)
+  }
 }
 
 /// The colours of a theme in one appearance (light or dark).

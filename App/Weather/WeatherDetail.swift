@@ -366,13 +366,14 @@ struct WeatherMetricDetail: View {
       .chartXAxis {
         AxisMarks(values: .stride(by: .day, count: 2)) { _ in
           AxisGridLine().foregroundStyle(Color.primary.opacity(0.06))
-          AxisValueLabel(format: Date.FormatStyle(timeZone: calendar.timeZone).day(), centered: true)
+          AxisValueLabel(format: Date.FormatStyle(timeZone: calendar.timeZone).day(), centered: true).foregroundStyle(
+            Color.secondaryText)
         }
       }
       .chartYAxis {
         AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
           AxisGridLine().foregroundStyle(Color.primary.opacity(0.08))
-          AxisValueLabel()
+          AxisValueLabel().foregroundStyle(Color.secondaryText)
         }
       }
       .font(.caption2)
@@ -492,13 +493,14 @@ struct WeatherMetricDetail: View {
     .chartXAxis {
       AxisMarks(values: .stride(by: .hour, count: 3)) { _ in
         AxisGridLine().foregroundStyle(Color.primary.opacity(0.08))
-        AxisValueLabel(format: Date.FormatStyle(timeZone: calendar.timeZone).hour(), centered: false)
+        AxisValueLabel(format: Date.FormatStyle(timeZone: calendar.timeZone).hour(), centered: false).foregroundStyle(
+          Color.secondaryText)
       }
     }
     .chartYAxis {
       AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
         AxisGridLine().foregroundStyle(Color.primary.opacity(0.08))
-        AxisValueLabel()
+        AxisValueLabel().foregroundStyle(Color.secondaryText)
       }
     }
     .font(.caption2)

@@ -46,15 +46,15 @@ struct GPACourseEditor: View {
     NavigationStack {
       Form {
         Section {
-          TextField(text: $course.code) {
+          TextField(text: $course.code, prompt: Text("Code", tableName: "GPA").foregroundStyle(Color.secondaryText)) {
             Text("Code", tableName: "GPA")
           }
           .textInputAutocapitalization(.characters)
-          TextField(text: $course.title) {
+          TextField(text: $course.title, prompt: Text("Title", tableName: "GPA").foregroundStyle(Color.secondaryText)) {
             Text("Title", tableName: "GPA")
           }
           LabeledContent {
-            TextField(text: $creditsText, prompt: Text("–")) {
+            TextField(text: $creditsText, prompt: Text("–").foregroundStyle(Color.secondaryText)) {
               Text("Credits", tableName: "GPA")
             }
             .keyboardType(.decimalPad)
@@ -81,9 +81,12 @@ struct GPACourseEditor: View {
             Text("In the GPA", tableName: "GPA")
           }
         } footer: {
-          Text(
-            "A course left out of the GPA, or taken pass/fail, adds nothing to it; if it is passed it still earns its credits.",
-            tableName: "GPA")
+          Group {
+            Text(
+              "A course left out of the GPA, or taken pass/fail, adds nothing to it; if it is passed it still earns its credits.",
+              tableName: "GPA")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         if !isNew {
           Section {
@@ -93,9 +96,12 @@ struct GPACourseEditor: View {
               Text("Delete this course", tableName: "GPA")
             }
           } footer: {
-            if !course.meetings.isEmpty {
-              Text("It also has classes in the timetable, which go with it.", tableName: "GPA")
+            Group {
+              if !course.meetings.isEmpty {
+                Text("It also has classes in the timetable, which go with it.", tableName: "GPA")
+              }
             }
+            .foregroundStyle(Color.secondaryText)
           }
         }
       }

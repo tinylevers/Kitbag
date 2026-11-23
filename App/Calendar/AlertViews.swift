@@ -198,11 +198,17 @@ struct AlertEditor: View {
           }
           .pickerStyle(.segmented)
         } header: {
-          Text("How long before", tableName: "Calendar")
-        } footer: {
-          if hasTime != true, alert.unit.isWholeDays {
-            Text("Zero means on the day itself.", tableName: "Calendar")
+          Group {
+            Text("How long before", tableName: "Calendar")
           }
+          .foregroundStyle(Color.secondaryText)
+        } footer: {
+          Group {
+            if hasTime != true, alert.unit.isWholeDays {
+              Text("Zero means on the day itself.", tableName: "Calendar")
+            }
+          }
+          .foregroundStyle(Color.secondaryText)
         }
 
         if usesTimeOfDay {
@@ -216,9 +222,15 @@ struct AlertEditor: View {
               }
             }
           } header: {
-            Text("Time of day", tableName: "Calendar")
+            Group {
+              Text("Time of day", tableName: "Calendar")
+            }
+            .foregroundStyle(Color.secondaryText)
           } footer: {
-            Text("For a deadline with no time, the reminder comes at this time of the day.", tableName: "Calendar")
+            Group {
+              Text("For a deadline with no time, the reminder comes at this time of the day.", tableName: "Calendar")
+            }
+            .foregroundStyle(Color.secondaryText)
           }
         }
 
@@ -226,6 +238,7 @@ struct AlertEditor: View {
           Section {
             LabeledContent {
               Text(fire, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
+                .foregroundStyle(Color.secondaryText)
             } label: {
               Text("Reminds you", tableName: "Calendar")
             }

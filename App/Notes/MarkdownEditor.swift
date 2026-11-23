@@ -305,7 +305,7 @@ struct MarkdownEditor: UIViewRepresentable {
       let block = MarkdownBlock.parse(line)
       let markerRange = NSRange(location: range.location, length: block.markerLength)
       let content = NSRange(location: range.location + block.markerLength, length: range.length - block.markerLength)
-      let dim = UIColor.tertiaryLabel
+      let dim = UIColor.kitbagSecondaryText
       let accent = style.accent
 
       func hang() {
@@ -336,7 +336,7 @@ struct MarkdownEditor: UIViewRepresentable {
         }
         if done, content.length > 0 {
           storage.addAttributes(
-            [.strikethroughStyle: NSUnderlineStyle.single.rawValue, .foregroundColor: UIColor.secondaryLabel],
+            [.strikethroughStyle: NSUnderlineStyle.single.rawValue, .foregroundColor: UIColor.kitbagSecondaryText],
             range: content)
         }
       case .quote:
@@ -344,7 +344,7 @@ struct MarkdownEditor: UIViewRepresentable {
         storage.addAttribute(.foregroundColor, value: accent.withAlphaComponent(0.6), range: markerRange)
         if content.length > 0 {
           storage.addAttributes(
-            [.foregroundColor: UIColor.secondaryLabel, .font: bodyFont.withTraits(.traitItalic)], range: content)
+            [.foregroundColor: UIColor.kitbagSecondaryText, .font: bodyFont.withTraits(.traitItalic)], range: content)
         }
       }
       if content.length > 0 { styleInline(in: storage, range: content) }
@@ -375,7 +375,7 @@ struct MarkdownEditor: UIViewRepresentable {
 
     private func styleInline(in storage: NSTextStorage, range: NSRange) {
       let string = storage.string as NSString
-      let dim = UIColor.tertiaryLabel
+      let dim = UIColor.kitbagSecondaryText
       let accent = style.accent
 
       func addTrait(_ traits: UIFontDescriptor.SymbolicTraits, _ target: NSRange) {

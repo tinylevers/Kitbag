@@ -85,7 +85,7 @@ struct AttachmentTile: View {
       Text(attachment.name)
         .font(.caption2).lineLimit(2).multilineTextAlignment(.center).frame(width: side)
       Text(attachment.byteCount.formatted(.byteCount(style: .file)))
-        .font(.caption2).foregroundStyle(.tertiary)
+        .font(.caption2).foregroundStyle(Color.secondaryText)
     }
     .task(id: attachment.id) { thumbnail = await Thumbnails.image(for: attachment, at: url, side: side) }
     .accessibilityElement(children: .combine)

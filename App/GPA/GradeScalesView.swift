@@ -46,7 +46,10 @@ struct GradeScalesView: View {
               }
             }
           } header: {
-            Text("From a preset", tableName: "GPA")
+            Group {
+              Text("From a preset", tableName: "GPA")
+            }
+            .foregroundStyle(Color.secondaryText)
           }
         } label: {
           Label {
@@ -56,11 +59,17 @@ struct GradeScalesView: View {
           }
         }
       } header: {
-        Text("Your grade scales", tableName: "GPA")
+        Group {
+          Text("Your grade scales", tableName: "GPA")
+        }
+        .foregroundStyle(Color.secondaryText)
       } footer: {
-        Text(
-          "Write the grades your school gives and the points each is worth. A grade with no points is not part of the GPA. A preset is only a starting point: it becomes your own scale, which you can change.",
-          tableName: "GPA")
+        Group {
+          Text(
+            "Write the grades your school gives and the points each is worth. A grade with no points is not part of the GPA. A preset is only a starting point: it becomes your own scale, which you can change.",
+            tableName: "GPA")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
     }
@@ -149,19 +158,20 @@ private struct GradeScaleEditor: View {
     NavigationStack {
       Form {
         Section {
-          TextField(text: $name) {
+          TextField(text: $name, prompt: Text("Name", tableName: "GPA").foregroundStyle(Color.secondaryText)) {
             Text("Name", tableName: "GPA")
           }
         }
         Section {
           ForEach($rows) { $row in
             HStack(spacing: 10) {
-              TextField(text: $row.label) {
+              TextField(text: $row.label, prompt: Text("Grade", tableName: "GPA").foregroundStyle(Color.secondaryText))
+              {
                 Text("Grade", tableName: "GPA")
               }
               .textInputAutocapitalization(.characters)
               .frame(maxWidth: .infinity, alignment: .leading)
-              TextField(text: $row.points, prompt: Text("–")) {
+              TextField(text: $row.points, prompt: Text("–").foregroundStyle(Color.secondaryText)) {
                 Text("Points", tableName: "GPA")
               }
               .keyboardType(.decimalPad)
@@ -187,11 +197,17 @@ private struct GradeScaleEditor: View {
             }
           }
         } header: {
-          Text("Grades, best first", tableName: "GPA")
+          Group {
+            Text("Grades, best first", tableName: "GPA")
+          }
+          .foregroundStyle(Color.secondaryText)
         } footer: {
-          Text(
-            "Points count in the GPA. A grade with no points (pass, satisfactory, incomplete) is left out of it; its switch says whether it earns the credits.",
-            tableName: "GPA")
+          Group {
+            Text(
+              "Points count in the GPA. A grade with no points (pass, satisfactory, incomplete) is left out of it; its switch says whether it earns the credits.",
+              tableName: "GPA")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
       }
       .navigationTitle(Text("Grade scale", tableName: "GPA"))

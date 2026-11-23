@@ -40,7 +40,10 @@ struct LicensesView: View {
           Text("Creative Commons Attribution 4.0", tableName: "Licenses")
         }
       } header: {
-        Text("Data", tableName: "Licenses")
+        Group {
+          Text("Data", tableName: "Licenses")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
 
@@ -57,27 +60,33 @@ struct LicensesView: View {
           }
         }
       } header: {
-        Text("Software", tableName: "Licenses")
-      } footer: {
-        VStack(alignment: .leading, spacing: 8) {
-          Link(destination: AppLinks.source) {
-            Text("Source code", tableName: "Licenses").frame(minHeight: 44, alignment: .leading)
-          }
-          Text(
-            "Kitbag is free software: you can redistribute it and change it under the terms of the GNU General Public License, version 3. It has no third-party code.",
-            tableName: "Licenses")
-          // The notice the licence itself asks a program to show; it is the licence's own wording, so it is not translated.
-          Text(
-            verbatim:
-              "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
-          )
-          Text(
-            "The copy of Kitbag from the App Store is licensed to you under Apple's standard Licensed Application End User License Agreement. The source code is free software under the GNU General Public License, version 3.",
-            tableName: "Licenses")
-          Text(
-            "It was built with AI assistance. What it sends over the network is listed in the privacy policy.",
-            tableName: "Licenses")
+        Group {
+          Text("Software", tableName: "Licenses")
         }
+        .foregroundStyle(Color.secondaryText)
+      } footer: {
+        Group {
+          VStack(alignment: .leading, spacing: 8) {
+            Link(destination: AppLinks.source) {
+              Text("Source code", tableName: "Licenses").frame(minHeight: 44, alignment: .leading)
+            }
+            Text(
+              "Kitbag is free software: you can redistribute it and change it under the terms of the GNU General Public License, version 3. It has no third-party code.",
+              tableName: "Licenses")
+            // The notice the licence itself asks a program to show; it is the licence's own wording, so it is not translated.
+            Text(
+              verbatim:
+                "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
+            )
+            Text(
+              "The copy of Kitbag from the App Store is licensed to you under Apple's standard Licensed Application End User License Agreement. The source code is free software under the GNU General Public License, version 3.",
+              tableName: "Licenses")
+            Text(
+              "It was built with AI assistance. What it sends over the network is listed in the privacy policy.",
+              tableName: "Licenses")
+          }
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
     }

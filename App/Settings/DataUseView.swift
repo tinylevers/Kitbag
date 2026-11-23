@@ -18,9 +18,12 @@ struct DataUseView: View {
           Text("Save mobile data", tableName: "DataUse")
         }
       } footer: {
-        Text(
-          "Where the rhythm is Automatic, Kitbag waits twice as long between updates on mobile data and four times as long in Low Data Mode. A personal hotspot counts as mobile data.",
-          tableName: "DataUse")
+        Group {
+          Text(
+            "Where the rhythm is Automatic, Kitbag waits twice as long between updates on mobile data and four times as long in Low Data Mode. A personal hotspot counts as mobile data.",
+            tableName: "DataUse")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
 
@@ -105,9 +108,12 @@ struct DataUseView: View {
         }
       }
     } footer: {
-      Text(
-        "When this month's mobile data reaches the limit, Kitbag stops updating by itself on mobile data until next month. Updating by hand (pulling a screen down, a refresh button) still works.",
-        tableName: "DataUse")
+      Group {
+        Text(
+          "When this month's mobile data reaches the limit, Kitbag stops updating by itself on mobile data until next month. Updating by hand (pulling a screen down, a refresh button) still works.",
+          tableName: "DataUse")
+      }
+      .foregroundStyle(Color.secondaryText)
     }
     .listRowBackground(palette.card)
   }
@@ -133,19 +139,25 @@ struct DataUseView: View {
         Text("On mobile data", tableName: "DataUse")
       }
     } header: {
-      title
+      Group {
+        title
+      }
+      .foregroundStyle(Color.secondaryText)
     } footer: {
-      VStack(alignment: .leading, spacing: 4) {
-        Text(automaticText(for: source))
-        if let average = store.usage.averageRequest(source) {
-          Text("About \(Self.size(average)) each time, measured.", tableName: "DataUse")
-        }
-        if source == .weather {
-          Text(
-            "A search for a place is fetched when you ask, and follows the choice for mobile data.",
-            tableName: "DataUse")
+      Group {
+        VStack(alignment: .leading, spacing: 4) {
+          Text(automaticText(for: source))
+          if let average = store.usage.averageRequest(source) {
+            Text("About \(Self.size(average)) each time, measured.", tableName: "DataUse")
+          }
+          if source == .weather {
+            Text(
+              "A search for a place is fetched when you ask, and follows the choice for mobile data.",
+              tableName: "DataUse")
+          }
         }
       }
+      .foregroundStyle(Color.secondaryText)
     }
     .listRowBackground(palette.card)
   }
@@ -182,23 +194,30 @@ struct DataUseView: View {
       }
       row(L10n.string("Total", table: "DataUse"), usage.tally(inMonthOf: now, calendar: calendar), bold: true)
     } header: {
-      Text("Used this month", tableName: "DataUse")
-    } footer: {
-      VStack(alignment: .leading, spacing: 6) {
-        let previous = usage.tally(inMonthOf: lastMonth, calendar: calendar)
-        if previous.requests > 0 {
-          Text(
-            "Last month: Wi-Fi \(Self.size(previous.wifi)) · mobile \(Self.size(previous.mobile))", tableName: "DataUse"
-          )
-        }
-        let all = usage.tally()
-        Text(
-          "Since \(usage.since.formattedInLanguage(date: .abbreviated, time: .omitted)): Wi-Fi \(Self.size(all.wifi)) · mobile \(Self.size(all.mobile))",
-          tableName: "DataUse")
-        Text(
-          "Counted by Kitbag from what the network reports, headers included. iOS Settings > Cellular shows a little more and covers every app. Searching for a place is done by iOS and is not counted.",
-          tableName: "DataUse")
+      Group {
+        Text("Used this month", tableName: "DataUse")
       }
+      .foregroundStyle(Color.secondaryText)
+    } footer: {
+      Group {
+        VStack(alignment: .leading, spacing: 6) {
+          let previous = usage.tally(inMonthOf: lastMonth, calendar: calendar)
+          if previous.requests > 0 {
+            Text(
+              "Last month: Wi-Fi \(Self.size(previous.wifi)) · mobile \(Self.size(previous.mobile))",
+              tableName: "DataUse"
+            )
+          }
+          let all = usage.tally()
+          Text(
+            "Since \(usage.since.formattedInLanguage(date: .abbreviated, time: .omitted)): Wi-Fi \(Self.size(all.wifi)) · mobile \(Self.size(all.mobile))",
+            tableName: "DataUse")
+          Text(
+            "Counted by Kitbag from what the network reports, headers included. iOS Settings > Cellular shows a little more and covers every app. Searching for a place is done by iOS and is not counted.",
+            tableName: "DataUse")
+        }
+      }
+      .foregroundStyle(Color.secondaryText)
     }
     .listRowBackground(palette.card)
   }

@@ -78,11 +78,17 @@ struct DataSettings: View {
         }
       }
     } header: {
-      Text("Data", tableName: "Settings")
+      Group {
+        Text("Data", tableName: "Settings")
+      }
+      .foregroundStyle(Color.secondaryText)
     } footer: {
-      Text(
-        "One file with the timetable, deadlines, notes with their photos and files, and the settings. Send it to yourself by AirDrop or keep it in Files; opening it on another \(DeviceName.current) offers to restore it. Calendar subscriptions are left out because their addresses are secret.",
-        tableName: "Settings")
+      Group {
+        Text(
+          "One file with the timetable, deadlines, notes with their photos and files, and the settings. Send it to yourself by AirDrop or keep it in Files; opening it on another \(DeviceName.current) offers to restore it. Calendar subscriptions are left out because their addresses are secret.",
+          tableName: "Settings")
+      }
+      .foregroundStyle(Color.secondaryText)
     }
   }
 
@@ -91,13 +97,13 @@ struct DataSettings: View {
     Section {
       if folder.isSet {
         LabeledContent {
-          Text(folder.folderName ?? "")
+          Text(folder.folderName ?? "").foregroundStyle(Color.secondaryText)
         } label: {
           Text("Backup folder", tableName: "Settings")
         }
         if let last = folder.lastBackup {
           LabeledContent {
-            Text(last.formattedInLanguage(date: .abbreviated, time: .shortened))
+            Text(last.formattedInLanguage(date: .abbreviated, time: .shortened)).foregroundStyle(Color.secondaryText)
           } label: {
             Text("Last backup", tableName: "Settings")
           }
@@ -156,11 +162,17 @@ struct DataSettings: View {
         }
       }
     } header: {
-      Text("Backup folder", tableName: "Settings")
+      Group {
+        Text("Backup folder", tableName: "Settings")
+      }
+      .foregroundStyle(Color.secondaryText)
     } footer: {
-      Text(
-        "Pick a folder in iCloud Drive and Kitbag saves a dated backup there once a day, keeping the last ten. On another iPhone or iPad, pick the same folder and restore the newest one. This is not live sync: whichever device backed up last has the newest data.",
-        tableName: "Settings")
+      Group {
+        Text(
+          "Pick a folder in iCloud Drive and Kitbag saves a dated backup there once a day, keeping the last ten. On another iPhone or iPad, pick the same folder and restore the newest one. This is not live sync: whichever device backed up last has the newest data.",
+          tableName: "Settings")
+      }
+      .foregroundStyle(Color.secondaryText)
     }
   }
 }

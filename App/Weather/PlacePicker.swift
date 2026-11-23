@@ -40,7 +40,9 @@ struct PlacePicker: View {
           }
         }
       }
-      .kitbagSearchable(text: $query, prompt: Text("Search for a city", tableName: "Weather")) {
+      .kitbagSearchable(
+        text: $query, prompt: Text("Search for a city", tableName: "Weather").foregroundStyle(Color.secondaryText)
+      ) {
         Task {
           searching = true
           results = await store.search(query)

@@ -77,7 +77,7 @@ private struct DayCell: View {
           .scaledFont(16, weight: isToday ? .bold : .regular)
           // A month grid of seven narrow columns cannot hold the largest text; the Upcoming list beside it can.
           .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-          .foregroundStyle(isToday ? Color.white : (isInMonth ? Color.primary : Color.secondary.opacity(0.55)))
+          .foregroundStyle(isToday ? Color.white : (isInMonth ? Color.primary : Color.secondaryText))
           .frame(width: 32, height: 32)
           .background {
             if isToday {
@@ -102,11 +102,11 @@ private struct DayCell: View {
             if differentiateWithoutColor {
               Image(systemName: "checkmark").font(.system(size: 7, weight: .bold)).foregroundStyle(Color.secondaryText)
             } else {
-              Circle().fill(Color.secondary.opacity(0.4)).frame(width: 5, height: 5)
+              Circle().fill(Color.secondaryText.opacity(0.8)).frame(width: 5, height: 5)
             }
           }
           if hasExternal {
-            Circle().strokeBorder(Color.secondary, lineWidth: 1).frame(width: 5, height: 5)
+            Circle().strokeBorder(Color.secondaryText, lineWidth: 1).frame(width: 5, height: 5)
           }
         }
         .frame(height: differentiateWithoutColor ? 9 : 6)

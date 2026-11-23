@@ -46,11 +46,17 @@ struct NotificationPreferencesView: View {
           }
         }
       } header: {
-        Text("Deadlines", tableName: "Settings")
+        Group {
+          Text("Deadlines", tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       } footer: {
-        Text(
-          "Every deadline can have several reminders, set when you edit it. The morning time is used for deadlines with no time of day. Reminding again repeats at that time on the mornings after the day it was due, for deadlines you have not ticked off.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "Every deadline can have several reminders, set when you edit it. The morning time is used for deadlines with no time of day. Reminding again repeats at that time on the mornings after the day it was due, for deadlines you have not ticked off.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
 
@@ -65,9 +71,12 @@ struct NotificationPreferencesView: View {
           }
         }
       } footer: {
-        Text(
-          "Shows what iOS will actually deliver. iOS allows an app at most 64 waiting reminders, so Kitbag schedules the soonest ones and adds the rest each time it opens.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "Shows what iOS will actually deliver. iOS allows an app at most 64 waiting reminders, so Kitbag schedules the soonest ones and adds the rest each time it opens.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
 
@@ -87,18 +96,24 @@ struct NotificationPreferencesView: View {
             MutedCoursesView()
           } label: {
             LabeledContent {
-              Text(mutedSummary)
+              Text(mutedSummary).foregroundStyle(Color.secondaryText)
             } label: {
               Text("Courses", tableName: "Settings")
             }
           }
         }
       } header: {
-        Text("Classes", tableName: "Settings")
+        Group {
+          Text("Classes", tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       } footer: {
-        Text(
-          "Reminders are made for the next week of classes each time Kitbag runs, so they stop by themselves when a term ends.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "Reminders are made for the next week of classes each time Kitbag runs, so they stop by themselves when a term ends.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
 
@@ -115,11 +130,17 @@ struct NotificationPreferencesView: View {
           }
         }
       } header: {
-        Text("Quiet hours", tableName: "Settings")
+        Group {
+          Text("Quiet hours", tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       } footer: {
-        Text(
-          "A reminder that falls in these hours waits until they end, unless that would be after the thing is due.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "A reminder that falls in these hours waits until they end, unless that would be after the thing is due.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
 
@@ -128,11 +149,17 @@ struct NotificationPreferencesView: View {
           Text("Warn before the signature runs out", tableName: "Settings")
         }
       } header: {
-        Text("Signature", tableName: "Settings")
+        Group {
+          Text("Signature", tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       } footer: {
-        Text(
-          "Two days before, the evening before and the morning of the day Kitbag stops opening.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "Two days before, the evening before and the morning of the day Kitbag stops opening.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
     }
@@ -198,7 +225,10 @@ private struct MutedCoursesView: View {
           }
         }
       } footer: {
-        Text("Remind me before the classes of the courses that are on.", tableName: "Settings")
+        Group {
+          Text("Remind me before the classes of the courses that are on.", tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
     }
@@ -234,7 +264,7 @@ private struct DefaultAlertsView: View {
             DefaultAlertsEditor(kind: kind)
           } label: {
             LabeledContent {
-              Text(summary(kind)).multilineTextAlignment(.trailing)
+              Text(summary(kind)).multilineTextAlignment(.trailing).foregroundStyle(Color.secondaryText)
             } label: {
               Label {
                 Text(kind.title)
@@ -245,9 +275,12 @@ private struct DefaultAlertsView: View {
           }
         }
       } footer: {
-        Text(
-          "A new deadline starts with the reminders of its kind, and you can change them for that deadline. Deadlines you import from a calendar start with them too.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "A new deadline starts with the reminders of its kind, and you can change them for that deadline. Deadlines you import from a calendar start with them too.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
     }
@@ -274,9 +307,12 @@ private struct DefaultAlertsEditor: View {
       Section {
         AlertList(alerts: alerts, hasTime: nil, preferences: store.preferences)
       } footer: {
-        Text(
-          "For a deadline with no time of day, a reminder counted in hours or minutes comes on the day itself, at the morning reminder time.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "For a deadline with no time of day, a reminder counted in hours or minutes comes on the day itself, at the morning reminder time.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
       .listRowBackground(palette.card)
 
@@ -319,7 +355,7 @@ private struct PendingRemindersView: View {
     List {
       Section {
         LabeledContent {
-          Text("\(mine.count) of 64", tableName: "Settings")
+          Text("\(mine.count) of 64", tableName: "Settings").foregroundStyle(Color.secondaryText)
         } label: {
           Text("Kitbag's reminders", tableName: "Settings")
         }

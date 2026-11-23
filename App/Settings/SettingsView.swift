@@ -29,9 +29,15 @@ struct SettingsView: View {
             Text("Language", tableName: "Settings")
           }
         } header: {
-          Text("Language", tableName: "Settings")
+          Group {
+            Text("Language", tableName: "Settings")
+          }
+          .foregroundStyle(Color.secondaryText)
         } footer: {
-          Text("Applies to all of Kitbag.", tableName: "Settings")
+          Group {
+            Text("Applies to all of Kitbag.", tableName: "Settings")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
 
@@ -59,11 +65,17 @@ struct SettingsView: View {
           .pickerStyle(.segmented)
           .disabled(themes.theme.forcedScheme != nil)
         } header: {
-          Text("Theme", tableName: "Settings")
-        } footer: {
-          if themes.theme.forcedScheme != nil {
-            Text("This theme is always dark.", tableName: "Settings")
+          Group {
+            Text("Theme", tableName: "Settings")
           }
+          .foregroundStyle(Color.secondaryText)
+        } footer: {
+          Group {
+            if themes.theme.forcedScheme != nil {
+              Text("This theme is always dark.", tableName: "Settings")
+            }
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
 
@@ -71,7 +83,10 @@ struct SettingsView: View {
           AppIconPicker()
             .listRowInsets(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
         } header: {
-          Text("App icon", tableName: "Settings")
+          Group {
+            Text("App icon", tableName: "Settings")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
 
@@ -95,7 +110,10 @@ struct SettingsView: View {
             }
           }
         } header: {
-          Text("Today and tools", tableName: "Settings")
+          Group {
+            Text("Today and tools", tableName: "Settings")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
 
@@ -107,7 +125,7 @@ struct SettingsView: View {
             DataUseView()
           } label: {
             LabeledContent {
-              Text(dataUseSummary)
+              Text(dataUseSummary).foregroundStyle(Color.secondaryText)
             } label: {
               Label {
                 Text("Data usage", tableName: "DataUse")
@@ -117,9 +135,12 @@ struct SettingsView: View {
             }
           }
         } footer: {
-          Text(
-            "How much Kitbag downloads, and how often the weather and your calendars are updated on Wi-Fi and on mobile data.",
-            tableName: "DataUse")
+          Group {
+            Text(
+              "How much Kitbag downloads, and how often the weather and your calendars are updated on Wi-Fi and on mobile data.",
+              tableName: "DataUse")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
 
@@ -131,7 +152,7 @@ struct SettingsView: View {
 
         Section {
           LabeledContent {
-            Text(versionText)
+            Text(versionText).foregroundStyle(Color.secondaryText)
           } label: {
             Text("Version", tableName: "Settings")
           }
@@ -149,7 +170,10 @@ struct SettingsView: View {
             Text("Licences", tableName: "Licenses")
           }
         } header: {
-          Text("About", tableName: "Settings")
+          Group {
+            Text("About", tableName: "Settings")
+          }
+          .foregroundStyle(Color.secondaryText)
         }
         .listRowBackground(palette.card)
 
@@ -212,11 +236,17 @@ private struct SignatureSettings: View {
           }
         }
       } header: {
-        Text("Signature", tableName: "Settings")
+        Group {
+          Text("Signature", tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       } footer: {
-        Text(
-          "A build signed with a free Apple ID stops opening when this runs out, and is renewed by installing it again from the Mac.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "A build signed with a free Apple ID stops opening when this runs out, and is renewed by installing it again from the Mac.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
     }
   }
@@ -227,7 +257,7 @@ private struct SignatureSettings: View {
 
   private func row(_ title: LocalizedStringKey, _ value: Text) -> some View {
     LabeledContent {
-      value
+      value.foregroundStyle(Color.secondaryText)
     } label: {
       Text(title, tableName: "Settings")
     }
@@ -285,17 +315,23 @@ private struct NotificationSettings: View {
         }
       }
     } header: {
-      Text("Notifications", tableName: "Settings")
-    } footer: {
-      if testSent {
-        Text("It arrives in 5 seconds. Lock the screen to see how it looks there.", tableName: "Settings")
-      } else if status == .denied {
-        Text("Reminders cannot be shown until notifications are allowed in iOS Settings.", tableName: "Settings")
-      } else {
-        Text(
-          "Deadline reminders and the warning before the signature runs out are local notifications: they need no internet and arrive even when Kitbag is closed.",
-          tableName: "Settings")
+      Group {
+        Text("Notifications", tableName: "Settings")
       }
+      .foregroundStyle(Color.secondaryText)
+    } footer: {
+      Group {
+        if testSent {
+          Text("It arrives in 5 seconds. Lock the screen to see how it looks there.", tableName: "Settings")
+        } else if status == .denied {
+          Text("Reminders cannot be shown until notifications are allowed in iOS Settings.", tableName: "Settings")
+        } else {
+          Text(
+            "Deadline reminders and the warning before the signature runs out are local notifications: they need no internet and arrive even when Kitbag is closed.",
+            tableName: "Settings")
+        }
+      }
+      .foregroundStyle(Color.secondaryText)
     }
     .task { status = await scheduler.status() }
     .onChange(of: scenePhase) { _, phase in
@@ -484,9 +520,12 @@ private struct ToolsLayoutView: View {
         .onMove { layout.moveTools(from: $0, to: $1) }
         .listRowBackground(palette.card)
       } footer: {
-        Text(
-          "Drag to reorder. Turn a tool off to hide it from the list of tools. Settings always stays.",
-          tableName: "Settings")
+        Group {
+          Text(
+            "Drag to reorder. Turn a tool off to hide it from the list of tools. Settings always stays.",
+            tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
     }
     .environment(\.editMode, .constant(.active))
@@ -525,7 +564,10 @@ private struct TodayLayoutView: View {
         .onMove { layout.moveSections(from: $0, to: $1) }
         .listRowBackground(palette.card)
       } footer: {
-        Text("Drag to reorder. Turn a part off to hide it from Today.", tableName: "Settings")
+        Group {
+          Text("Drag to reorder. Turn a part off to hide it from Today.", tableName: "Settings")
+        }
+        .foregroundStyle(Color.secondaryText)
       }
     }
     .environment(\.editMode, .constant(.active))
