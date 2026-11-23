@@ -495,8 +495,9 @@ the disclosure chevrons (decorative), the tinted values of pickers and menus (th
 sheets. Not checked, so not claimed: the widgets in dark (not seen), and the weather symbol colours. **So the row stays "No, not
 yet".** To pass it, the iPhone's search would have to use Kitbag's own `SearchField` instead of `.searchable` (the iPad and Mac already
 do): **recommendation: do not**; the system search bar is a standard control, a copy of it is a workaround of the kind the author does
-not want, and the claim is optional. If the author wants the claim before 1.0, it is a small change that can be checked with a
-screenshot. `docs/accessibility.md` has the row.
+not want, and the claim is optional. **Decided by the master thread on 2026-11-22: the system search bar stays and "Sufficient Contrast"
+is not claimed.** The accessibility work stops here; what remains is the VoiceOver pass before the 1.0 submission, the support and
+privacy URLs, and WeatherKit and CloudKit after the membership. `docs/accessibility.md` has the row.
 
 ### 2026-11-22 (evening), the rest of the dark sweep
 
