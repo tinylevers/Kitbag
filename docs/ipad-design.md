@@ -28,12 +28,12 @@ Not in scope: new tools, new data, a Mac-native (AppKit or Catalyst) app, a Mac 
 | Home on a regular-width window | A sidebar (Today first, then the tools) and a detail pane, in a `NavigationSplitView`. The tile grid and the full-screen-cover-per-tool launcher stay for compact width. |
 | Today | Two columns (three for Bento on a very wide window), the sections placed in the chosen order into the shorter column. The five styles and the date header stay. |
 | Inside a tool | Where a list leads to a detail (Notes, Calendar, Timetable's courses) the two sit side by side when the detail pane is at least 640 pt wide; below that, the iPhone way (push). |
-| Guests (Headway, Mantissa) | Still opened full screen over everything. On a regular-width window both get the slim top bar for the house button, so it never covers the guest's own iPad toolbar. |
+| Guests (Routeline, Mantissa) | Still opened full screen over everything. On a regular-width window both get the slim top bar for the house button, so it never covers the guest's own iPad toolbar. |
 | Windows | One window. `UIApplicationSupportsMultipleScenes` stays off (section 8). |
 | Orientation | iPad: all four (required for multitasking). iPhone: portrait only, as now. |
 | Input | Keyboard shortcuts through SwiftUI `commands` (they show in the iPad shortcut overlay and the Mac menu bar), pointer hover and context menus, no new drag and drop. |
 | Widgets | Add the extra-large size on the iPad for the timetable and the deadlines. |
-| Version | 0.6.0, released after Headway and Mantissa have shipped iPad-ready tags and Kitbag pins them. |
+| Version | 0.6.0, released after Routeline and Mantissa have shipped iPad-ready tags and Kitbag pins them. |
 
 ## 3. The shell
 
@@ -64,7 +64,7 @@ both.
 **Detail.** The selected tool's own view (`TimetableView()`, `NotesView(initialNoteID:)`, …) is placed in the detail
 pane. Each already brings its own `NavigationStack`, title and toolbar, so most of the per-tool work is inside the tool.
 
-**Guests in the sidebar.** Selecting Headway or Mantissa does not put them in the detail pane; it presents the same
+**Guests in the sidebar.** Selecting Routeline or Mantissa does not put them in the detail pane; it presents the same
 full-screen cover as now, and the detail keeps showing the tool that was selected before. Closing the guest returns to
 it. The row carries a small "opens full screen" glyph so this is not a surprise.
 
@@ -207,7 +207,7 @@ languages change together.
   tapped button's frame. It also picks the first foreground-active scene, which is right while there is one window.
 - `fileImporter`, `fileExporter`, `PhotosPicker`, `ShareLink`: system UI, adapt by themselves (to check).
 
-## 5. The guests (Headway and Mantissa)
+## 5. The guests (Routeline and Mantissa)
 
 Each guest is a separate app built unchanged from a pinned tag (`docs/guests.md`). Its iPad layout is its own work, in its
 own repository; Kitbag's part is the frame around it.
@@ -218,14 +218,14 @@ own repository; Kitbag's part is the frame around it.
 - Gives both guests the **slim top bar** with the house button (`HomeButtonPlacement.topBar`, which Mantissa already uses).
   The floating corner button (`.corner`) sits at the top right over the guest's content; on the iPad a guest's navigation
   bar has its controls there, and the button would cover them. A bar of its own, taking 48 pt, covers nothing. On a
-  compact window each guest keeps the placement it has now (Headway corner, Mantissa bar), so the iPhone does not change.
+  compact window each guest keeps the placement it has now (Routeline corner, Mantissa bar), so the iPhone does not change.
   The bar can show the guest's name on the left; it is Kitbag's chrome, not the guest's.
 - Leaves every size decision to the guest: Split View, rotation and Stage Manager resize the cover, and the guest's own
   size classes switch it between its iPad and iPhone layouts.
 
 **What the guests must do (their repositories):** be universal, use their own size classes and not the idiom, work at one
 third width, not assume a status bar or a corner button, and keep unchanged what Kitbag reads: `@main` launch work
-(`HeadwayRuntime`, `MantissaRuntime` mirror it), Info.plist keys (iPad orientation keys are added to Kitbag's
+(the two guests' runtime classes mirror it), Info.plist keys (iPad orientation keys are added to Kitbag's
 `project.yml`, the table in `docs/guests.md`), resource names.
 
 **Order.** Kitbag pins a guest tag only after that tag is iPad-ready, so Kitbag's release is last. Kitbag's own screens can
@@ -300,7 +300,7 @@ release: the unsigned `.ipa` cannot be installed on a Mac.
 
 **Things to check, and what I expect to find missing or different:**
 
-- **`GuestShims`.** Both are Objective-C runtime exchanges: `UNUserNotificationCenter.add` (Headway's icon) and
+- **`GuestShims`.** Both are Objective-C runtime exchanges: `UNUserNotificationCenter.add` (Routeline's icon) and
   `Bundle.infoDictionary` (the guest's version). The second ran for *every* bundle in the process and returned a Swift
   dictionary, which crashed the app when the keyboard came up on an iPhone (fixed in 0.5.2). A Mac loads many more bundles
   (text input, panels, accessibility), so this is where a regression would show: type in every text field, open the file
@@ -311,15 +311,15 @@ release: the unsigned `.ipa` cannot be installed on a Mac.
   is wrong there and on the iPad; see Settings above.
 - **App Group, keychain group.** The widgets and the subscription URLs depend on them; to check that they work for a
   Designed-for-iPad run, and what happens to the widgets on the Mac (probably nothing to show).
-- **Location.** Weather "follow my location" and Headway use `CLLocationManager`; the Mac answers from Wi-Fi, with its own
+- **Location.** Weather "follow my location" and Routeline use `CLLocationManager`; the Mac answers from Wi-Fi, with its own
   permission prompt. To check the prompt text and the denied path.
 - **Alternate app icons.** `supportsAlternateIcons` is guarded in `SettingsView.swift` (read); on the Mac it is probably false,
   so the section should be hidden, not show an error. To check.
 - **Backup folder.** A folder in iCloud Drive chosen with `fileImporter(.folder)` and a stored bookmark. To check that the
   bookmark resolves on the Mac, and that the daily backup runs while the app is open (a Mac app is not woken in the
   background like an iPhone app).
-- **Background work.** `UIBackgroundModes: fetch` and Headway's `BGTaskScheduler` watch are iPhone mechanisms. Missing on
-  the Mac; write down what Headway's route watching then does (Headway's statement).
+- **Background work.** `UIBackgroundModes: fetch` and Routeline's `BGTaskScheduler` watch are iPhone mechanisms. Missing on
+  the Mac; write down what Routeline's route watching then does (Routeline's statement).
 - **Haptics, motion sensors, camera.** Kitbag's own code uses none (searched: no haptic, motion or camera API). Photos come
   from `PhotosPicker`. The guests are checked in their own repositories; what the Mac lacks is written in the
   release notes only for what was seen.

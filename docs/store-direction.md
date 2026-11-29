@@ -7,7 +7,7 @@ about Apple's services that were not read from Apple's own pages are marked **un
 
 ## The direction
 
-1. Stop embedding Headway (now Routeline) and Mantissa. They stay separate apps, promoted from Settings > About.
+1. Stop embedding Routeline and Mantissa. They stay separate apps, promoted from Settings > About.
 2. Weather: Apple WeatherKit instead of Open-Meteo, a chosen place instead of the device location.
 3. Sync between the author's iPhone and iPad with CloudKit (private database).
 4. Limits: no subscriptions, no ads. Mantissa and Routeline are submitted first and are not delayed by this; Kitbag is third.
@@ -20,11 +20,11 @@ of other apps).
 
 | Fact | Where |
 |---|---|
-| The guests are 334 files, 34 MB: Headway 30 MB (a Madison map, bus feed archive, MapLibre), Mantissa 2.9 MB | `Guests/` |
+| The guests are 334 files, 34 MB: Routeline 30 MB (a Madison map, bus feed archive, MapLibre), Mantissa 2.9 MB | `Guests/` |
 | Three more bundle products come from them: two frameworks (`dev.kosuke.kitbag.headwayguest`, `.mantissaguest`) and the MapLibre package | `project.yml` |
-| Guest code in the app: `App/Guests/*` (3 files), `App/Support/GuestShims.swift` (swaps `Bundle.infoDictionary`, the cause of the 0.5.2 note-editing crash), notification branding for Headway's reminders, the Headway section of Data use, licence rows, two tiles, "From Headway" in reminder choices, `Sources/KitbagCore/GuestNotifications.swift` + `GuestVersionRule.swift` and their tests, `docs/guests.md`, `tools/{fetch,sync}_guests.sh`, `guest_versions.py`, `merge_guest_strings.py` | `git grep -lE "Guest\|Headway\|Mantissa"` |
-| Location is asked for in two places: Headway's rider position and Kitbag's own "weather where you are" (`LocationProvider`) | `Info.plist`, `App/Weather/WeatherStore.swift` |
-| `UIBackgroundModes: fetch` and `BGTaskSchedulerPermittedIdentifiers: dev.kosuke.headway.watch` exist only for Headway | `Info.plist` |
+| Guest code in the app: `App/Guests/*` (3 files), `App/Support/GuestShims.swift` (swaps `Bundle.infoDictionary`, the cause of the 0.5.2 note-editing crash), notification branding for Routeline's reminders, the Routeline section of Data use, licence rows, two tiles, its entry in the reminder choices, `Sources/KitbagCore/GuestNotifications.swift` + `GuestVersionRule.swift` and their tests, `docs/guests.md`, `tools/{fetch,sync}_guests.sh`, `guest_versions.py`, `merge_guest_strings.py` | `git grep -lE "Guest\|<the two app names>"` |
+| Location is asked for in two places: Routeline's rider position and Kitbag's own "weather where you are" (`LocationProvider`) | `Info.plist`, `App/Weather/WeatherStore.swift` |
+| `UIBackgroundModes: fetch` and `BGTaskSchedulerPermittedIdentifiers: dev.kosuke.headway.watch` exist only for Routeline (the identifier carries its previous name) | `Info.plist` |
 | Weather comes from `api.open-meteo.com` (7 past days, 10 forecast days; current, hourly with 15 fields, daily with 17), places from `geocoding-api.open-meteo.com`; credit "Open-Meteo.com, CC BY 4.0" | `Sources/KitbagCore/Weather.swift`, `WeatherView.swift:316` |
 | Weather is shown on the Weather screen and on Today (Bento, Editorial, Compact, parts); the widgets show no weather | `App/Today/*`, `Widgets/` |
 | All data is local JSON in Application Support: `timetables.json` (timetables, courses, meetings, grades), `deadlines.json`, `notes.json` + `Attachments/<note>/`; settings in UserDefaults (`kitbag.*`, `weather.*`); calendar feed addresses in the keychain | `App/Support/AppFiles.swift`, `BackupManager.swift`, `Keychain.swift` |
@@ -49,14 +49,14 @@ only be needed for builds signed with a free Apple ID.
 ## Step 1: remove the guests
 
 **Delete:** everything in the "Guest code" row above, the `Guests/` folder, the two framework targets, the MapLibre package,
-the guest resource lines in `project.yml`, `UIBackgroundModes: fetch`, the Headway task identifier,
+the guest resource lines in `project.yml`, `UIBackgroundModes: fetch`, Routeline's task identifier,
 `NSLocationWhenInUseUsageDescription` (not in step 1: the weather still uses it until step 2a, so in step 1 only its text
 changes, to the weather alone),
-the two home tiles, the Headway part of Data use, the Headway/Mantissa/MapLibre/OSM/Noto licence rows and
-`THIRD_PARTY.md` entries, and the Headway and Mantissa paragraphs of `PRIVACY.md`.
+the two home tiles, the Routeline part of Data use, the Routeline/Mantissa/MapLibre/OSM/Noto licence rows and
+`THIRD_PARTY.md` entries, and the Routeline and Mantissa paragraphs of `PRIVACY.md`.
 
 **Simplifies:** the `Bundle.infoDictionary` swap and the notification-icon branding go away, so does the class of bug behind the
-note-editing crash fixed in 0.5.2 and the `RootView` name clash that broke Headway on the Mac. `ModuleID` loses `isKitbagTool`
+note-editing crash fixed in 0.5.2 and the `RootView` name clash that broke Routeline on the Mac. `ModuleID` loses `isKitbagTool`
 and `guestName`; the full-screen cover with a house button stays only if a Kitbag tool still needs it (none does today).
 
 **Keep:** the widgets, the App Group, the backup file format (`BackupManager` already leaves guests out).
@@ -69,7 +69,7 @@ page; whether it is installed is asked of iOS on the device (`canOpenURL`, `LSAp
 constant that is `nil` until then), so nothing points at a page that does not exist. No tile among the tools, no embedded
 content, no use of their data (App Review 2.5.8 and 5.1.2). The listing and the review notes name the two apps and do not call the row a list of other apps (the master thread corrected the wording the same day; the row has no heading).
 
-**Data of the guests:** Headway wrote its own files into Kitbag's storage. Proposal: no migration (Routeline is a different
+**Data of the guests:** Routeline, under its previous name, wrote its own files into Kitbag's storage. Proposal: no migration (Routeline is a different
 app with a different bundle identifier and cannot read them) and one line in the release notes. The files are listed before
 the code is deleted, so that the first launch of the new version can remove them and not leave 30 MB of dead cache behind.
 
@@ -186,7 +186,7 @@ Keychain (`kSecAttrSynchronizable`) is left out of this step. Subscribed events 
 
 iCloud with CloudKit (container `iCloud.dev.kosuke.kitbag`), Push Notifications (`aps-environment`), and
 `UIBackgroundModes: remote-notification`. So the Info.plist does not end up with *no* background mode: `fetch` leaves with
-Headway and `remote-notification` arrives with sync. That must be explained in the review notes (2.5.4: it is the
+Routeline and `remote-notification` arrives with sync. That must be explained in the review notes (2.5.4: it is the
 CloudKit change notification, not a polling task).
 
 ### Schema and release procedure
@@ -264,7 +264,7 @@ risk, so they go first and can be released as free-signed builds while the membe
 1. **Drop "follow my location"** (recommended: yes). It removes the last permission and the weather becomes the campus.
 2. **Sync is asked once, not switched on** (recommended), and starts per device from Settings.
 3. **What syncs:** content only; appearance and reminder choices stay per device (recommended).
-4. **No migration of Headway's files** (recommended), release notes say so.
+4. **No migration of Routeline's files** (recommended), release notes say so.
 5. **Order as in the table**, with 3 and 4 waiting for the membership (recommended). The membership is the author's act
    and is already on the path for the first two submissions.
 
@@ -307,7 +307,7 @@ Dated records of the checks. Each says what was run and what came of it; "not ru
 
 What changed: `Guests/`, the two guest framework targets and the MapLibre package are out of `project.yml`; `App/Guests/*`,
 `GuestShims.swift`, `GuestNotifications.swift`, `GuestVersionRule.swift` and their tests, `docs/guests.md` and the five guest
-tools are deleted; `ModuleID` has the six tools only; `Info.plist` lost `UIBackgroundModes: fetch` and the Headway task
+tools are deleted; `ModuleID` has the six tools only; `Info.plist` lost `UIBackgroundModes: fetch` and Routeline's task
 identifier; the location purpose string now names the weather only; the notification budget is the whole 64; Settings > About
 has no guest versions, and gains the privacy-policy, support and "More from the author" rows (each shown only when its address
 or store number is set; none is today). Added: `LegacyGuestData` (KitbagCore) and `LegacyGuestCleanup` (app), run once.
@@ -315,7 +315,7 @@ or store number is set; none is today). Added: `LegacyGuestData` (KitbagCore) an
 - Checked: `swift test` passes; `swift-format lint --strict` clean; debug build for the simulators with no warnings of
   Kitbag's own; the iPhone and iPad simulators show Today (three styles), Timetable, Notes, Settings in English and Japanese
   with six tools, no guest tile, no "Opens full screen" arrow, and About with Version and Licences only.
-- Checked: the cleanup, on a simulator that really held Headway's leftovers (a 7.3 MB `mmt_gtfs.zip`, `angleUnit`,
+- Checked: the cleanup, on a simulator that really held Routeline's leftovers (a 7.3 MB `mmt_gtfs.zip`, `angleUnit`,
   `dataUsage.v1`): after one launch the file and the keys are gone and `kitbag.legacyGuestCleanup.v1` is set. The identifier and
   key lists are unit-tested to contain nothing Kitbag owns.
 - **Not checked:** the removal of pending and delivered notifications that start with `headway.` (no such notification existed

@@ -9,7 +9,7 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
 - Purpose: gather what a university student needs every day in one app: a Today screen (weather, next class, pinned
   notes, deadlines) and the tools themselves (timetable, GPA, deadlines and calendar, notes, weather). One app, so a free
   Apple ID's limit of three installed apps costs one slot (each is signed for 7 days, see below). Until 0.7.0 the author's
-  Headway and Mantissa also ran inside it as guests; they are separate apps now (`docs/store-direction.md`).
+  Routeline and Mantissa also ran inside it as guests; they are separate apps now (`docs/store-direction.md`).
   Wording rule (App Review 2.5.8): in the app, the README and the review notes, say "Today" and "the tools", never
   "home screen" or "launcher" for Kitbag's own screens (iOS's Home Screen, where the widgets live, is the system's).
 - Intended users: any student, at any school (the author first, who built it for the everyday use of a student); anyone who builds the project themselves. Nothing in the app is tied to a school or a city: the grading scales are named by their grades and the weather place is the person's own.
@@ -39,7 +39,7 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
 - The author's iPhone runs iOS 18.6.2, so the deployment target stays iOS 17 and anything newer needs
   `#available`. Liquid Glass does not exist there: the look is built from materials, gradients and type.
 - Stack: SwiftUI, iOS 17+, XcodeGen (`project.yml`; the `.xcodeproj` is not committed). The app is in Swift 5 mode and
-  the logic package `KitbagCore` in Swift 6, as in Mantissa and Headway. Kitbag has no third-party dependency.
+  the logic package `KitbagCore` in Swift 6, as in Mantissa and Routeline. Kitbag has no third-party dependency.
 - Versions: SemVer `0.MINOR.PATCH`. After a batch of commits raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `project.yml`
   (a feature or visible change: the next minor; fixes only: the next patch), commit that, and make an annotated `vX.Y.Z` tag
   that says what changed. Tags stay local until the repository is pushed to `tinylevers`. 1.0.0 is the author's to decide.
@@ -76,7 +76,7 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
     `version`. `Tests/KitbagCoreTests/` uses invented data only (209 tests).
   - `App/KitbagApp.swift`: entry point; creates the stores (`TimetableStore`, `DeadlineStore`, `NoteStore`, `WeatherStore`,
     `SubscriptionStore`) at launch, removes what the guests left behind once (`LegacyGuestCleanup`, with the names in
-    `KitbagCore/LegacyGuestData`: Headway's cached timetable and settings and its pending notifications; Mantissa's
+    `KitbagCore/LegacyGuestData`: the cached timetable and settings and the pending notifications that Routeline left under its previous name; Mantissa's
     `history.json` is the person's own and stays), and refreshes the weather and the stale subscriptions when the app
     becomes active.
   - `App/Theme/`: `Theme` (five themes: Ivory, Slate, Midnight, Forest, System; each has a light and a dark palette,
@@ -202,7 +202,7 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
     that deadline's pending notifications, or schedules `kitbag.snooze.<id>` from the same content. iOS starts Kitbag in the
     background just for a button, with no screen, so `KitbagApp.init` (not a `.task`) makes the stores, wires the deadlines
     to the terms and the preferences, and sets the delegate (in a `@State` initial value the handler came too late once, when
-    Headway installed its own after Kitbag's, and no button ever arrived). Test with `xcrun simctl push <udid> dev.kosuke.kitbag file.apns` (an `aps` alert with
+    Routeline installed its own after Kitbag's, and no button ever arrived). Test with `xcrun simctl push <udid> dev.kosuke.kitbag file.apns` (an `aps` alert with
     `"category": "kitbag.deadline"` and top-level `deadlineID` and `morning`), long-press the banner, and read the app's
     log (`log show --info --predicate 'subsystem == "dev.kosuke.kitbag"'`). An unsigned simulator build has no App Group, so
     the widget copy is not written there.
