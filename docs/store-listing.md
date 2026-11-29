@@ -69,8 +69,8 @@ Kitbag is free software (GPL-3.0). Source code: https://github.com/tinylevers/Ki
 | Age rating | 4+ (no objectionable content; no content is shared with other people) |
 | Price | Free, no in-app purchases, no ads (the author's decision, stated in `docs/store-direction.md`) |
 | Copyright | 2026 Kosuke Satake |
-| Support URL | **to be decided** (the author chooses where the support page lives); then set in `App/Support/AppLinks.swift` |
-| Privacy policy URL | **to be decided**; the policy is `PRIVACY.md`, to be published as a web page; then set in `AppLinks.swift` |
+| Support URL | https://tinylevers.pages.dev/kitbag/support/ (also in `App/Support/AppLinks.swift`, which shows the About row) |
+| Privacy policy URL | https://tinylevers.pages.dev/kitbag/privacy/ (also in `AppLinks.swift`); the policy text is `PRIVACY.md` |
 | Marketing URL | optional; none |
 | Export compliance | No non-exempt encryption (`ITSAppUsesNonExemptEncryption` is `NO`) |
 | Content rights | All content is the author's or invented (demo data); Apple Weather and Apple Maps search are Apple's own services |

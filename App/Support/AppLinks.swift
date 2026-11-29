@@ -7,7 +7,7 @@ enum AppLinks {
   /// the address is opened in the browser only when the person taps it.
   static let source = URL(string: "https://github.com/tinylevers/Kitbag")!
   /// The privacy policy (App Review Guidelines 5.1.1(i): a link in the app as well as in the store listing).
-  static let privacyPolicy: URL? = nil
+  static let privacyPolicy: URL? = URL(string: "https://tinylevers.pages.dev/kitbag/privacy/")
   /// Where a person can get help or report a problem (guideline 1.5).
-  static let support: URL? = nil
+  static let support: URL? = URL(string: "https://tinylevers.pages.dev/kitbag/support/")
 }
