@@ -52,7 +52,7 @@ PRIVATE
 No account, no ads, no tracking, no subscription. Your timetable, deadlines, notes and grades stay on your devices **[after 3]**
 (and in your own iCloud, if you turn sync on). Kitbag never asks where you are. English and Japanese.
 
-Kitbag is free software (GPL-3.0). Source code: https://github.com/kosuke-apps/Kitbag
+Kitbag is free software (GPL-3.0). Source code: https://github.com/tinylevers/Kitbag
 
 ## Keywords (100 characters at most, comma-separated, no spaces after commas, no names of other apps or companies)
 

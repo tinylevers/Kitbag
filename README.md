@@ -7,10 +7,10 @@
 <p align="center"><b>A student's everyday tools in one iPhone and iPad app: timetable, deadlines, notes, GPA and weather, brought together on a Today screen.</b></p>
 
 <p align="center">
-  <a href="https://github.com/kosuke-apps/Kitbag/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/tinylevers/Kitbag/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="PRIVACY.md">Privacy</a> &nbsp;·&nbsp;
-  <a href="https://github.com/kosuke-apps">More apps</a>
+  <a href="https://github.com/tinylevers">More apps</a>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@ Kitbag is not in the App Store. Each release is an unsigned `.ipa`, on purpose: 
 sideloading tool such as AltStore or Sideloadly. The author has not tried this route; the details, the limits of a free
 Apple ID and the way the author installs it are under [Install in detail](#install-in-detail).
 
-1. Download `Kitbag-x.y.z-unsigned.ipa` and its `.sha256` from the [latest release](https://github.com/kosuke-apps/Kitbag/releases/latest).
+1. Download `Kitbag-x.y.z-unsigned.ipa` and its `.sha256` from the [latest release](https://github.com/tinylevers/Kitbag/releases/latest).
 2. Check the file: `shasum -a 256 -c Kitbag-x.y.z-unsigned.ipa.sha256`.
 3. Open the `.ipa` in the sideloading tool and install it on your iPhone.
 
@@ -97,7 +97,7 @@ This app was built with the help of Claude (Anthropic) through Claude Code; desi
 Apple only runs signed apps, so there are two ways.
 
 **Take a release build (no build needed, but a second tool is).** Each
-[release](https://github.com/kosuke-apps/Kitbag/releases) has an unsigned `Kitbag-<version>-unsigned.ipa` and its
+[release](https://github.com/tinylevers/Kitbag/releases) has an unsigned `Kitbag-<version>-unsigned.ipa` and its
 checksum. Check the download with `shasum -a 256 -c Kitbag-<version>-unsigned.ipa.sha256`, then install the `.ipa` with a
 sideloading tool that signs with your own Apple ID, such as [AltStore](https://altstore.io) or
 [Sideloadly](https://sideloadly.io). The file is deliberately unsigned, so it carries no signature of mine. With a free
@@ -157,5 +157,5 @@ a simulator. `AGENTS.md` has the file-by-file map. `docs/ipad-design.md` explain
 Kitbag is free software under the GNU General Public License, version 3 (GPL-3.0): Copyright (c) 2026 Kosuke Satake
 (see [LICENSE](LICENSE)). Third-party material is listed in `THIRD_PARTY.md`.
 
-Kitbag is the official name of this project and <https://github.com/kosuke-apps/Kitbag> its official source;
+Kitbag is the official name of this project and <https://github.com/tinylevers/Kitbag> its official source;
 forks use another name. The iPhone app on the App Store is offered under Apple's standard end user licence agreement.

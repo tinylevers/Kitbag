@@ -37,7 +37,7 @@ them. It does not contain or load other apps, and it has no place for links or a
 ## Content and rights
 
 - All screenshots and sample data are invented. The weather data **[after 2b]** is Apple's. The source code is free software
-  (GPL-3.0) at https://github.com/kosuke-apps/Kitbag; the copy from the App Store is under Apple's standard Licensed Application End
+  (GPL-3.0) at https://github.com/tinylevers/Kitbag; the copy from the App Store is under Apple's standard Licensed Application End
   User License Agreement (stated in the app, in Settings > About > Licences).
 - No other developer's app, name or icon is used. The only reference to other apps is a fixed row of two under the tools: the real icon
   and name of the author's own Routeline and Mantissa (named as such, with no heading and not as a list of other apps). Tapping one leaves
