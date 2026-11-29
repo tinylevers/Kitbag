@@ -20,7 +20,8 @@ below).
   and shown by iOS. Kitbag does not use push notifications.
 - **Widgets** read a copy of the timetable, deadlines and theme that Kitbag keeps in an App Group folder shared only with
   Kitbag's own widgets.
-- **Backups** (Settings > Data) are files you create and send yourself (AirDrop, Files). Kitbag never uploads them.
+- **Backups** (Settings > Data) are files you create and send yourself (AirDrop, Files), or, if you choose a backup folder, a dated file
+  that Kitbag writes into that folder once a day. Kitbag never uploads them; a folder in iCloud Drive is synced by iOS, as any file there is.
 
 ## What goes over the network
 
@@ -43,7 +44,24 @@ Kitbag sends the weather and calendar requests through a session that keeps noth
 - **Location:** none. Kitbag does not ask for it.
 - **Notifications** (optional, asked for the first time a reminder is scheduled): reminders and the signature warning.
 - **Photos:** none. Photos are chosen with the system picker, which gives Kitbag only the pictures you pick.
-- **Files:** Kitbag reads only the files you pick (to import a timetable, a calendar file, a backup, or to attach).
+- **Files:** Kitbag reads only the files you pick (to import a timetable, a calendar file, a backup, or to attach). If you choose a backup
+  folder, it writes the dated backups into that folder and nowhere else.
+
+## Keeping, deleting and withdrawing
+
+Everything Kitbag stores (notes with their photos and files, timetable, grades, deadlines, settings and the last weather forecast) is on
+your phone, and in the space shared with its widgets, until you remove it: delete items in the app, or delete the app to remove all of it
+except the two things below.
+
+- **Calendar addresses** are in the iOS keychain, and iOS can keep keychain items after an app is deleted. Remove each subscription in
+  Kitbag (Calendar) before you delete the app.
+- **Backups you saved** stay where you saved them until you delete them: a file you exported, and the dated files in a backup folder you
+  chose (Kitbag keeps the newest ten there and removes the older ones it made; "Stop backing up to a folder" in Settings > Data stops it
+  and leaves the files). A backup of the whole phone made with iCloud or a computer holds a copy of Kitbag's data until you delete that
+  backup.
+
+The author holds no copy and runs no account, so there is nothing to ask the author to delete. You can withdraw the notifications
+permission at any time in iOS Settings > Kitbag.
 
 ## Contact
 
