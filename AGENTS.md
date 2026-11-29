@@ -252,7 +252,7 @@ project. Where it is going (the App Store, WeatherKit, CloudKit sync) is in `doc
     `tools/make_icon.swift`).
   - `Local/` (not committed): the author's own files, for example `timetable-2026-fall.json`, the author's real
     timetable. Put it on a device through Timetable > menu > Import a file; into a simulator with the command below.
-  - `tools/`: `make_icons.swift`, `add_strings.py`, `capture_screens.sh` and `compare_screens.sh` (the same screens from two builds, compared pixel by pixel), `demo_data.py` (invented data for them), `refresh_device.sh` and `install_refresh_agent.sh` (the signature), `make_unsigned_ipa.sh` (the release file).
+  - `tools/`: `make_icons.swift`, `add_strings.py`, `capture_screens.sh` and `compare_screens.sh` (the same screens from two builds, compared pixel by pixel), `demo_data.py` (invented data for them), `refresh_device.sh` and `install_refresh_agent.sh` (the signature), `make_unsigned_ipa.sh` (an unsigned Release build for a developer's own check, with a scan for paths of the machine; Kitbag is distributed through the App Store only, so it is not attached to a Release).
 - Constraints: strings are localized (English base, Japanese), always through a named table, never `String(localized:)`.
   A `Guests/` folder may still be on a machine from before 0.7.0: it is ignored by Git and nothing uses it.
 

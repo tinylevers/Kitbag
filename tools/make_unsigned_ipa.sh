@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Build the release file: an iPhone app with no signature at all, as a zip called Kitbag-<version>-unsigned.ipa, and its SHA-256.
+# A developer's check, not a way to publish: builds a Release iPhone app with no signature, as a zip called
+# Kitbag-<version>-unsigned.ipa and its SHA-256 in build/release/, and stops if anything of this machine (a path under
+# /Users or $HOME) is left in the payload. Kitbag is distributed through the App Store only, so this file is not attached to
+# a Release; the earlier Releases that have one stay as history.
 #
 #   tools/make_unsigned_ipa.sh        # writes build/release/
 #
-# Apple only runs signed apps, so this file does not run as it is: a sideloading tool (AltStore, Sideloadly) signs it with
-# the Apple ID of whoever installs it. Nothing of the author's is in it. `xcodegen generate` must have been run.
+# Apple only runs signed apps, so the file does not run as it is. `xcodegen generate` must have been run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
