@@ -65,4 +65,4 @@ permission at any time in iOS Settings > Kitbag.
 
 ## Contact
 
-Questions: use the support page, https://tinylevers.pages.dev/kitbag/support/.
+Questions about privacy: use the contact form at https://tinylevers.pages.dev/kitbag/support/.
