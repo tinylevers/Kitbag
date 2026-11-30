@@ -11,8 +11,8 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.8.6"
-    CURRENT_PROJECT_VERSION: "21"
+    MARKETING_VERSION: "0.8.7"
+    CURRENT_PROJECT_VERSION: "22"
 packages:
   # Kitbag's own logic (timetable model and queries), tested on the Mac with `swift test`.
   Kitbag:
