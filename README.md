@@ -6,6 +6,8 @@
 
 <p align="center"><b>A student's everyday tools in one iPhone and iPad app: timetable, deadlines, notes, GPA and weather, brought together on a Today screen.</b></p>
 
+Website: <https://tinylevers.pages.dev/kitbag/>
+
 <p align="center">
   <a href="https://github.com/tinylevers/Kitbag/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
