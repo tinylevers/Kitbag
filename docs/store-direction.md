@@ -510,7 +510,7 @@ faded with opacity, and the widgets. Fixed in 0.8.8, measured on the same screen
 - the low temperature of a past day in the weather, 2.96 to 6.28 (dark 3.23 to 5.67); the Feels row of a past hour, 2.65 to 6.27 (dark 2.91 to 5.37);
 - the day numbers of the metric sheet's calendar, 3.89 to 12.30; a class that is over and a term outside the GPA are no longer faded as a whole;
 - the widgets, which were photographed on a Home Screen in light and dark for the first time (the system's grey 3.3:1 in light, the faded labels 3.2 and
-  3.9:1 in dark): now `Color.secondaryText` and 0.8.
+  3.9:1 in dark): now `Color.secondaryText` and 0.8 (0.9 for the Timetable widget's "Next" label, which measured 4.48:1 at 0.8 and is now 5.15).
 
 Hit areas under 44 pt were found and enlarged: the month arrows (13x17 pt), "Add a course", "Term options", the GPA course rows and grade menus, and the
 "mark as done" circle (20 pt, with a 44 pt target and no change of layout). The audit's hit-area issues on the calendar, GPA and timetable went from 21 to 0.
