@@ -499,6 +499,30 @@ not want, and the claim is optional. **Decided by the master thread on 2026-11-2
 is not claimed.** The accessibility work stops here; what remains is the VoiceOver pass before the 1.0 submission, the support and
 privacy URLs, and WeatherKit and CloudKit after the membership. `docs/accessibility.md` has the row.
 
+### 2026-12-06, readable text and 44 pt tap targets, version 0.8.8
+
+Apple's accessibility audit (`performAccessibilityAudit`) was run on 28 screens in the simulator, from a scratch copy of the project with UI tests (not in
+this repository), together with measuring each flagged element in its screenshot. It found no missing label, trait or description. It found what the
+earlier contrast checks had missed (`docs/accessibility.md` had said that everything met 4.5:1, which was wrong): a course colour used as text, whole cells
+faded with opacity, and the widgets. Fixed in 0.8.8, measured on the same screens before and after (light, then dark):
+
+- the credits badge of a course card, 2.93 to 16.69 (dark 3.99 to 11.64);
+- the low temperature of a past day in the weather, 2.96 to 6.28 (dark 3.23 to 5.67); the Feels row of a past hour, 2.65 to 6.27 (dark 2.91 to 5.37);
+- the day numbers of the metric sheet's calendar, 3.89 to 12.30; a class that is over and a term outside the GPA are no longer faded as a whole;
+- the widgets, which were photographed on a Home Screen in light and dark for the first time (the system's grey 3.3:1 in light, the faded labels 3.2 and
+  3.9:1 in dark): now `Color.secondaryText` and 0.8.
+
+Hit areas under 44 pt were found and enlarged: the month arrows (13x17 pt), "Add a course", "Term options", the GPA course rows and grade menus, and the
+"mark as done" circle (20 pt, with a 44 pt target and no change of layout). The audit's hit-area issues on the calendar, GPA and timetable went from 21 to 0.
+`tools/check_text_colours.py` now also fails on a view faded below 0.85, on a course's strong colour used as text, and on the system's faint greys in the
+widgets (it failed on the tree before the fixes and passes after). Regression check as before: the same simulator, default text size, fourteen screens, light
+and dark; Today in its five looks, the notes and Settings are unchanged (0 pixels); the calendar, GPA, timetable and weather differ where the heights and the
+weather cells changed. `swift test` (256) and the lint are clean.
+
+A growth test (the six tools opened and closed 150 times in one process) showed no new leaked object and a live heap that grows by about 1.1 MB per 50 cycles,
+in SwiftUI's and UIKit's own bookkeeping; no class of Kitbag's grew. Not done: a listening pass with VoiceOver, Apple's audit of the main weather screen (it timed
+out), Instruments, the Lock Screen widgets, and a test on an IPv6-only network.
+
 ### 2026-11-22 (evening), the rest of the dark sweep
 
 On the iPhone simulator in dark: the course detail and the course editor, the term editor, and the new-deadline editor with its Reminder
