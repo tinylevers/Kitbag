@@ -109,6 +109,33 @@ for path in FILES:
         if re.search(r"UIColor\.(tertiaryLabel|quaternaryLabel|placeholderText)", line):
             problems.append(f"{name}:{number}: a faint UIKit colour: {line.strip()[:80]}")
 
+# Second pass over the app and the widgets: faint text that the first pass cannot see.
+WIDGET_FILES = sorted((ROOT / "Widgets").rglob("*.swift"))
+GRAPHIC = re.compile(r"Divider|Capsule|Circle|Rectangle|RoundedRectangle|\.fill\(|shadow|stroke|WeatherSymbol|Symbol|Image\(")
+for path in FILES + WIDGET_FILES:
+    text = path.read_text(encoding="utf-8")
+    name = path.relative_to(ROOT)
+    in_widgets = "Widgets" in path.parts
+    lines = text.split("\n")
+    for number, line in enumerate(lines, start=1):
+        # The system's secondary grey is 3.3:1 on a light surface; the widgets use the same Color.secondaryText as the app.
+        if in_widgets and re.search(r"foregroundStyle\(\s*\.(secondary|tertiary|quaternary)\s*\)", line):
+            problems.append(f"{name}:{number}: a faint system colour in a widget: {line.strip()[:80]}")
+        # Text faded to 0.7 or less of the primary colour is below 4.5:1 on the lightest dark course colour; widgets draw on it.
+        faded = re.search(r"foregroundStyle\(\s*(?:Color)?\.primary\.opacity\((0?\.\d+)\)", line)
+        if in_widgets and faded and float(faded.group(1)) < 0.8:
+            problems.append(f"{name}:{number}: text faded below 0.8 in a widget: {line.strip()[:80]}")
+        # A course's strong colour is a fill, a bar or a dot; as text it is 1.8 to 3.1:1 on its own tint in light mode.
+        if re.search(r"foreground(Style|Color)\([^)]*strongColor", line):
+            problems.append(f"{name}:{number}: a course's strong colour used as text: {line.strip()[:80]}")
+        # `.opacity(cond ? 0.6 : 1)` on a whole cell fades its text too. Fade the symbol or the background instead.
+        # A modifier line that fades to less than 0.85 is flagged unless it is a graphic only (a divider, a fill, a symbol).
+        match = re.match(r"\s*\.opacity\(([^()]*\?[^()]*)\)", line)
+        if match and not GRAPHIC.search(line):
+            constants = [float(x) for x in re.findall(r"(?<![\w.])(0?\.\d+|[01])(?![\w.])", match.group(1))]
+            if any(0 <= c < 0.85 for c in constants):
+                problems.append(f"{name}:{number}: a view faded below 0.85, which fades its text too: {line.strip()[:80]}")
+
 print(
     "system-styled text with {c}: {header} headers, {footer} footers, {value} labelled values, {description} descriptions, "
     "{prompt} prompts".format(c=COLOUR, **counts)
