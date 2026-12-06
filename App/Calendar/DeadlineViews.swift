@@ -23,6 +23,10 @@ struct DeadlineRow: View {
         Image(systemName: deadline.isDone ? "checkmark.circle.fill" : "circle")
           .font(.title3)
           .foregroundStyle(deadline.isDone ? Color.textGreen : Color.secondary)
+          // A 44 pt target around a 20 pt circle, without taking room in the row.
+          .frame(width: 44, height: 44)
+          .contentShape(Rectangle())
+          .padding(-12)
       }
       .buttonStyle(.plain)
       .accessibilityLabel(

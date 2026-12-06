@@ -159,9 +159,9 @@ private struct NextClassBlock: View {
           .font(.caption2.weight(.bold))
           .textCase(.uppercase)
           .tracking(1.2)
-          .foregroundStyle(.primary.opacity(0.6))
+          .foregroundStyle(.primary.opacity(0.8))
         Spacer(minLength: 4)
-        timing.font(.caption2.weight(.medium)).foregroundStyle(.primary.opacity(0.7)).lineLimit(1)
+        timing.font(.caption2.weight(.medium)).foregroundStyle(.primary.opacity(0.8)).lineLimit(1)
       }
       Text(slot.course.code)
         .font(.system(size: compact ? 24 : 30, weight: .semibold, design: design))
@@ -219,20 +219,21 @@ private struct TodayList: View {
       ForEach(Array(classes.prefix(4).enumerated()), id: \.offset) { _, item in
         let over = item.end <= now
         let on = item.start <= now && now < item.end
+        let dotOpacity = over ? 0.4 : 1.0
         HStack(spacing: 8) {
-          Circle().fill(item.slot.course.color.strongColor).frame(width: 9, height: 9)
+          Circle().fill(item.slot.course.color.strongColor).frame(width: 9, height: 9).opacity(dotOpacity)
           Text(item.start.formatted(.dateTime.hour().minute().locale(locale)))
             .font(.caption.monospacedDigit())
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
             .frame(width: 62, alignment: .leading)
           Text(item.slot.course.code).font(.subheadline.weight(on ? .bold : .medium)).lineLimit(1)
+            .foregroundStyle(over ? Color.secondaryText : Color.primary)
           Spacer(minLength: 4)
-          Text(item.slot.meeting.location).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+          Text(item.slot.meeting.location).font(.caption).foregroundStyle(Color.secondaryText).lineLimit(1)
         }
-        .opacity(over ? 0.4 : 1)
       }
       if classes.count > 4 {
-        Text("+\(classes.count - 4)").font(.caption2).foregroundStyle(.secondary)
+        Text("+\(classes.count - 4)").font(.caption2).foregroundStyle(Color.secondaryText)
       }
       Spacer(minLength: 0)
     }
@@ -243,7 +244,7 @@ private struct TodayList: View {
 private struct EmptyClasses: View {
   var body: some View {
     VStack(spacing: 6) {
-      Image(systemName: "checkmark.circle").font(.title2).foregroundStyle(.secondary)
+      Image(systemName: "checkmark.circle").font(.title2).foregroundStyle(Color.secondaryText)
       Text("No more classes").font(.subheadline.weight(.medium))
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)

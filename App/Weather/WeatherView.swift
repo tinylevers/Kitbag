@@ -412,6 +412,8 @@ private struct DayStrip: View {
   private func chip(_ day: Forecast.Day) -> some View {
     let isSelected = day.date == selected
     let isPast = day.date < today
+    // A past day is paler by its symbol and its card, never by its text, which keeps its contrast.
+    let symbolOpacity = isPast && !isSelected ? 0.6 : 1.0
     return VStack(spacing: 1) {
       Text(
         day.date == today
@@ -424,21 +426,20 @@ private struct DayStrip: View {
       .minimumScaleFactor(0.7)
       Text(day.date.date(calendar: .current), format: .dateTime.day())
         .scaledFont(13, weight: .semibold)
-      WeatherSymbol(kind: day.kind, isDay: true, size: 15 * unit).frame(height: 18 * unit)
+      WeatherSymbol(kind: day.kind, isDay: true, size: 15 * unit).frame(height: 18 * unit).opacity(symbolOpacity)
       Text(format.temperature(day.maxTemperature)).scaledFont(11, weight: .semibold)
       Text(format.temperature(day.minTemperature)).scaledFont(10).foregroundStyle(Color.secondaryText)
     }
     .frame(width: 44 * unit)
     .padding(.vertical, 5)
     .background(
-      isSelected ? palette.accent.opacity(0.22) : palette.card,
+      isSelected ? palette.accent.opacity(0.22) : palette.card.opacity(isPast ? 0.55 : 1),
       in: RoundedRectangle(cornerRadius: 12, style: .continuous)
     )
     .overlay(
       RoundedRectangle(cornerRadius: 12, style: .continuous)
         .strokeBorder(isSelected ? palette.accent : palette.cardStroke, lineWidth: isSelected ? 1.5 : 0.75)
     )
-    .opacity(isPast && !isSelected ? 0.65 : 1)
     .accessibilityElement(children: .combine)
     .accessibilityAddTraits(isSelected ? .isSelected : [])
   }
@@ -688,14 +689,17 @@ private struct HourlyTable: View {
     let zone = TimeZone(identifier: forecast.timeZoneID) ?? .current
     let isNow = isToday && hour.time <= now && now < hour.time.addingTimeInterval(3600)
     let isPast = hour.time.addingTimeInterval(3600) <= now
+    // A past hour is paler by its symbol and its colours, never by its text, which keeps its contrast.
+    let paleness = isPast ? 0.6 : 1.0
     return VStack(spacing: 0) {
       ForEach(HourlyRow.allCases, id: \.self) { row in
+        let symbolOpacity = row == .sky ? paleness : 1.0
         cell(row, hour, zone: zone)
+          .opacity(symbolOpacity)
           .frame(width: columnWidth, height: row.height * unit)
-          .background(tint(row, hour))
+          .background(tint(row, hour).opacity(paleness))
       }
     }
-    .opacity(isPast ? 0.6 : 1)
     .background {
       if isNow { RoundedRectangle(cornerRadius: 5).fill(palette.accent.opacity(0.16)) }
     }

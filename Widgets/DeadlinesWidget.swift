@@ -77,7 +77,7 @@ struct DeadlinesWidgetView: View {
         Image(systemName: first.kind.symbol).font(.title3).foregroundStyle(first.kind.color)
         Text(first.title).font(.subheadline.weight(.semibold)).lineLimit(3)
         if let code = entry.courseCode(first.courseID) {
-          Text(code).font(.caption).foregroundStyle(.secondary)
+          Text(code).font(.caption).foregroundStyle(Color.secondaryText)
         }
         Spacer(minLength: 2)
         HStack {
@@ -105,11 +105,11 @@ struct DeadlinesWidgetView: View {
             VStack(alignment: .leading, spacing: 0) {
               Text(deadline.title).font(.subheadline.weight(.medium)).lineLimit(1)
               if let code = entry.courseCode(deadline.courseID) {
-                Text(code).font(.caption2).foregroundStyle(.secondary)
+                Text(code).font(.caption2).foregroundStyle(Color.secondaryText)
               }
             }
             Spacer(minLength: 4)
-            DueText(deadline: deadline, calendar: entry.calendar).font(.caption).foregroundStyle(.secondary)
+            DueText(deadline: deadline, calendar: entry.calendar).font(.caption).foregroundStyle(Color.secondaryText)
           }
         }
         Spacer(minLength: 0)
@@ -144,7 +144,7 @@ private struct DoneButton: View {
     Button(intent: CompleteDeadlineIntent(deadlineID: deadline.id.uuidString)) {
       Image(systemName: "circle")
         .font(.title3)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.secondaryText)
         .frame(width: 28, height: 28)
         .contentShape(Rectangle())
     }
@@ -168,7 +168,7 @@ private struct SectionLabel: View {
 private struct Nothing: View {
   var body: some View {
     VStack(spacing: 6) {
-      Image(systemName: "checkmark.circle").font(.title2).foregroundStyle(.secondary)
+      Image(systemName: "checkmark.circle").font(.title2).foregroundStyle(Color.secondaryText)
       Text("Nothing due").font(.subheadline.weight(.medium))
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)

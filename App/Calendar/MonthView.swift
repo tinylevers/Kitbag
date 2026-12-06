@@ -9,14 +9,18 @@ struct MonthHeader: View {
 
   var body: some View {
     HStack {
-      Button(action: previous) { Image(systemName: "chevron.left") }
-        .accessibilityLabel(Text("Previous month", tableName: "Calendar"))
+      Button(action: previous) {
+        Image(systemName: "chevron.left").frame(width: 44, height: 44).contentShape(Rectangle())
+      }
+      .accessibilityLabel(Text("Previous month", tableName: "Calendar"))
       Spacer()
       Text(month.month.date(calendar: .current), format: .dateTime.month(.wide).year())
         .font(.title3.weight(.semibold))
       Spacer()
-      Button(action: next) { Image(systemName: "chevron.right") }
-        .accessibilityLabel(Text("Next month", tableName: "Calendar"))
+      Button(action: next) {
+        Image(systemName: "chevron.right").frame(width: 44, height: 44).contentShape(Rectangle())
+      }
+      .accessibilityLabel(Text("Next month", tableName: "Calendar"))
     }
     .padding(.horizontal, 8)
   }

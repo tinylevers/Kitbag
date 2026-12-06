@@ -442,24 +442,26 @@ struct WeatherMetricDetail: View {
     let reading = reader.reading(metric, on: date)
     let fraction = reading.value.map { high > low ? ($0 - low) / (high - low) : 0.5 } ?? 0
     let selected = date == day
+    // A past day has a paler tint, never paler text.
+    let paleness = date < today && !selected ? 0.55 : 1.0
     return Button {
       day = date
     } label: {
       VStack(spacing: 1) {
         Text("\(date.day)").scaledFont(9, weight: date == today ? .bold : .regular).foregroundStyle(
-          date == today ? palette.accent : Color.secondaryText)
+          date == today ? palette.accent : Color.primary)
         Text(reading.text).scaledFont(12, weight: .semibold).lineLimit(1).minimumScaleFactor(0.6)
-        Text(reading.detail ?? " ").scaledFont(8).foregroundStyle(Color.secondaryText).lineLimit(1).minimumScaleFactor(
+        Text(reading.detail ?? " ").scaledFont(8).foregroundStyle(Color.primary).lineLimit(1).minimumScaleFactor(
           0.5)
       }
       .frame(maxWidth: .infinity, minHeight: 50)
       .background(
-        metric.tint.opacity(reading.value == nil ? 0 : 0.08 + 0.4 * fraction), in: RoundedRectangle(cornerRadius: 8)
+        metric.tint.opacity((reading.value == nil ? 0 : 0.08 + 0.4 * fraction) * paleness),
+        in: RoundedRectangle(cornerRadius: 8)
       )
       .overlay(
         RoundedRectangle(cornerRadius: 8).strokeBorder(selected ? palette.accent : Color.clear, lineWidth: 1.5)
       )
-      .opacity(date < today && !selected ? 0.7 : 1)
     }
     .buttonStyle(.plain)
     .accessibilityElement(children: .combine)

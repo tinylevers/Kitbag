@@ -265,15 +265,17 @@ struct GPAView: View {
         }
         termMenu(term)
       }
-      ForEach(term.courses) { course in
-        courseRow(course, in: term)
+      // Each row is 44 pt tall, so the rows need no space between them.
+      VStack(spacing: 0) {
+        ForEach(term.courses) { course in
+          courseRow(course, in: term)
+        }
       }
       if term.courses.isEmpty {
         Text("No courses in this term.", tableName: "GPA").font(.footnote).foregroundStyle(Color.secondaryText)
       }
     }
     .themedCard()
-    .opacity(term.countsInCumulativeGPA ? 1 : 0.75)
   }
 
   private func termNote(_ term: Timetable) -> String? {
@@ -333,7 +335,8 @@ struct GPAView: View {
         }
       }
     } label: {
-      Image(systemName: "ellipsis.circle").foregroundStyle(Color.secondaryText)
+      Image(systemName: "ellipsis.circle").foregroundStyle(Color.secondaryText).frame(width: 44, height: 44)
+        .contentShape(Rectangle())
     }
     .accessibilityLabel(Text("Term options", tableName: "GPA"))
   }
@@ -356,6 +359,7 @@ struct GPAView: View {
           }
           Spacer(minLength: 4)
         }
+        .frame(minHeight: 44)
         .contentShape(Rectangle())
       }
       .buttonStyle(.plain)
@@ -382,6 +386,8 @@ struct GPAView: View {
       .padding(.vertical, 5)
       .background(Color.primary.opacity(0.08), in: Capsule())
       .foregroundStyle(.primary)
+      .frame(minHeight: 44)
+      .contentShape(Rectangle())
     }
     .accessibilityLabel(Text("Grade of \(course.code)", tableName: "GPA"))
   }

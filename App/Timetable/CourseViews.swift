@@ -22,7 +22,7 @@ struct CourseCard: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
                 .background(course.color.strongColor.opacity(0.18), in: Capsule())
-                .foregroundStyle(course.color.strongColor)
+                .foregroundStyle(.primary)
             }
             if let grade = course.grade {
               Text(grade)

@@ -195,6 +195,8 @@ struct TimetableView: View {
             Image(systemName: "plus")
           }
           .font(.subheadline.weight(.semibold))
+          .frame(minHeight: 44)
+          .contentShape(Rectangle())
         }
       }
       if term.courses.isEmpty {
