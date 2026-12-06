@@ -159,7 +159,7 @@ private struct NextClassBlock: View {
           .font(.caption2.weight(.bold))
           .textCase(.uppercase)
           .tracking(1.2)
-          .foregroundStyle(.primary.opacity(0.8))
+          .foregroundStyle(.primary.opacity(0.9))
         Spacer(minLength: 4)
         timing.font(.caption2.weight(.medium)).foregroundStyle(.primary.opacity(0.8)).lineLimit(1)
       }
