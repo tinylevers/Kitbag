@@ -34,9 +34,12 @@ Website: <https://tinylevers.pages.dev/kitbag/>
 
 ## Install
 
-Kitbag is not in the App Store. Each release is an unsigned `.ipa`, on purpose: sign it with your own Apple ID through a
-sideloading tool such as AltStore or Sideloadly. The author has not tried this route; the details, the limits of a free
-Apple ID and the way the author installs it are under [Install in detail](#install-in-detail).
+Kitbag is on the App Store, for iPhone and iPad:
+[Kitbag: Student Toolkit](https://apps.apple.com/app/kitbag-student-toolkit/id6843562077).
+
+Each release on GitHub also has an unsigned `.ipa`, on purpose: sign it with your own Apple ID through a sideloading tool
+such as AltStore or Sideloadly. The author has not tried this route; the details, the limits of a free Apple ID and the way
+the author installs it are under [Install in detail](#install-in-detail).
 
 1. Download `Kitbag-x.y.z-unsigned.ipa` and its `.sha256` from the [latest release](https://github.com/tinylevers/Kitbag/releases/latest).
 2. Check the file: `shasum -a 256 -c Kitbag-x.y.z-unsigned.ipa.sha256`.
